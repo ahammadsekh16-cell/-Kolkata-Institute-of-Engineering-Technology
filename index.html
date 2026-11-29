@@ -1,17 +1,19 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kolkata Institute of Engineering and Technician | Official Portal (Est. 2013)</title>
+    <title>Kolkata Institute of Engineering and Technician | Est. 2013</title>
     <style>
         :root {
-            --primary: #800000;      /* University Maroon (JU Style) */
-            --secondary: #0a2540;    /* Deep Engineering Navy (JGEC Style) */
-            --accent: #d97706;       /* Academic Gold */
-            --light-bg: #f4f6f9;
+            --nav-dark: #111827;
+            --blue-primary: #0077b6;
+            --blue-bright: #0284c7;
+            --green-primary: #16a34a;
+            --red-highlight: #e11d48;
+            --maroon-academic: #800000;
             --text-dark: #1e293b;
-            --border-color: #cbd5e1;
+            --light-bg: #f8fafc;
         }
         * {
             margin: 0;
@@ -21,393 +23,571 @@
             scroll-behavior: smooth;
         }
         body {
-            background-color: var(--light-bg);
+            background-color: #ffffff;
             color: var(--text-dark);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* Top University Utility Bar */
-        .top-bar {
-            background: var(--secondary);
-            color: #e2e8f0;
-            font-size: 0.82rem;
-            padding: 6px 5%;
+        /* 1. Top Black Utility Bar (Like Video) */
+        .top-utility-bar {
+            background: #141414;
+            color: #ffffff;
+            padding: 8px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 0.85rem;
             flex-wrap: wrap;
-            border-bottom: 2px solid var(--accent);
         }
-        .top-bar-links a, .top-bar-links button {
-            color: #fff;
-            background: none;
-            border: none;
-            text-decoration: none;
-            margin-left: 15px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 600;
+        .top-contact-info {
+            display: flex;
+            gap: 22px;
+            margin-left: auto;
+            align-items: center;
+            flex-wrap: wrap;
         }
-        .top-bar-links button.student-top-btn {
-            background: var(--accent);
-            color: #000;
-            padding: 3px 10px;
-            border-radius: 3px;
+        .top-contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        /* Institutional Header */
-        .main-header {
+        /* 2. Main Navigation Bar with Dropdowns (Like Video) */
+        header.main-navbar {
             background: #ffffff;
-            padding: 18px 5%;
+            padding: 10px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
-        .brand-box {
+        .logo-area {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
+            cursor: pointer;
         }
-        .emblem {
-            width: 65px;
-            height: 65px;
-            background: var(--primary);
+        .logo-badge {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #0284c7, #16a34a);
             color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+        }
+        .logo-text h1 {
+            font-size: 1.15rem;
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+        .logo-text span {
+            font-size: 0.78rem;
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-menu > li {
+            position: relative;
+        }
+        .nav-menu > li > a {
+            display: block;
+            padding: 10px 14px;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .nav-menu > li > a:hover {
+            color: #0284c7;
+        }
+        /* Dropdown Menus (Like Video) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #ffffff;
+            min-width: 230px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-top: 3px solid #0284c7;
+            border-radius: 0 0 6px 6px;
+            z-index: 1100;
+            padding: 6px 0;
+        }
+        .nav-menu > li:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 9px 18px;
+            color: #334155;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+        .dropdown-content a:hover {
+            background: #0284c7;
+            color: #ffffff;
+        }
+        .student-portal-pill {
+            background: #0284c7;
+            color: #fff !important;
+            border-radius: 5px;
+            padding: 8px 15px !important;
+        }
+        .student-portal-pill:hover {
+            background: #0369a1 !important;
+        }
+        .mobile-toggle-btn {
+            display: none;
+            background: #0f172a;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* 3. Red Highlights Ticker Bar (Like Video) */
+        .highlights-bar {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            padding: 0 6% 0 0;
+        }
+        .highlights-tag {
+            background: var(--red-highlight);
+            color: #ffffff;
+            padding: 10px 28px 10px 6%;
+            font-weight: 700;
+            font-size: 0.95rem;
+            clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%);
+            white-space: nowrap;
+        }
+        .highlights-marquee {
+            flex: 1;
+            padding: 8px 15px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .highlights-marquee span.click-badge {
+            color: #0284c7;
+            font-weight: 700;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        /* 4. Hero Slider Section (Like Video) */
+        .hero-slider {
+            position: relative;
+            height: 470px;
+            overflow: hidden;
+            color: #ffffff;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-size: cover;
+            background-position: center;
+            animation: fadeSlide 0.6s ease;
+        }
+        .slide.active-slide {
+            display: flex;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+        .slide h4 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        }
+        .slide h2 {
+            font-size: 3.1rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0ea5e9;
+            color: #fff;
+            border: none;
+            width: 44px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .slider-arrow:hover {
+            background: #0284c7;
+        }
+        .arrow-left { left: 0; border-radius: 0 30px 30px 0; }
+        .arrow-right { right: 0; border-radius: 30px 0 0 30px; }
+
+        /* Section Common Heading */
+        .section-block {
+            padding: 65px 6%;
+        }
+        .center-title {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+        .center-title small {
+            color: #0284c7;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .center-title h2 {
+            font-size: 2.15rem;
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        /* 5. OUR COURSES Colored Cards (Exact Video Style) */
+        .courses-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .course-color-card {
+            padding: 32px 26px;
+            border-radius: 6px;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .course-color-card:hover {
+            transform: translateY(-7px);
+        }
+        .card-blue { background: #0077b6; }
+        .card-green { background: #16a34a; }
+        .course-icon-box {
+            width: 54px;
+            height: 54px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+        .course-color-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .course-color-card p {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.92);
+        }
+
+        /* 6. OUR AFFILIATION Cards (Like Video) */
+        .affiliation-section {
+            background: #f1f5f9;
+        }
+        .aff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .aff-card {
+            background: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid #0284c7;
+        }
+        .aff-seal {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 15px;
             border-radius: 50%;
+            background: #e0f2fe;
+            color: #0369a1;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 1.3rem;
-            border: 3px solid var(--accent);
-            flex-shrink: 0;
+            font-size: 1.1rem;
+            border: 2px solid #0284c7;
         }
-        .brand-title h1 {
-            font-size: 1.55rem;
-            color: var(--primary);
-            text-transform: uppercase;
+        .aff-card h4 {
+            color: #0f172a;
+            font-size: 1.05rem;
+        }
+
+        /* 7. Our Placement History Logos Strip (Like Video) */
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .company-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 24px 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+        .company-logo-text {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #0f172a;
             letter-spacing: 0.5px;
-            line-height: 1.2;
+            margin-bottom: 6px;
         }
-        .brand-title p {
-            font-size: 0.88rem;
-            color: var(--secondary);
-            font-weight: 600;
-        }
-        .affiliation-tag {
-            text-align: right;
+        .company-card span {
             font-size: 0.85rem;
-            color: #475569;
-        }
-        .affiliation-tag strong {
-            color: var(--primary);
-            display: block;
-            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 600;
         }
 
-        /* Navigation Menu & Mobile Collapsible Toggle */
-        nav {
-            background: var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-        }
-        .mobile-nav-header {
-            display: none;
-            justify-content: space-between;
+        /* 8. ABOUT US Section with Classroom Photo (Like Video) */
+        .about-video-style {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 45px;
             align-items: center;
-            padding: 10px 5%;
-            color: #fff;
+            background: #f8fafc;
         }
-        .hamburger-btn {
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.4);
-            color: #fff;
-            padding: 6px 14px;
-            font-size: 0.95rem;
+        .about-photo-frame img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        .about-details small {
+            color: #0284c7;
             font-weight: 700;
-            border-radius: 4px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .mobile-quick-login {
-            background: var(--accent);
-            color: #000;
-            border: none;
-            padding: 6px 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            padding: 0 5%;
-            flex-wrap: wrap;
-        }
-        nav ul li a {
-            display: block;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 12px 18px;
-            font-size: 0.92rem;
-            font-weight: 600;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            transition: background 0.3s;
+        }
+        .about-details h2 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin: 6px 0 16px;
+        }
+        .about-details p {
+            color: #475569;
+            margin-bottom: 22px;
+            font-size: 1rem;
+        }
+        .btn-green-read {
+            background: #16a34a;
+            color: #fff;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
             cursor: pointer;
-        }
-        nav ul li a:hover {
-            background: #5c0000;
-        }
-        nav ul li.highlight-nav {
-            margin-left: auto;
-            background: var(--accent);
-        }
-        nav ul li.highlight-nav a {
-            color: #000;
-            font-weight: 700;
-        }
-        nav ul li.highlight-nav a:hover {
-            background: #b45309;
-            color: #fff;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        /* Scrolling Notice Ticker */
-        .notice-ticker {
-            background: #fffbeb;
-            border-bottom: 1px solid #fde68a;
-            padding: 8px 5%;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.9rem;
-        }
-        .notice-label {
-            background: var(--primary);
-            color: #fff;
-            padding: 2px 10px;
-            font-weight: 700;
-            border-radius: 3px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-        }
-
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(rgba(10, 37, 64, 0.82), rgba(128, 0, 0, 0.78)), 
-                        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-            color: #fff;
-            padding: 85px 5%;
+        /* 9. Blue-Green Gradient Infrastructure Counter Strip (Exact Video Style) */
+        .infra-counter-strip {
+            background: linear-gradient(90deg, #0077b6 0%, #0ea5e9 45%, #16a34a 100%);
+            color: #ffffff;
+            padding: 60px 6%;
             text-align: center;
         }
-        .hero-badge {
-            background: rgba(255,255,255,0.15);
-            border: 1px solid var(--accent);
-            color: #fde047;
-            padding: 5px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .infra-counter-strip h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
             font-weight: 700;
-            display: inline-block;
-            margin-bottom: 15px;
         }
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 14px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-        }
-        .hero p {
-            max-width: 780px;
-            margin: 0 auto 28px;
-            font-size: 1.08rem;
-            color: #f1f5f9;
-        }
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .btn-gold {
-            background: var(--accent);
-            color: #000;
-            padding: 12px 26px;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 4px;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: 0.3s;
-        }
-        .btn-gold:hover {
-            background: #b45309;
-            color: #fff;
-        }
-        .btn-white {
-            background: #fff;
-            color: var(--primary);
-            padding: 12px 26px;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 4px;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-
-        /* Main Container & Grid */
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 50px 5%;
-        }
-        .section-heading {
-            border-left: 5px solid var(--primary);
-            padding-left: 14px;
-            margin-bottom: 28px;
-        }
-        .section-heading h3 {
-            font-size: 1.75rem;
-            color: var(--secondary);
-        }
-        .section-heading p {
-            color: #64748b;
-            font-size: 0.95rem;
-        }
-
-        /* Institutional Overview & Notice Board Grid */
-        .overview-grid {
+        .counter-grid {
             display: grid;
-            grid-template-columns: 1.6fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 30px;
         }
-        .card-box {
-            background: #fff;
-            padding: 28px;
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        .counter-box .c-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
         }
-        .notice-list {
-            list-style: none;
+        .counter-box .c-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.1;
         }
-        .notice-list li {
-            padding: 12px 0;
-            border-bottom: 1px dashed #cbd5e1;
-            font-size: 0.92rem;
-        }
-        .notice-list li:last-child {
-            border-bottom: none;
-        }
-        .notice-date {
-            font-size: 0.78rem;
-            color: var(--primary);
-            font-weight: 700;
-            display: block;
+        .counter-box .c-label {
+            font-size: 1rem;
+            opacity: 0.92;
+            margin-top: 4px;
         }
 
-        /* Student Practical Gallery */
+        /* 10. Admission Cell Banner & Inquiry Form (Like Video) */
+        .admission-cell-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+        .admission-call-box small {
+            color: #0284c7;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .admission-call-box h2 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin: 6px 0 20px;
+        }
+        .call-now-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0077b6;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 119, 182, 0.3);
+        }
+
+        /* Students Working Gallery */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
         }
         .gallery-item {
             background: #fff;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-        .gallery-item:hover {
-            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
         .gallery-item img {
             width: 100%;
-            height: 220px;
+            height: 205px;
             object-fit: cover;
             display: block;
         }
         .gallery-info {
-            padding: 16px;
+            padding: 15px;
         }
         .gallery-info h4 {
-            color: var(--secondary);
-            margin-bottom: 5px;
-            font-size: 1.08rem;
+            color: #0f172a;
+            margin-bottom: 4px;
         }
         .gallery-info p {
             font-size: 0.88rem;
             color: #475569;
         }
 
-        /* Departments Table/Cards */
-        .dept-grid {
+        /* 11. Dark Footer with Visitors Counter & Live Clock (Exact Video Style) */
+        footer.video-footer {
+            background: #141414;
+            color: #d1d5db;
+            padding: 55px 6% 20px;
+        }
+        .v-footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+            gap: 30px;
+            margin-bottom: 35px;
         }
-        .dept-card {
-            background: #fff;
-            border-top: 4px solid var(--secondary);
-            padding: 24px;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        .v-footer-col h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
         }
-        .dept-card h4 {
-            color: var(--primary);
-            font-size: 1.15rem;
+        .v-footer-col ul {
+            list-style: none;
+        }
+        .v-footer-col ul li {
             margin-bottom: 8px;
-        }
-        .dept-meta {
-            display: inline-block;
-            margin-top: 12px;
-            background: #f1f5f9;
-            color: var(--secondary);
-            padding: 4px 10px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            border-radius: 4px;
-        }
-
-        /* Form Elements */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-        }
-        .form-group label {
-            display: block;
-            font-weight: 600;
             font-size: 0.9rem;
-            margin-bottom: 5px;
-            color: var(--secondary);
         }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 0.95rem;
+        .v-footer-col ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .v-footer-col ul li a:hover {
+            color: #38bdf8;
+        }
+        .visitor-widget {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+        .v-footer-bottom {
+            border-top: 1px solid #262626;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        .secret-admin-trigger {
+            color: #262626;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.78rem;
+        }
+        .secret-admin-trigger:hover {
+            color: #6b7280;
         }
 
-        /* ================================================= */
-        /* DEDICATED FULL-SCREEN STUDENT LOGIN & RESULT PAGE */
-        /* ================================================= */
+        /* ========================================================= */
+        /* DEDICATED STUDENT LOGIN & MULTI-SEMESTER MARKSHEET VIEW   */
+        /* ========================================================= */
         #dedicatedStudentPage {
             display: none;
-            min-height: 75vh;
+            min-height: 78vh;
             background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-            padding: 45px 5%;
+            padding: 45px 6%;
         }
         .student-page-wrapper {
             max-width: 900px;
@@ -422,17 +602,13 @@
             gap: 10px;
         }
         .btn-back {
-            background: var(--secondary);
+            background: #0f172a;
             color: #fff;
             padding: 9px 18px;
             border: none;
             border-radius: 4px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.9rem;
-        }
-        .btn-back:hover {
-            background: var(--primary);
         }
         .login-box-dedicated {
             max-width: 480px;
@@ -440,11 +616,40 @@
             background: #fff;
             padding: 35px;
             border-radius: 8px;
-            border-top: 5px solid var(--primary);
+            border-top: 5px solid #0077b6;
             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
         }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .btn-submit-primary {
+            background: #0077b6;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-submit-primary:hover {
+            background: #0369a1;
+        }
 
-        /* Semester Selector Tabs */
         .semester-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -459,23 +664,17 @@
             padding: 8px 16px;
             border: 1px solid #cbd5e1;
             background: #f8fafc;
-            color: var(--secondary);
+            color: #0f172a;
             font-weight: 700;
             font-size: 0.88rem;
             border-radius: 4px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .sem-tab-btn:hover {
-            background: #e2e8f0;
         }
         .sem-tab-btn.active-sem {
-            background: var(--primary);
+            background: #800000;
             color: #fff;
-            border-color: var(--primary);
+            border-color: #800000;
         }
-
-        /* West Bengal Board Style Marksheet */
         .wb-marksheet {
             border: 2px solid #000;
             padding: 25px;
@@ -488,17 +687,8 @@
             padding-bottom: 12px;
             margin-bottom: 15px;
         }
-        .wb-header h4 {
-            font-size: 1.02rem;
-            color: #000;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .wb-header h3 {
-            font-size: 1.35rem;
-            color: var(--primary);
-            margin: 4px 0;
-        }
+        .wb-header h4 { font-size: 1rem; color: #000; text-transform: uppercase; }
+        .wb-header h3 { font-size: 1.35rem; color: #800000; margin: 4px 0; }
         .wb-student-meta {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -520,14 +710,8 @@
             padding: 9px 12px;
             text-align: center;
         }
-        .wb-table th {
-            background: #e2e8f0;
-            color: #000;
-        }
-        .wb-table td:first-child {
-            text-align: left;
-            font-weight: 600;
-        }
+        .wb-table th { background: #e2e8f0; color: #000; }
+        .wb-table td:first-child { text-align: left; font-weight: 600; }
         .wb-summary {
             display: flex;
             justify-content: space-between;
@@ -539,14 +723,14 @@
             gap: 8px;
         }
 
-        /* ================================================= */
-        /* PRIVATE CONTROLLER OF EXAMINATIONS ADMIN MODAL    */
-        /* ================================================= */
+        /* ========================================================= */
+        /* PRIVATE CONTROLLER OF EXAMINATIONS ADMIN MODAL            */
+        /* ========================================================= */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(10, 37, 64, 0.90);
+            background: rgba(15, 23, 42, 0.90);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -562,8 +746,7 @@
             position: relative;
             max-height: 92vh;
             overflow-y: auto;
-            border-top: 5px solid var(--secondary);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-top: 5px solid #0077b6;
         }
         .close-btn {
             position: absolute;
@@ -574,16 +757,16 @@
             color: #64748b;
             font-weight: bold;
         }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
         .admin-subject-row {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
             gap: 10px;
             margin-bottom: 10px;
-        }
-        .published-list-box {
-            margin-top: 22px;
-            border-top: 1px solid #cbd5e1;
-            padding-top: 16px;
         }
         .published-item {
             display: flex;
@@ -599,95 +782,28 @@
             gap: 8px;
         }
 
-        /* Footer */
-        footer {
-            background: var(--secondary);
-            color: #cbd5e1;
-            padding: 40px 5% 20px;
-            border-top: 4px solid var(--primary);
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            margin-bottom: 25px;
-        }
-        .footer-grid h4 {
-            color: #fff;
-            margin-bottom: 12px;
-            border-bottom: 1px solid #334155;
-            padding-bottom: 6px;
-        }
-        .footer-bottom {
-            border-top: 1px solid #334155;
-            padding-top: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-        }
-        .secret-admin-trigger {
-            color: #334155;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 0.78rem;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .secret-admin-trigger:hover {
-            color: #94a3b8;
-        }
-
-        /* Responsive Mobile Styles (Clean Collapsible Menu) */
-        @media (max-width: 768px) {
-            .top-bar {
-                display: none;
-            }
-            .main-header {
-                padding: 14px 5%;
-            }
-            .emblem {
-                width: 50px;
-                height: 50px;
-                font-size: 1.05rem;
-            }
-            .brand-title h1 {
-                font-size: 1.12rem;
-            }
-            .brand-title p {
-                font-size: 0.78rem;
-            }
-            .affiliation-tag {
-                text-align: left;
-                margin-top: 8px;
-                font-size: 0.78rem;
-            }
-            .mobile-nav-header {
-                display: flex;
-            }
-            nav ul {
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .top-utility-bar { display: none; }
+            .mobile-toggle-btn { display: block; }
+            .nav-menu {
                 display: none;
                 flex-direction: column;
-                padding: 0;
-                border-top: 1px solid rgba(255,255,255,0.15);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+                padding: 10px 6%;
+                align-items: flex-start;
             }
-            nav ul.show-mobile-menu {
-                display: flex;
-            }
-            nav ul li {
-                border-bottom: 1px solid rgba(255,255,255,0.08);
-            }
-            nav ul li.highlight-nav {
-                margin-left: 0;
-            }
-            .hero {
-                padding: 55px 5%;
-            }
-            .hero h2 {
-                font-size: 1.75rem;
-            }
-            .overview-grid, .wb-student-meta {
+            .nav-menu.open-mobile { display: flex; }
+            .nav-menu > li { width: 100%; border-bottom: 1px solid #f1f5f9; }
+            .dropdown-content { position: static; box-shadow: none; border-top: none; padding-left: 15px; }
+            .slide h2 { font-size: 1.95rem; }
+            .slide h4 { font-size: 1.05rem; }
+            .about-video-style, .admission-cell-grid, .v-footer-grid, .wb-student-meta {
                 grid-template-columns: 1fr;
             }
         }
@@ -700,263 +816,304 @@
 </head>
 <body>
 
-    <!-- Top Utility Bar -->
-    <div class="top-bar">
-        <div>Estd. 2013 | Affiliated to West Bengal State Council of Technical & Vocational Education (WBSCT&VE&SD)</div>
-        <div class="top-bar-links">
-            <a href="javascript:void(0)" onclick="showMainCollegePage('admission')">Admission 2026</a>
-            <button class="student-top-btn" onclick="openDedicatedStudentPage()">Student Login</button>
+    <!-- 1. Top Black Bar (Video Style) -->
+    <div class="top-utility-bar">
+        <div>Established: 2013 • Kolkata, West Bengal</div>
+        <div class="top-contact-info">
+            <span>✉ kietkolkata2013@gmail.com</span>
+            <span>📞 +91-9830721351</span>
         </div>
     </div>
 
-    <!-- Institutional Header -->
-    <header class="main-header">
-        <div class="brand-box" style="cursor:pointer;" onclick="showMainCollegePage('home')">
-            <div class="emblem">KIET</div>
-            <div class="brand-title">
-                <h1>Kolkata Institute of Engineering and Technician</h1>
-                <p>Department of Technical Education & Training • Kolkata, West Bengal</p>
+    <!-- 2. White Header & Dropdown Navbar (Video Style) -->
+    <header class="main-navbar">
+        <div class="logo-area" onclick="showMainCollegePage('home')">
+            <div class="logo-badge">KIET</div>
+            <div class="logo-text">
+                <h1>Kolkata Institute of Engineering</h1>
+                <span>& Technician • Est. 2013</span>
             </div>
         </div>
-        <div class="affiliation-tag">
-            <strong>ESTD: 2013</strong>
-            <span>Institute Code: KIET-WB-2013</span><br>
-            <span>ISO 9001:2015 Certified Polytechnic</span>
-        </div>
+
+        <button class="mobile-toggle-btn" onclick="toggleMobileNav()">☰ MENU</button>
+
+        <ul class="nav-menu" id="mainNavMenu">
+            <li><a onclick="showMainCollegePage('home')">Home</a></li>
+            <li><a onclick="showMainCollegePage('about')">About Us</a></li>
+            <li>
+                <a>Administration ▾</a>
+                <div class="dropdown-content">
+                    <a onclick="showMainCollegePage('about')">Principal's Message</a>
+                    <a onclick="showMainCollegePage('affiliation')">Our Affiliations</a>
+                    <a onclick="showMainCollegePage('departments')">Academic Departments</a>
+                    <a onclick="showMainCollegePage('admission')">Admission Cell</a>
+                </div>
+            </li>
+            <li>
+                <a>Student's Area ▾</a>
+                <div class="dropdown-content">
+                    <a onclick="openDedicatedStudentPage()" style="font-weight:700; color:#0077b6;">Online Result & Marksheet</a>
+                    <a onclick="showMainCollegePage('labs')">Laboratories & Workshops</a>
+                    <a onclick="showMainCollegePage('placement')">Placement Cell</a>
+                    <a onclick="showMainCollegePage('courses')">Diploma Syllabus</a>
+                </div>
+            </li>
+            <li>
+                <a>Quick Links ▾</a>
+                <div class="dropdown-content">
+                    <a onclick="showMainCollegePage('admission')">Admission Helpline</a>
+                    <a onclick="showMainCollegePage('infra')">Campus Infrastructure</a>
+                    <a onclick="showMainCollegePage('labs')">Student Gallery</a>
+                </div>
+            </li>
+            <li><a class="student-portal-pill" onclick="openDedicatedStudentPage()">Student Login</a></li>
+        </ul>
     </header>
 
-    <!-- Navigation Bar (Clean Collapsible Menu on Mobile) -->
-    <nav>
-        <div class="mobile-nav-header">
-            <button class="hamburger-btn" onclick="toggleMobileMenu()">☰ MENU</button>
-            <button class="mobile-quick-login" onclick="openDedicatedStudentPage()">Student Login</button>
-        </div>
-        <ul id="mainNavList">
-            <li><a onclick="showMainCollegePage('home')">Home</a></li>
-            <li><a onclick="showMainCollegePage('about')">About Institute</a></li>
-            <li><a onclick="showMainCollegePage('departments')">Departments</a></li>
-            <li><a onclick="showMainCollegePage('labs')">Students Working & Labs</a></li>
-            <li><a onclick="showMainCollegePage('admission')">Admission</a></li>
-            <li class="highlight-nav"><a onclick="openDedicatedStudentPage()">Student Login</a></li>
-        </ul>
-    </nav>
-
     <!-- ========================================================== -->
-    <!-- VIEW 1: MAIN COLLEGE WEBSITE CONTENT                       -->
+    <!-- MAIN COLLEGE WEBSITE CONTENT                               -->
     <!-- ========================================================== -->
     <div id="mainCollegeContent">
-        <!-- Notice Ticker -->
-        <div class="notice-ticker">
-            <span class="notice-label">LATEST NOTICE</span>
-            <marquee behavior="scroll" direction="left">
-                Semester Examination Results (1st to 6th Semester - West Bengal Board Pattern) are now live on the Student Login Portal • Online Admission Open for 3-Year Diploma Engineering Courses (Session 2026-27).
-            </marquee>
+        
+        <!-- 3. Red Highlights Ticker Bar (Video Style) -->
+        <div class="highlights-bar">
+            <div class="highlights-tag">Highlights</div>
+            <div class="highlights-marquee">
+                <marquee behavior="scroll" direction="left">
+                    Admission Open 2026-27 for 3-Year Diploma Engineering <span class="click-badge" onclick="showMainCollegePage('admission')">CLICK HERE</span>
+                    &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;
+                    Semester Examination Results (1st to 6th Semester) Published <span class="click-badge" onclick="openDedicatedStudentPage()">CLICK HERE</span>
+                </marquee>
+            </div>
         </div>
 
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-            <div class="hero-badge">ESTABLISHED 2013 • PREMIER DIPLOMA ENGINEERING COLLEGE</div>
-            <h2>Kolkata Institute of Engineering and Technician</h2>
-            <p>Fostering technical excellence, practical workshop mastery, and industry-ready engineering professionals in West Bengal since 2013.</p>
-            <div class="hero-actions">
-                <button class="btn-gold" onclick="openDedicatedStudentPage()">Student Login & Online Result</button>
-                <a href="#admission" class="btn-white">Apply for Diploma Admission</a>
+        <!-- 4. Hero Image Slider (Video Style) -->
+        <section class="hero-slider" id="home">
+            <button class="slider-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
+
+            <div class="slide active-slide" style="background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');">
+                <h4>WELCOME TO KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h4>
+                <h2>Best Education We Provide</h2>
+                <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+                    <button class="btn-submit-primary" onclick="openDedicatedStudentPage()">Check Online Result</button>
+                    <a href="#admission" class="btn-green-read">Apply Now 2026</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80');">
+                <h4>WELCOME TO KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h4>
+                <h2>Best Placement We Provide</h2>
+                <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+                    <a href="#placement" class="btn-submit-primary">Our Placement Partners</a>
+                    <button class="btn-green-read" onclick="openDedicatedStudentPage()">Student Login Portal</button>
+                </div>
             </div>
         </section>
 
-        <!-- About & Notice Board Section -->
-        <div class="container" id="about">
-            <div class="overview-grid">
-                <div class="card-box">
-                    <div class="section-heading">
-                        <h3>About The Institution</h3>
-                        <p>Legacy of Technical Education Since 2013</p>
-                    </div>
-                    <p style="margin-bottom: 14px;"><strong>Kolkata Institute of Engineering and Technician (KIET)</strong>, established in <strong>2013</strong>, stands as a center of excellence for Diploma Engineering education in Kolkata. Inspired by the academic rigor of premier West Bengal engineering institutions, KIET focuses on hands-on laboratory training, modern workshop practices, and core industrial readiness.</p>
-                    <p>Our institute offers full-time 3-year Diploma programs approved under state technical education norms, equipping students with strong analytical skills and practical engineering competence.</p>
+        <!-- 5. OUR COURSES Colored Cards (Video Style) -->
+        <section class="section-block" id="courses">
+            <div class="center-title">
+                <small>DIPLOMA PROGRAMS (EST. 2013)</small>
+                <h2>OUR COURSES</h2>
+            </div>
+            <div class="courses-cards-grid">
+                <div class="course-color-card card-blue">
+                    <div class="course-icon-box">🏗️</div>
+                    <h3>Civil Engineering</h3>
+                    <p>The Department of Civil Engineering is one of the oldest engineering departments and well-equipped with state-of-the-art surveying & structural laboratories.</p>
                 </div>
+                <div class="course-color-card card-green">
+                    <div class="course-icon-box">💻</div>
+                    <h3>Computer Science and Technology</h3>
+                    <p>Computer Science & Technology is a three-year diploma course that prepares students to work as software developers and network engineers in top enterprises.</p>
+                </div>
+                <div class="course-color-card card-blue">
+                    <div class="course-icon-box">⚡</div>
+                    <h3>Electrical Engineering</h3>
+                    <p>Electrical Engineering prepares students with practical and theoretical skills required for power systems, PLC automation, and modern industrial environments.</p>
+                </div>
+                <div class="course-color-card card-green">
+                    <div class="course-icon-box">⚙️</div>
+                    <h3>Mechanical Engineering</h3>
+                    <p>Mechanical Engineering focuses on CNC/VMC machining, thermodynamics, fluid mechanics, and industrial manufacturing workshops.</p>
+                </div>
+            </div>
+        </section>
 
-                <div class="card-box">
-                    <div class="section-heading">
-                        <h3>Notice Board</h3>
-                        <p>Academic & Examination Updates</p>
-                    </div>
-                    <ul class="notice-list">
-                        <li>
-                            <span class="notice-date">EXAMINATION CELL</span>
-                            All Semester Results (1st to 6th Semester) published online. Click <strong>Student Login</strong> on the menu to view marksheet.
-                        </li>
-                        <li>
-                            <span class="notice-date">ADMISSION DESK</span>
-                            Direct & Counseling Admission open for 10th, 12th & ITI (Lateral Entry) candidates.
-                        </li>
-                        <li>
-                            <span class="notice-date">TRAINING & PLACEMENT</span>
-                            Campus recruitment drive for Electrical & Mechanical final-year students next month.
-                        </li>
-                    </ul>
+        <!-- 6. OUR AFFILIATION (Video Style) -->
+        <section class="section-block affiliation-section" id="affiliation">
+            <div class="center-title">
+                <small>OUR AFFILIATION</small>
+                <h2>Meet Our Affiliations</h2>
+            </div>
+            <div class="aff-grid">
+                <div class="aff-card">
+                    <div class="aff-seal">BOPT</div>
+                    <h4>Board Of Practical Training (Eastern Region)</h4>
+                </div>
+                <div class="aff-card">
+                    <div class="aff-seal">AICTE</div>
+                    <h4>All India Council For Technical Education</h4>
+                </div>
+                <div class="aff-card">
+                    <div class="aff-seal">WBSCTE</div>
+                    <h4>West Bengal State Council of Technical & Vocational Education & Skill Development</h4>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Students Working & Practical Labs -->
-        <div style="background: #e2e8f0; padding: 55px 0;" id="labs">
-            <div class="container" style="padding-top: 0; padding-bottom: 0;">
-                <div class="section-heading">
-                    <h3>Students Working in Laboratories & Workshops</h3>
-                    <p>Real-time practical training, industrial machinery operation, and project work by KIET diploma students</p>
+        <!-- 7. Our Placement History (Video Style) -->
+        <section class="section-block" id="placement">
+            <div class="center-title">
+                <small>INDUSTRY RECRUITERS</small>
+                <h2>Our Placement History</h2>
+            </div>
+            <div class="placement-grid">
+                <div class="company-card">
+                    <div class="company-logo-text" style="color:#00529b;">TATA</div>
+                    <span>Tata Group</span>
                 </div>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electrical Engineering Lab">
-                        <div class="gallery-info">
-                            <h4>Electrical Circuits & Control Lab</h4>
-                            <p>Diploma students testing industrial motor starters, transformers, and circuit boards.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Mechanical Workshop">
-                        <div class="gallery-info">
-                            <h4>Mechanical & CNC Machine Workshop</h4>
-                            <p>Hands-on lathe operation, VMC/CNC machining, and precision component manufacturing.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Computer & CAD Lab">
-                        <div class="gallery-info">
-                            <h4>Computer Science & CAD Research Lab</h4>
-                            <p>Students building software applications, AutoCAD drawings, and final-year project models.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80" alt="Electronics & Robotics Practical">
-                        <div class="gallery-info">
-                            <h4>Electronics & Microprocessor Lab</h4>
-                            <p>Soldering, PCB testing, and microcontroller programming sessions under faculty guidance.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Industrial Fitting & Welding">
-                        <div class="gallery-info">
-                            <h4>Industrial Fitting & Fabrication Shop</h4>
-                            <p>Practical metalwork, welding safety training, and mechanical assembly exercises.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Civil Engineering Surveying">
-                        <div class="gallery-info">
-                            <h4>Civil Surveying & Structural Lab</h4>
-                            <p>Field surveying with Theodolite/Total Station and concrete strength testing practicals.</p>
-                        </div>
-                    </div>
+                <div class="company-card">
+                    <div class="company-logo-text" style="color:#d90429;">YAZAKI</div>
+                    <span>Yazaki India</span>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo-text" style="color:#e11d48;">Mahindra</div>
+                    <span>Mahindra & Mahindra</span>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo-text" style="color:#b91c1c;">MOTHERSON</div>
+                    <span>Motherson System</span>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo-text" style="color:#0284c7;">TATA AUTOCOMP</div>
+                    <span>Tata - Gotion</span>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Academic Departments -->
-        <div class="container" id="departments">
-            <div class="section-heading">
-                <h3>Academic Departments</h3>
-                <p>3-Year Full-Time Diploma Engineering Programs</p>
+        <!-- 8. ABOUT US Section (Video Style) -->
+        <section class="section-block about-video-style" id="about">
+            <div class="about-photo-frame">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning">
             </div>
-            <div class="dept-grid">
-                <div class="dept-card">
-                    <h4>Department of Electrical Engineering</h4>
-                    <p>Power systems, electrical machines, industrial automation, PLC & SCADA laboratory training.</p>
-                    <span class="dept-meta">Duration: 3 Years | Intake: 60</span>
-                </div>
-                <div class="dept-card">
-                    <h4>Department of Mechanical Engineering</h4>
-                    <p>Thermal engineering, fluid mechanics, CNC/VMC machining, and industrial production technology.</p>
-                    <span class="dept-meta">Duration: 3 Years | Intake: 60</span>
-                </div>
-                <div class="dept-card">
-                    <h4>Department of Civil Engineering</h4>
-                    <p>Structural analysis, geotechnical engineering, surveying, and modern infrastructure construction.</p>
-                    <span class="dept-meta">Duration: 3 Years | Intake: 60</span>
-                </div>
-                <div class="dept-card">
-                    <h4>Department of Computer Science & Tech</h4>
-                    <p>Data structures, web engineering, database management systems, and computer networking.</p>
-                    <span class="dept-meta">Duration: 3 Years | Intake: 60</span>
-                </div>
+            <div class="about-details">
+                <small>ABOUT US • ESTABLISHED 2013</small>
+                <h2>We Care For Your Learning</h2>
+                <p>Founded in <strong>2013</strong>, <strong>Kolkata Institute of Engineering and Technician (KIET)</strong> is committed to nurturing skilled diploma engineers in West Bengal. Our polytechnic education blends strong classroom concepts with modern industrial laboratory training so every student achieves career excellence.</p>
+                <a href="#labs" class="btn-green-read">READ MORE</a>
             </div>
-        </div>
+        </section>
 
-        <!-- Admission Inquiry Section -->
-        <div class="container" id="admission" style="padding-top: 0;">
-            <div class="card-box">
-                <div class="section-heading">
-                    <h3>Online Admission Inquiry (Session 2026-27)</h3>
-                    <p>Submit your details to receive prospectus and fee structure</p>
+        <!-- 9. Blue-Green Gradient Our Infrastructure Counter Strip (Video Style) -->
+        <section class="infra-counter-strip" id="infra">
+            <h2>Our Infrastructure</h2>
+            <div class="counter-grid">
+                <div class="counter-box">
+                    <div class="c-icon">📖</div>
+                    <div class="c-number">18</div>
+                    <div class="c-label">Subjects</div>
                 </div>
-                <form onsubmit="alert('Your admission inquiry has been registered with Kolkata Institute of Engineering and Technician.'); return false;">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Candidate Full Name</label>
-                            <input type="text" placeholder="Enter full name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Father's Name</label>
-                            <input type="text" placeholder="Enter father's name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Mobile Number</label>
-                            <input type="tel" placeholder="10-digit mobile number" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Select Diploma Branch</label>
-                            <select required>
-                                <option value="">-- Choose Department --</option>
-                                <option>Diploma in Electrical Engineering</option>
-                                <option>Diploma in Mechanical Engineering</option>
-                                <option>Diploma in Civil Engineering</option>
-                                <option>Diploma in Computer Science & Technology</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-gold" style="margin-top: 18px; width: 100%;">Submit Admission Form</button>
-                </form>
+                <div class="counter-box">
+                    <div class="c-icon">🎓</div>
+                    <div class="c-number">3500+</div>
+                    <div class="c-label">Students</div>
+                </div>
+                <div class="counter-box">
+                    <div class="c-icon">🔬</div>
+                    <div class="c-number">12</div>
+                    <div class="c-label">Modern Lab</div>
+                </div>
+                <div class="counter-box">
+                    <div class="c-icon">👨‍🏫</div>
+                    <div class="c-number">50+</div>
+                    <div class="c-label">Teacher</div>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Students Working in Laboratories Gallery -->
+        <section class="section-block" id="labs" style="background:#f8fafc;">
+            <div class="center-title">
+                <small>HANDS-ON PRACTICAL TRAINING</small>
+                <h2>Students Working in Labs & Workshops</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electrical Lab">
+                    <div class="gallery-info">
+                        <h4>Electrical Control & Machines Lab</h4>
+                        <p>Students testing industrial motor starters, transformers, and circuit boards.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Mechanical Workshop">
+                    <div class="gallery-info">
+                        <h4>Mechanical & CNC Workshop</h4>
+                        <p>Hands-on lathe operation, CNC machining, and precision component manufacturing.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Computer Lab">
+                    <div class="gallery-info">
+                        <h4>Computer Science & CAD Lab</h4>
+                        <p>Students building software projects, AutoCAD blueprints, and technical reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Admission Cell Section (Video Style) -->
+        <section class="section-block" id="admission">
+            <div class="admission-cell-grid">
+                <div class="admission-call-box">
+                    <small>ADMISSION CELL</small>
+                    <h2>Contact Our Admission Cell</h2>
+                    <p style="color:#475569; margin-bottom:22px;">Admissions are open for 3-Year Full-Time Diploma Engineering courses (Session 2026-27) for 10th, 12th, and ITI (Lateral Entry) students.</p>
+                    <a href="tel:+919830721351" class="call-now-btn">📞 Call Now : 9830721351</a>
+                </div>
+                <div class="about-photo-frame">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="KIET Digital Library">
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <!-- ========================================================== -->
-    <!-- VIEW 2: SEPARATE DEDICATED STUDENT LOGIN & RESULT PAGE     -->
+    <!-- SEPARATE DEDICATED STUDENT LOGIN & MULTI-SEMESTER RESULT   -->
     <!-- ========================================================== -->
     <div id="dedicatedStudentPage">
         <div class="student-page-wrapper">
             <div class="back-home-bar">
                 <button class="btn-back" onclick="showMainCollegePage('home')">← Back to College Home</button>
-                <span style="font-size: 0.88rem; font-weight: 700; color: var(--secondary);">KIET STUDENT EXAMINATION PORTAL</span>
+                <span style="font-size: 0.88rem; font-weight: 700; color: #0f172a;">KIET STUDENT EXAMINATION PORTAL</span>
             </div>
 
-            <!-- Dedicated Student Login Card (No Demo Credentials Shown) -->
+            <!-- Student Login Card (Clean - No Demo Credentials Shown) -->
             <div id="studentLoginSection" class="login-box-dedicated">
-                <div class="section-heading">
-                    <h3>Student Portal Login</h3>
-                    <p>Kolkata Institute of Engineering and Technician (Est. 2013)</p>
-                </div>
+                <h3 style="color:#0f172a; margin-bottom:4px;">Student Portal Login</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
+                
                 <div id="studentError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:14px; font-size:0.9rem;">
                     Invalid User ID or Password! Please contact Examination Cell.
                 </div>
                 <form onsubmit="loginStudent(event)">
-                    <div class="form-group" style="margin-bottom:16px;">
+                    <div class="form-group">
                         <label>Student User ID</label>
                         <input type="text" id="stuUserId" placeholder="Enter your Student User ID" autocomplete="off" required>
                     </div>
-                    <div class="form-group" style="margin-bottom:20px;">
+                    <div class="form-group">
                         <label>Password</label>
                         <input type="password" id="stuPassword" placeholder="Enter your Password" autocomplete="off" required>
                     </div>
-                    <button type="submit" class="btn-gold" style="width:100%; font-size:1rem;">Login & View Semester Marksheet</button>
+                    <button type="submit" class="btn-submit-primary" style="width:100%;">Login & View Semester Marksheet</button>
                 </form>
             </div>
 
-            <!-- Dedicated Student Profile & Multi-Semester West Bengal Board Marksheet -->
+            <!-- Student Dashboard & 1st to 6th Semester Marksheet -->
             <div id="studentDashboardSection" style="display:none;">
-                
-                <!-- Semester Switcher Tabs (1st to 6th Semester) -->
                 <div class="semester-tabs" id="semesterTabsContainer"></div>
 
                 <div id="printableMarksheet" class="wb-marksheet">
@@ -966,7 +1123,6 @@
                         <p style="font-size:0.85rem; font-weight:600;" id="marksheetSubHeader">Established: 2013 • Kolkata, West Bengal • Official Semester Statement of Marks</p>
                     </div>
 
-                    <!-- Student Official Details (No User ID or Password Displayed) -->
                     <div class="wb-student-meta" id="stuProfileMeta"></div>
 
                     <table class="wb-table">
@@ -985,71 +1141,92 @@
                 </div>
 
                 <div style="margin-top:20px; display:flex; gap:12px;">
-                    <button class="btn-gold" onclick="window.print()" style="flex:1;">Print Official Marksheet</button>
-                    <button class="btn-white" onclick="logoutStudent()" style="border:1px solid #94a3b8; padding:12px 24px;">Logout</button>
+                    <button class="btn-submit-primary" onclick="window.print()" style="flex:1;">Print Official Marksheet</button>
+                    <button class="btn-back" onclick="logoutStudent()" style="padding:12px 24px;">Logout</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div>
-                <h4>Kolkata Institute of Engineering and Technician</h4>
-                <p style="font-size: 0.88rem;">Established: 2013<br>Kolkata, West Bengal, India</p>
+    <!-- 11. Dark Footer with Live Clock & Visitor Counter (Video Style) -->
+    <footer class="video-footer">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div class="logo-badge" style="width:42px; height:42px; font-size:1rem;">KIET</div>
+                    <div>
+                        <strong style="color:#fff; display:block; font-size:0.95rem;">KOLKATA INSTITUTE</strong>
+                        <small style="color:#38bdf8;">Engineering & Technician</small>
+                    </div>
+                </div>
+                <div class="visitor-widget">
+                    <div>👥 <strong>Visitors:</strong> 156859</div>
+                    <div id="liveFooterClock" style="color:#9ca3af; font-size:0.82rem; margin-top:4px;"></div>
+                </div>
             </div>
-            <div>
+
+            <div class="v-footer-col">
                 <h4>Quick Links</h4>
-                <p style="font-size: 0.88rem;">
-                    <a href="javascript:void(0)" onclick="showMainCollegePage('about')" style="color:#cbd5e1; text-decoration:none;">About College</a><br>
-                    <a href="javascript:void(0)" onclick="showMainCollegePage('departments')" style="color:#cbd5e1; text-decoration:none;">Diploma Courses</a><br>
-                    <a href="javascript:void(0)" onclick="openDedicatedStudentPage()" style="color:#fde047; text-decoration:none;">Student Login Portal</a>
-                </p>
+                <ul>
+                    <li><a onclick="showMainCollegePage('about')">Know More About College</a></li>
+                    <li><a onclick="showMainCollegePage('about')">Principal's Message</a></li>
+                    <li><a onclick="openDedicatedStudentPage()" style="color:#38bdf8; font-weight:700;">Student Result Portal</a></li>
+                </ul>
             </div>
-            <div>
-                <h4>Contact Information</h4>
-                <p style="font-size: 0.88rem;">Email: registrar@kietkolkata.edu.in<br>Helpline: +91 98000 00000</p>
+
+            <div class="v-footer-col">
+                <h4>Useful Links</h4>
+                <ul>
+                    <li><a href="#affiliation">• AICTE INDIA</a></li>
+                    <li><a href="#affiliation">• WBSCT & VE & SD</a></li>
+                    <li><a href="#admission">• NATIONAL SCHOLARSHIP</a></li>
+                    <li><a href="#admission">• Aikyashree Scholarship</a></li>
+                    <li><a href="#admission">• SC, ST & OBC Scholarship</a></li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>📍 Kolkata, West Bengal, India</li>
+                    <li>📞 +91-9830721351</li>
+                    <li>✉ kietkolkata2013@gmail.com</li>
+                </ul>
             </div>
         </div>
-        <div class="footer-bottom">
+
+        <div class="v-footer-bottom">
             <span>&copy; 2013 - 2026 Kolkata Institute of Engineering and Technician. All Rights Reserved.</span>
-            <!-- Subtle Private Controller Login Button -->
-            <button class="secret-admin-trigger" onclick="openAdminModal()" title="Controller of Examinations Portal">🔒 Staff</button>
+            <!-- Private Admin Panel Trigger -->
+            <button class="secret-admin-trigger" onclick="openAdminModal()" title="Controller of Examinations">🔒 Staff</button>
         </div>
     </footer>
 
     <!-- ======================================================== -->
-    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (RESTRICTED ACCESS)     -->
+    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: A1B2C3@1432) -->
     <!-- ======================================================== -->
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
             <span class="close-btn" onclick="closeAdminModal()">&times;</span>
 
-            <!-- Private Admin Authentication -->
             <div id="adminLoginSection">
-                <div class="section-heading">
-                    <h3>Controller of Examinations - Private Login</h3>
-                    <p>Restricted Institutional Portal • Authorized Staff Only</p>
-                </div>
+                <h3 style="color:#0f172a; margin-bottom:4px;">Controller of Examinations - Private Login</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Restricted Institutional Portal • Authorized Staff Only</p>
                 <div id="adminError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:12px; font-size:0.9rem;">
                     Access Denied! Invalid Security Password.
                 </div>
                 <form onsubmit="loginAdmin(event)">
-                    <div class="form-group" style="margin-bottom:18px;">
+                    <div class="form-group">
                         <label>Admin Master Password</label>
                         <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
                     </div>
-                    <button type="submit" class="btn-gold" style="width:100%;">Verify & Open Admin Result Portal</button>
+                    <button type="submit" class="btn-submit-primary" style="width:100%;">Verify & Open Admin Result Portal</button>
                 </form>
             </div>
 
-            <!-- Private Admin Dashboard (Publish & Manage Semester Results) -->
             <div id="adminDashboardSection" style="display:none;">
-                <div class="section-heading">
-                    <h3>Examination Cell: Publish Semester Result</h3>
-                    <p>Enter student details, Roll/Reg No. & Semester marks to publish online</p>
-                </div>
+                <h3 style="color:#0f172a; margin-bottom:4px;">Examination Cell: Publish Semester Result</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Enter student details, Roll/Reg No. & Semester marks to publish online</p>
 
                 <form onsubmit="saveNewStudentResult(event)">
                     <div class="form-grid" style="margin-bottom:14px;">
@@ -1103,7 +1280,7 @@
                         </div>
                     </div>
 
-                    <h4 style="margin: 12px 0 8px; color: var(--secondary);">Enter Subject-wise Marks (Out of 100):</h4>
+                    <h4 style="margin: 12px 0 8px; color: #0f172a;">Enter Subject-wise Marks (Out of 100):</h4>
                     <div class="admin-subject-row">
                         <input type="text" id="sub1Name" placeholder="Subject 1 Name" value="Engineering Mathematics" required>
                         <input type="number" id="sub1Full" value="100" readonly>
@@ -1125,38 +1302,50 @@
                         <input type="number" id="sub4Obt" placeholder="Marks" min="0" max="100" required>
                     </div>
 
-                    <button type="submit" class="btn-gold" style="width:100%; margin-top:14px;">Save & Publish Semester Marksheet</button>
+                    <button type="submit" class="btn-submit-primary" style="width:100%; margin-top:10px;">Save & Publish Semester Marksheet</button>
                 </form>
 
                 <div id="adminSuccessMsg" style="display:none; margin-top:12px; background:#dcfce7; color:#166534; padding:10px; border-radius:4px; font-weight:600; text-align:center;">
-                    Semester Result Published Successfully! Student can now view it on their dashboard.
+                    Semester Result Published Successfully!
                 </div>
 
-                <!-- Published Records List -->
-                <div class="published-list-box">
-                    <h4 style="color: var(--secondary); margin-bottom: 10px;">Published Student Records (Admin View Only):</h4>
+                <div style="margin-top: 20px; border-top: 1px solid #cbd5e1; padding-top: 14px;">
+                    <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records (Admin View Only):</h4>
                     <div id="adminPublishedList"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Logic for Mobile Menu, Multi-Semester Student Portal & Private Admin Panel -->
     <script>
+        // Hero Slider Controls
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        function changeSlide(dir) {
+            slides[currentSlideIndex].classList.remove('active-slide');
+            currentSlideIndex = (currentSlideIndex + dir + slides.length) % slides.length;
+            slides[currentSlideIndex].classList.add('active-slide');
+        }
+        setInterval(() => changeSlide(1), 6000);
+
+        // Live Footer Clock (Like Video)
+        function updateFooterClock() {
+            const el = document.getElementById('liveFooterClock');
+            if (el) el.innerText = "🕒 " + new Date().toLocaleString();
+        }
+        setInterval(updateFooterClock, 1000);
+        updateFooterClock();
+
+        // Mobile Menu Toggle
+        function toggleMobileNav() {
+            document.getElementById('mainNavMenu').classList.toggle('open-mobile');
+        }
+        function closeMobileNav() {
+            document.getElementById('mainNavMenu').classList.remove('open-mobile');
+        }
+
+        // Student & Multi-Semester Database
         let currentLoggedInStudent = null;
-
-        // Toggle Mobile Hamburger Menu
-        function toggleMobileMenu() {
-            const navList = document.getElementById('mainNavList');
-            navList.classList.toggle('show-mobile-menu');
-        }
-
-        function closeMobileMenu() {
-            const navList = document.getElementById('mainNavList');
-            navList.classList.remove('show-mobile-menu');
-        }
-
-        // Default Multi-Semester Student Database
         const defaultStudents = {
             "KIET101": {
                 password: "12345",
@@ -1204,17 +1393,15 @@
 
         let studentRecords = JSON.parse(localStorage.getItem('kiet_students_multi_sem_db')) || defaultStudents;
 
-        // Switch to Separate Dedicated Student Login Page
         function openDedicatedStudentPage() {
-            closeMobileMenu();
+            closeMobileNav();
             document.getElementById('mainCollegeContent').style.display = 'none';
             document.getElementById('dedicatedStudentPage').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Switch Back to Main College Website & Scroll to Section
         function showMainCollegePage(sectionId) {
-            closeMobileMenu();
+            closeMobileNav();
             document.getElementById('dedicatedStudentPage').style.display = 'none';
             document.getElementById('mainCollegeContent').style.display = 'block';
             if (sectionId && document.getElementById(sectionId)) {
@@ -1246,30 +1433,23 @@
                 document.getElementById('studentLoginSection').style.display = 'none';
                 document.getElementById('studentDashboardSection').style.display = 'block';
 
-                // Clear login input fields immediately for security
                 document.getElementById('stuUserId').value = '';
                 document.getElementById('stuPassword').value = '';
 
-                // Build Semester Tabs (1st to 6th Semester)
                 const allSemesters = ["1st Semester", "2nd Semester", "3rd Semester", "4th Semester", "5th Semester", "6th Semester"];
                 const availableSemesters = Object.keys(stu.semesters || {});
                 let tabsHtml = "";
 
                 allSemesters.forEach((semName, index) => {
-                    const hasData = availableSemesters.includes(semName);
-                    if (hasData) {
+                    if (availableSemesters.includes(semName)) {
                         tabsHtml += `<button class="sem-tab-btn" id="tab_${index}" onclick="renderSemesterMarksheet('${semName}', 'tab_${index}')">${semName}</button>`;
                     }
                 });
 
                 document.getElementById('semesterTabsContainer').innerHTML = tabsHtml;
-
-                // Show first available semester automatically
                 const firstSem = availableSemesters[0] || "1st Semester";
                 const firstTabBtn = document.querySelector('.sem-tab-btn');
-                if (firstTabBtn) {
-                    renderSemesterMarksheet(firstSem, firstTabBtn.id);
-                }
+                if (firstTabBtn) renderSemesterMarksheet(firstSem, firstTabBtn.id);
             } else {
                 document.getElementById('studentError').style.display = 'block';
             }
@@ -1277,17 +1457,12 @@
 
         function renderSemesterMarksheet(semesterName, activeBtnId) {
             if (!currentLoggedInStudent) return;
-
-            // Highlight active semester button
             document.querySelectorAll('.sem-tab-btn').forEach(btn => btn.classList.remove('active-sem'));
-            if (document.getElementById(activeBtnId)) {
-                document.getElementById(activeBtnId).classList.add('active-sem');
-            }
+            if (document.getElementById(activeBtnId)) document.getElementById(activeBtnId).classList.add('active-sem');
 
             const stu = currentLoggedInStudent;
             document.getElementById('marksheetSubHeader').innerText = `Established: 2013 • Kolkata, West Bengal • Official Statement of Marks (${semesterName})`;
 
-            // Display Student Details (Strictly NO User ID or Password shown)
             document.getElementById('stuProfileMeta').innerHTML = `
                 <div style="grid-column: 1 / -1; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 4px;">
                     <strong>College Name:</strong> ${stu.collegeName || 'Kolkata Institute of Engineering and Technician'}
@@ -1301,10 +1476,7 @@
             `;
 
             const subjects = stu.semesters[semesterName] || [];
-            let rows = "";
-            let totalFull = 0;
-            let totalObt = 0;
-            let isPass = true;
+            let rows = "", totalFull = 0, totalObt = 0, isPass = true;
 
             subjects.forEach(sub => {
                 totalFull += Number(sub.full);
@@ -1339,7 +1511,7 @@
             document.getElementById('stuPassword').value = '';
         }
 
-        // Private Admin Panel Controls (Shortcut: Ctrl+Shift+A or Click 🔒 Staff)
+        // Private Admin Modal (Shortcut Ctrl+Shift+A or Click 🔒 Staff)
         document.addEventListener('keydown', function(e) {
             if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
                 e.preventDefault();
@@ -1350,7 +1522,6 @@
         function openAdminModal() {
             document.getElementById('adminPortalModal').style.display = 'flex';
         }
-
         function closeAdminModal() {
             document.getElementById('adminPortalModal').style.display = 'none';
             document.getElementById('adminLoginSection').style.display = 'block';
@@ -1361,8 +1532,6 @@
         function loginAdmin(e) {
             e.preventDefault();
             const adminPass = document.getElementById('adminPassInput').value.trim();
-
-            // Admin Password set to:A1B2C3@1432
             if (adminPass === "A1B2C3@1432") {
                 document.getElementById('adminError').style.display = 'none';
                 document.getElementById('adminLoginSection').style.display = 'none';
@@ -1378,7 +1547,6 @@
             const newId = document.getElementById('newStuId').value.trim().toUpperCase();
             const selectedSem = document.getElementById('newSemesterSelect').value;
 
-            // Preserve existing semesters if updating the same student
             const existingStudent = studentRecords[newId] || { semesters: {} };
             const updatedSemesters = existingStudent.semesters || {};
 
