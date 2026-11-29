@@ -107,13 +107,43 @@
             font-size: 0.95rem;
         }
 
-        /* Navigation Menu */
+        /* Navigation Menu & Mobile Collapsible Toggle */
         nav {
             background: var(--primary);
             position: sticky;
             top: 0;
             z-index: 999;
             box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        .mobile-nav-header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            color: #fff;
+        }
+        .hamburger-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mobile-quick-login {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
         }
         nav ul {
             list-style: none;
@@ -388,6 +418,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
         .btn-back {
             background: var(--secondary);
@@ -472,14 +504,18 @@
             padding-top: 12px;
             font-weight: 700;
             font-size: 0.98rem;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        /* Hidden Admin Modal */
+        /* ================================================= */
+        /* PRIVATE CONTROLLER OF EXAMINATIONS ADMIN MODAL    */
+        /* ================================================= */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(10, 37, 64, 0.85);
+            background: rgba(10, 37, 64, 0.90);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -489,13 +525,14 @@
         .modal-card {
             background: #fff;
             width: 100%;
-            max-width: 750px;
+            max-width: 780px;
             border-radius: 8px;
             padding: 28px;
             position: relative;
             max-height: 92vh;
             overflow-y: auto;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 5px solid var(--secondary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
         .close-btn {
             position: absolute;
@@ -511,6 +548,22 @@
             grid-template-columns: 2fr 1fr 1fr;
             gap: 10px;
             margin-bottom: 10px;
+        }
+        .published-list-box {
+            margin-top: 22px;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 16px;
+        }
+        .published-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
         }
 
         /* Footer */
@@ -541,27 +594,68 @@
             font-size: 0.85rem;
         }
         .secret-admin-trigger {
-            color: #475569;
+            color: #334155;
             background: none;
             border: none;
             cursor: pointer;
             font-size: 0.78rem;
             text-decoration: none;
+            transition: color 0.3s;
         }
         .secret-admin-trigger:hover {
             color: #94a3b8;
         }
 
+        /* Responsive Mobile Styles (Clean Collapsible Menu) */
         @media (max-width: 768px) {
-            .overview-grid, .wb-student-meta {
-                grid-template-columns: 1fr;
+            .top-bar {
+                display: none;
+            }
+            .main-header {
+                padding: 14px 5%;
+            }
+            .emblem {
+                width: 50px;
+                height: 50px;
+                font-size: 1.05rem;
             }
             .brand-title h1 {
-                font-size: 1.2rem;
+                font-size: 1.12rem;
+            }
+            .brand-title p {
+                font-size: 0.78rem;
             }
             .affiliation-tag {
                 text-align: left;
-                margin-top: 10px;
+                margin-top: 8px;
+                font-size: 0.78rem;
+            }
+            .mobile-nav-header {
+                display: flex;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                padding: 0;
+                border-top: 1px solid rgba(255,255,255,0.15);
+            }
+            nav ul.show-mobile-menu {
+                display: flex;
+            }
+            nav ul li {
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+            }
+            nav ul li.highlight-nav {
+                margin-left: 0;
+            }
+            .hero {
+                padding: 55px 5%;
+            }
+            .hero h2 {
+                font-size: 1.75rem;
+            }
+            .overview-grid, .wb-student-meta {
+                grid-template-columns: 1fr;
             }
         }
         @media print {
@@ -598,9 +692,13 @@
         </div>
     </header>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation Bar (Clean Collapsible Menu on Mobile) -->
     <nav>
-        <ul>
+        <div class="mobile-nav-header">
+            <button class="hamburger-btn" onclick="toggleMobileMenu()">☰ MENU</button>
+            <button class="mobile-quick-login" onclick="openDedicatedStudentPage()">Student Login</button>
+        </div>
+        <ul id="mainNavList">
             <li><a onclick="showMainCollegePage('home')">Home</a></li>
             <li><a onclick="showMainCollegePage('about')">About Institute</a></li>
             <li><a onclick="showMainCollegePage('departments')">Departments</a></li>
@@ -653,7 +751,7 @@
                     <ul class="notice-list">
                         <li>
                             <span class="notice-date">EXAMINATION CELL</span>
-                            Diploma Semester Results published online. Click <strong>Student Login</strong> on the top menu to view profile & marksheet.
+                            Diploma Semester Results published online. Click <strong>Student Login</strong> on the menu to view profile & marksheet.
                         </li>
                         <li>
                             <span class="notice-date">ADMISSION DESK</span>
@@ -668,7 +766,7 @@
             </div>
         </div>
 
-        <!-- Students Working & Practical Labs (Expanded Photo Gallery) -->
+        <!-- Students Working & Practical Labs -->
         <div style="background: #e2e8f0; padding: 55px 0;" id="labs">
             <div class="container" style="padding-top: 0; padding-bottom: 0;">
                 <div class="section-heading">
@@ -882,41 +980,45 @@
         </div>
         <div class="footer-bottom">
             <span>&copy; 2013 - 2026 Kolkata Institute of Engineering and Technician. All Rights Reserved.</span>
-            <!-- Subtle Hidden Admin Button -->
-            <button class="secret-admin-trigger" onclick="openAdminModal()" title="Authorized Personnel Only">🔒 Staff</button>
+            <!-- Subtle Private Controller Login Button -->
+            <button class="secret-admin-trigger" onclick="openAdminModal()" title="Controller of Examinations Portal">🔒 Staff</button>
         </div>
     </footer>
 
-    <!-- ========================================== -->
-    <!-- HIDDEN ADMIN RESULT ENTRY MODAL            -->
-    <!-- ========================================== -->
+    <!-- ======================================================== -->
+    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (RESTRICTED ACCESS)     -->
+    <!-- ======================================================== -->
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
             <span class="close-btn" onclick="closeAdminModal()">&times;</span>
 
-            <!-- Admin Login -->
+            <!-- Private Admin Authentication -->
             <div id="adminLoginSection">
                 <div class="section-heading">
-                    <h3>Controller of Examinations - Admin Login</h3>
-                    <p>Restricted Access • Result & Student Record Management</p>
+                    <h3>Controller of Examinations - Private Login</h3>
+                    <p>Restricted Institutional Portal • Authorized Staff Only</p>
                 </div>
-                <div id="adminError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:12px;">
-                    Incorrect Admin Password!
+                <div id="adminError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:12px; font-size:0.9rem;">
+                    Access Denied! Invalid Admin ID or Security Password.
                 </div>
                 <form onsubmit="loginAdmin(event)">
-                    <div class="form-group" style="margin-bottom:15px;">
-                        <label>Admin Master Password</label>
-                        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
+                    <div class="form-group" style="margin-bottom:14px;">
+                        <label>Admin / Controller ID</label>
+                        <input type="text" id="adminIdInput" placeholder="Enter Admin ID" required>
                     </div>
-                    <button type="submit" class="btn-gold" style="width:100%;">Access Admin Dashboard</button>
+                    <div class="form-group" style="margin-bottom:18px;">
+                        <label>Security Password</label>
+                        <input type="password" id="adminPassInput" placeholder="Enter Security Password" required>
+                    </div>
+                    <button type="submit" class="btn-gold" style="width:100%;">Verify & Open Result Portal</button>
                 </form>
             </div>
 
-            <!-- Admin Data Entry Form -->
+            <!-- Private Admin Dashboard (Publish & Manage Results) -->
             <div id="adminDashboardSection" style="display:none;">
                 <div class="section-heading">
-                    <h3>Student Result Data Entry (WB Board Auto-Result)</h3>
-                    <p>Enter student details & marks below to publish online result immediately</p>
+                    <h3>Examination Cell: Publish Student Result</h3>
+                    <p>Enter student details & marks to generate automatic West Bengal Board Result</p>
                 </div>
 
                 <form onsubmit="saveNewStudentResult(event)">
@@ -976,15 +1078,33 @@
 
                     <button type="submit" class="btn-gold" style="width:100%; margin-top:14px;">Save & Publish Online Result</button>
                 </form>
+
                 <div id="adminSuccessMsg" style="display:none; margin-top:12px; background:#dcfce7; color:#166534; padding:10px; border-radius:4px; font-weight:600; text-align:center;">
-                    Result Published! Student can now log in from the Student Login page.
+                    Result Published Successfully! Student can now log in from the Student Login page.
+                </div>
+
+                <!-- Published Records List -->
+                <div class="published-list-box">
+                    <h4 style="color: var(--secondary); margin-bottom: 10px;">Published Student Records:</h4>
+                    <div id="adminPublishedList"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Logic for Page Switching, Student Login & Admin Panel -->
+    <!-- JavaScript Logic for Mobile Menu, Student Portal & Private Admin Panel -->
     <script>
+        // Toggle Mobile Hamburger Menu
+        function toggleMobileMenu() {
+            const navList = document.getElementById('mainNavList');
+            navList.classList.toggle('show-mobile-menu');
+        }
+
+        function closeMobileMenu() {
+            const navList = document.getElementById('mainNavList');
+            navList.classList.remove('show-mobile-menu');
+        }
+
         // Default Student Record + LocalStorage Support
         const defaultStudents = {
             "KIET101": {
@@ -1006,6 +1126,7 @@
 
         // Switch to Separate Dedicated Student Login Page
         function openDedicatedStudentPage() {
+            closeMobileMenu();
             document.getElementById('mainCollegeContent').style.display = 'none';
             document.getElementById('dedicatedStudentPage').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1013,6 +1134,7 @@
 
         // Switch Back to Main College Website & Scroll to Section
         function showMainCollegePage(sectionId) {
+            closeMobileMenu();
             document.getElementById('dedicatedStudentPage').style.display = 'none';
             document.getElementById('mainCollegeContent').style.display = 'block';
             if (sectionId && document.getElementById(sectionId)) {
@@ -1091,27 +1213,42 @@
             document.getElementById('stuPassword').value = '';
         }
 
-        // Hidden Admin Panel Controls
+        // Private Admin Panel Controls (Also accessible via Ctrl+Shift+A)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                openAdminModal();
+            }
+        });
+
         function openAdminModal() {
             document.getElementById('adminPortalModal').style.display = 'flex';
         }
+
         function closeAdminModal() {
             document.getElementById('adminPortalModal').style.display = 'none';
             document.getElementById('adminLoginSection').style.display = 'block';
             document.getElementById('adminDashboardSection').style.display = 'none';
+            document.getElementById('adminIdInput').value = '';
             document.getElementById('adminPassInput').value = '';
         }
+
         function loginAdmin(e) {
             e.preventDefault();
-            const adminPass = document.getElementById('adminPassInput').value;
-            if (adminPass === "admin2013") {
+            const adminId = document.getElementById('adminIdInput').value.trim().toLowerCase();
+            const adminPass = document.getElementById('adminPassInput').value.trim();
+
+            // Private Admin Credentials: ID = admin | Password = admin2013
+            if (adminId === "admin" && adminPass === "admin2013") {
                 document.getElementById('adminError').style.display = 'none';
                 document.getElementById('adminLoginSection').style.display = 'none';
                 document.getElementById('adminDashboardSection').style.display = 'block';
+                renderPublishedList();
             } else {
                 document.getElementById('adminError').style.display = 'block';
             }
         }
+
         function saveNewStudentResult(e) {
             e.preventDefault();
             const newId = document.getElementById('newStuId').value.trim().toUpperCase();
@@ -1129,10 +1266,34 @@
                 ]
             };
             localStorage.setItem('kiet_students_db', JSON.stringify(studentRecords));
+            renderPublishedList();
             const msg = document.getElementById('adminSuccessMsg');
             msg.style.display = 'block';
             setTimeout(() => { msg.style.display = 'none'; }, 4000);
             e.target.reset();
+        }
+
+        function deleteStudentRecord(id) {
+            if (confirm(`Delete result record for ${id}?`)) {
+                delete studentRecords[id];
+                localStorage.setItem('kiet_students_db', JSON.stringify(studentRecords));
+                renderPublishedList();
+            }
+        }
+
+        function renderPublishedList() {
+            const listContainer = document.getElementById('adminPublishedList');
+            let html = "";
+            Object.keys(studentRecords).forEach(id => {
+                const s = studentRecords[id];
+                html += `
+                    <div class="published-item">
+                        <div><strong>${id}</strong> - ${s.name} (${s.dept}) | Pass: <code>${s.password}</code></div>
+                        <button onclick="deleteStudentRecord('${id}')" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Delete</button>
+                    </div>
+                `;
+            });
+            listContainer.innerHTML = html || "<p style='font-size:0.85rem; color:#64748b;'>No records found.</p>";
         }
     </script>
 
