@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -29,7 +29,7 @@
             overflow-x: hidden;
         }
 
-        /* 1. Top Black Utility Bar (Like Video) */
+        /* 1. Top Black Utility Bar */
         .top-utility-bar {
             background: #141414;
             color: #ffffff;
@@ -53,7 +53,7 @@
             gap: 6px;
         }
 
-        /* 2. Main Navigation Bar with Dropdowns (Like Video) */
+        /* 2. Main Navigation Bar with Dropdowns */
         header.main-navbar {
             background: #ffffff;
             padding: 10px 6%;
@@ -120,7 +120,7 @@
         .nav-menu > li > a:hover {
             color: #0284c7;
         }
-        /* Dropdown Menus (Like Video) */
+        /* Dropdown Menus */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -171,7 +171,7 @@
             cursor: pointer;
         }
 
-        /* 3. Red Highlights Ticker Bar (Like Video) */
+        /* 3. Red Highlights Ticker Bar */
         .highlights-bar {
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
@@ -203,7 +203,7 @@
             cursor: pointer;
         }
 
-        /* 4. Hero Slider Section (Like Video) */
+        /* 4. Hero Slider Section */
         .hero-slider {
             position: relative;
             height: 470px;
@@ -286,7 +286,7 @@
             font-weight: 800;
         }
 
-        /* 5. OUR COURSES Colored Cards (Exact Video Style) */
+        /* 5. OUR COURSES Colored Cards */
         .courses-cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -325,7 +325,7 @@
             color: rgba(255,255,255,0.92);
         }
 
-        /* 6. OUR AFFILIATION Cards (Like Video) */
+        /* 6. OUR AFFILIATION Cards */
         .affiliation-section {
             background: #f1f5f9;
         }
@@ -361,7 +361,7 @@
             font-size: 1.05rem;
         }
 
-        /* 7. Our Placement History Logos Strip (Like Video) */
+        /* 7. Our Placement History Logos Strip */
         .placement-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -388,7 +388,7 @@
             font-weight: 600;
         }
 
-        /* 8. ABOUT US Section with Classroom Photo (Like Video) */
+        /* 8. ABOUT US Section with Classroom Photo */
         .about-video-style {
             display: grid;
             grid-template-columns: 1fr 1.1fr;
@@ -429,7 +429,7 @@
             display: inline-block;
         }
 
-        /* 9. Blue-Green Gradient Infrastructure Counter Strip (Exact Video Style) */
+        /* 9. Blue-Green Gradient Infrastructure Counter Strip */
         .infra-counter-strip {
             background: linear-gradient(90deg, #0077b6 0%, #0ea5e9 45%, #16a34a 100%);
             color: #ffffff;
@@ -461,7 +461,7 @@
             margin-top: 4px;
         }
 
-        /* 10. Admission Cell Banner & Inquiry Form (Like Video) */
+        /* 10. Admission Cell Banner & Inquiry Form */
         .admission-cell-grid {
             display: grid;
             grid-template-columns: 1.1fr 1fr;
@@ -523,7 +523,7 @@
             color: #475569;
         }
 
-        /* 11. Dark Footer with Visitors Counter & Live Clock (Exact Video Style) */
+        /* 11. Dark Footer with Visitors Counter & Live Clock */
         footer.video-footer {
             background: #141414;
             color: #d1d5db;
@@ -636,6 +636,50 @@
             border-radius: 4px;
             font-size: 0.95rem;
         }
+
+        /* Live All-Caps CAPTCHA Box Styling */
+        .captcha-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .live-captcha-display {
+            flex: 1;
+            background: repeating-linear-gradient(
+                45deg,
+                #e2e8f0,
+                #e2e8f0 10px,
+                #f1f5f9 10px,
+                #f1f5f9 20px
+            );
+            border: 1px dashed #64748b;
+            border-radius: 4px;
+            padding: 8px 14px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #0f172a;
+            text-align: center;
+            user-select: none;
+            text-decoration: line-through rgba(128, 0, 0, 0.25);
+        }
+        .refresh-captcha-btn {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .refresh-captcha-btn:hover {
+            background: #0284c7;
+        }
+
         .btn-submit-primary {
             background: #0077b6;
             color: #fff;
@@ -816,7 +860,7 @@
 </head>
 <body>
 
-    <!-- 1. Top Black Bar (Video Style) -->
+    <!-- 1. Top Black Bar -->
     <div class="top-utility-bar">
         <div>Established: 2013 • Kolkata, West Bengal</div>
         <div class="top-contact-info">
@@ -825,7 +869,7 @@
         </div>
     </div>
 
-    <!-- 2. White Header & Dropdown Navbar (Video Style) -->
+    <!-- 2. White Header & Dropdown Navbar -->
     <header class="main-navbar">
         <div class="logo-area" onclick="showMainCollegePage('home')">
             <div class="logo-badge">KIET</div>
@@ -845,7 +889,7 @@
                 <div class="dropdown-content">
                     <a onclick="showMainCollegePage('about')">Principal's Message</a>
                     <a onclick="showMainCollegePage('affiliation')">Our Affiliations</a>
-                    <a onclick="showMainCollegePage('departments')">Academic Departments</a>
+                    <a onclick="showMainCollegePage('courses')">Academic Departments</a>
                     <a onclick="showMainCollegePage('admission')">Admission Cell</a>
                 </div>
             </li>
@@ -875,7 +919,7 @@
     <!-- ========================================================== -->
     <div id="mainCollegeContent">
         
-        <!-- 3. Red Highlights Ticker Bar (Video Style) -->
+        <!-- 3. Red Highlights Ticker Bar -->
         <div class="highlights-bar">
             <div class="highlights-tag">Highlights</div>
             <div class="highlights-marquee">
@@ -887,7 +931,7 @@
             </div>
         </div>
 
-        <!-- 4. Hero Image Slider (Video Style) -->
+        <!-- 4. Hero Image Slider -->
         <section class="hero-slider" id="home">
             <button class="slider-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
             <button class="slider-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
@@ -911,7 +955,7 @@
             </div>
         </section>
 
-        <!-- 5. OUR COURSES Colored Cards (Video Style) -->
+        <!-- 5. OUR COURSES Colored Cards -->
         <section class="section-block" id="courses">
             <div class="center-title">
                 <small>DIPLOMA PROGRAMS (EST. 2013)</small>
@@ -941,7 +985,7 @@
             </div>
         </section>
 
-        <!-- 6. OUR AFFILIATION (Video Style) -->
+        <!-- 6. OUR AFFILIATION -->
         <section class="section-block affiliation-section" id="affiliation">
             <div class="center-title">
                 <small>OUR AFFILIATION</small>
@@ -963,7 +1007,7 @@
             </div>
         </section>
 
-        <!-- 7. Our Placement History (Video Style) -->
+        <!-- 7. Our Placement History -->
         <section class="section-block" id="placement">
             <div class="center-title">
                 <small>INDUSTRY RECRUITERS</small>
@@ -993,7 +1037,7 @@
             </div>
         </section>
 
-        <!-- 8. ABOUT US Section (Video Style) -->
+        <!-- 8. ABOUT US Section -->
         <section class="section-block about-video-style" id="about">
             <div class="about-photo-frame">
                 <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning">
@@ -1006,7 +1050,7 @@
             </div>
         </section>
 
-        <!-- 9. Blue-Green Gradient Our Infrastructure Counter Strip (Video Style) -->
+        <!-- 9. Blue-Green Gradient Our Infrastructure Counter Strip -->
         <section class="infra-counter-strip" id="infra">
             <h2>Our Infrastructure</h2>
             <div class="counter-grid">
@@ -1064,7 +1108,7 @@
             </div>
         </section>
 
-        <!-- 10. Admission Cell Section (Video Style) -->
+        <!-- 10. Admission Cell Section -->
         <section class="section-block" id="admission">
             <div class="admission-cell-grid">
                 <div class="admission-call-box">
@@ -1091,7 +1135,7 @@
                 <span style="font-size: 0.88rem; font-weight: 700; color: #0f172a;">KIET STUDENT EXAMINATION PORTAL</span>
             </div>
 
-            <!-- Student Login Card (Clean - No Demo Credentials Shown) -->
+            <!-- Student Login Card with Live All-Caps CAPTCHA -->
             <div id="studentLoginSection" class="login-box-dedicated">
                 <h3 style="color:#0f172a; margin-bottom:4px;">Student Portal Login</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
@@ -1107,6 +1151,14 @@
                     <div class="form-group">
                         <label>Password</label>
                         <input type="password" id="stuPassword" placeholder="Enter your Password" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Live Security Captcha (Enter in Capital Letters)</label>
+                        <div class="captcha-row">
+                            <div class="live-captcha-display" id="liveCaptchaBox"></div>
+                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="Refresh Captcha">↻</button>
+                        </div>
+                        <input type="text" id="stuCaptchaInput" placeholder="TYPE CAPTCHA CODE HERE" style="text-transform: uppercase;" autocomplete="off" required>
                     </div>
                     <button type="submit" class="btn-submit-primary" style="width:100%;">Login & View Semester Marksheet</button>
                 </form>
@@ -1148,7 +1200,7 @@
         </div>
     </div>
 
-    <!-- 11. Dark Footer with Live Clock & Visitor Counter (Video Style) -->
+    <!-- 11. Dark Footer with Live Clock & Visitor Counter -->
     <footer class="video-footer">
         <div class="v-footer-grid">
             <div class="v-footer-col">
@@ -1203,7 +1255,7 @@
     </footer>
 
     <!-- ======================================================== -->
-    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: A1B2C3@1432) -->
+    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: কলকাতা @345) -->
     <!-- ======================================================== -->
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
@@ -1328,7 +1380,7 @@
         }
         setInterval(() => changeSlide(1), 6000);
 
-        // Live Footer Clock (Like Video)
+        // Live Footer Clock
         function updateFooterClock() {
             const el = document.getElementById('liveFooterClock');
             if (el) el.innerText = "🕒 " + new Date().toLocaleString();
@@ -1343,6 +1395,22 @@
         function closeMobileNav() {
             document.getElementById('mainNavMenu').classList.remove('open-mobile');
         }
+
+        // Live All-Caps CAPTCHA Generator
+        let currentCaptchaCode = "";
+        function generateLiveCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "";
+            for (let i = 0; i < 5; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            currentCaptchaCode = code;
+            const box = document.getElementById('liveCaptchaBox');
+            if (box) box.innerText = code;
+            const input = document.getElementById('stuCaptchaInput');
+            if (input) input.value = "";
+        }
+        generateLiveCaptcha();
 
         // Student & Multi-Semester Database
         let currentLoggedInStudent = null;
@@ -1395,6 +1463,7 @@
 
         function openDedicatedStudentPage() {
             closeMobileNav();
+            generateLiveCaptcha();
             document.getElementById('mainCollegeContent').style.display = 'none';
             document.getElementById('dedicatedStudentPage').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1425,16 +1494,28 @@
             e.preventDefault();
             const id = document.getElementById('stuUserId').value.trim().toUpperCase();
             const pass = document.getElementById('stuPassword').value.trim();
+            const enteredCaptcha = document.getElementById('stuCaptchaInput').value.trim().toUpperCase();
+            const errorBox = document.getElementById('studentError');
+
+            // Verify Live Captcha First
+            if (enteredCaptcha !== currentCaptchaCode) {
+                errorBox.innerText = "Incorrect Captcha Code! Please enter the exact capital letters shown.";
+                errorBox.style.display = 'block';
+                generateLiveCaptcha();
+                return;
+            }
+
             const stu = studentRecords[id];
 
             if (stu && stu.password === pass) {
                 currentLoggedInStudent = stu;
-                document.getElementById('studentError').style.display = 'none';
+                errorBox.style.display = 'none';
                 document.getElementById('studentLoginSection').style.display = 'none';
                 document.getElementById('studentDashboardSection').style.display = 'block';
 
                 document.getElementById('stuUserId').value = '';
                 document.getElementById('stuPassword').value = '';
+                document.getElementById('stuCaptchaInput').value = '';
 
                 const allSemesters = ["1st Semester", "2nd Semester", "3rd Semester", "4th Semester", "5th Semester", "6th Semester"];
                 const availableSemesters = Object.keys(stu.semesters || {});
@@ -1451,7 +1532,9 @@
                 const firstTabBtn = document.querySelector('.sem-tab-btn');
                 if (firstTabBtn) renderSemesterMarksheet(firstSem, firstTabBtn.id);
             } else {
-                document.getElementById('studentError').style.display = 'block';
+                errorBox.innerText = "Invalid User ID or Password! Please contact Examination Cell.";
+                errorBox.style.display = 'block';
+                generateLiveCaptcha();
             }
         }
 
@@ -1505,10 +1588,12 @@
 
         function logoutStudent() {
             currentLoggedInStudent = null;
+            generateLiveCaptcha();
             document.getElementById('studentLoginSection').style.display = 'block';
             document.getElementById('studentDashboardSection').style.display = 'none';
             document.getElementById('stuUserId').value = '';
             document.getElementById('stuPassword').value = '';
+            document.getElementById('stuCaptchaInput').value = '';
         }
 
         // Private Admin Modal (Shortcut Ctrl+Shift+A or Click 🔒 Staff)
@@ -1532,7 +1617,8 @@
         function loginAdmin(e) {
             e.preventDefault();
             const adminPass = document.getElementById('adminPassInput').value.trim();
-            if (adminPass === "A1B2C3@1432") {
+            const allowedPasswords = ["কলকাতা @345", "কলকাতা@345", "Kolkata@345", "Kolkata @345"];
+            if (allowedPasswords.includes(adminPass)) {
                 document.getElementById('adminError').style.display = 'none';
                 document.getElementById('adminLoginSection').style.display = 'none';
                 document.getElementById('adminDashboardSection').style.display = 'block';
