@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolkata Institute of Engineering and Technician | Diploma College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        /* Header & Navigation */
+        header {
+            background: #0a2540;
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo h1 {
+            font-size: 1.4rem;
+            color: #ffffff;
+        }
+        .logo span {
+            font-size: 0.85rem;
+            color: #00d4ff;
+            display: block;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #00d4ff;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 90px 20px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #e2e8f0;
+        }
+        .btn {
+            display: inline-block;
+            background: #00d4ff;
+            color: #0a2540;
+            padding: 12px 28px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #00b8e6;
+        }
+        /* Sections */
+        section {
+            padding: 60px 8%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #0a2540;
+            margin-bottom: 40px;
+        }
+        /* About Section */
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.05rem;
+            color: #4a5568;
+        }
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .course-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid #0a2540;
+            transition: transform 0.3s;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        .course-card h3 {
+            color: #0a2540;
+            margin-bottom: 10px;
+        }
+        .course-card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .badge {
+            background: #e6f7ff;
+            color: #0066cc;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        /* Facilities */
+        .facilities {
+            background: #eef2f6;
+        }
+        .fac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .fac-box {
+            background: #fff;
+            padding: 25px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .fac-box h4 {
+            color: #0a2540;
+            margin-bottom: 8px;
+        }
+        /* Admission & Contact Form */
+        .contact-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #0a2540;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .submit-btn {
+            width: 100%;
+            background: #0a2540;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #163a5f;
+        }
+        /* Footer */
+        footer {
+            background: #0a2540;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>Kolkata Institute of Engineering and Technician</h1>
+            <span>Shaping Future Technocrats & Engineers</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#admission">Admission</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>Welcome to Kolkata Institute of Engineering and Technician</h2>
+        <p>Empowering students with practical technical skills, modern laboratories, and industry-ready Diploma Engineering programs in Kolkata.</p>
+        <a href="#admission" class="btn">Apply for Admission</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Our Institute</h2>
+        <div class="about-content">
+            <p><strong>Kolkata Institute of Engineering and Technician (KIET)</strong> is dedicated to providing high-quality technical education and hands-on workshop training. Our goal is to bridge the gap between academic learning and industrial requirements, preparing students for successful engineering careers and entrepreneurship.</p>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">Diploma Engineering Courses</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <h3>Diploma in Electrical Engineering</h3>
+                <p>Focuses on power systems, electrical machines, industrial automation, and circuit design with practical lab training.</p>
+                <span class="badge">Duration: 3 Years</span>
+            </div>
+            <div class="course-card">
+                <h3>Diploma in Mechanical Engineering</h3>
+                <p>Covers manufacturing processes, CNC/VMC operations, thermodynamics, and machine design in modern workshops.</p>
+                <span class="badge">Duration: 3 Years</span>
+            </div>
+            <div class="course-card">
+                <h3>Diploma in Civil Engineering</h3>
+                <p>Training in structural design, surveying, construction management, and modern infrastructure development.</p>
+                <span class="badge">Duration: 3 Years</span>
+            </div>
+            <div class="course-card">
+                <h3>Diploma in Computer Science & Tech</h3>
+                <p>Learn programming, web development, networking, and database management for the growing IT industry.</p>
+                <span class="badge">Duration: 3 Years</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities" id="facilities">
+        <h2 class="section-title">Campus Facilities</h2>
+        <div class="fac-grid">
+            <div class="fac-box">
+                <h4>Modern Workshops & Labs</h4>
+                <p>Well-equipped electrical, mechanical, and computer laboratories for hands-on learning.</p>
+            </div>
+            <div class="fac-box">
+                <h4>Experienced Faculty</h4>
+                <p>Learn from qualified engineers and industry-experienced instructors.</p>
+            </div>
+            <div class="fac-box">
+                <h4>Placement Assistance</h4>
+                <p>Dedicated training and placement cell for campus interviews and industrial internships.</p>
+            </div>
+            <div class="fac-box">
+                <h4>Digital Library</h4>
+                <p>Access to technical books, engineering journals, and digital study resources.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Inquiry Section -->
+    <section id="admission">
+        <h2 class="section-title">Admission Inquiry</h2>
+        <div class="contact-container">
+            <form onsubmit="alert('Thank you! Your inquiry for Kolkata Institute of Engineering and Technician has been submitted.'); return false;">
+                <div class="form-group">
+                    <label>Student Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" placeholder="Enter 10-digit mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Qualification</label>
+                    <select required>
+                        <option value="">Select Qualification</option>
+                        <option value="10th">Class 10th (Madhyamik / Equivalent)</option>
+                        <option value="12th">Class 12th (HS / Vocational)</option>
+                        <option value="ITI">ITI Passed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Diploma Course</label>
+                    <select required>
+                        <option value="">Select Course</option>
+                        <option value="Electrical">Diploma in Electrical Engineering</option>
+                        <option value="Mechanical">Diploma in Mechanical Engineering</option>
+                        <option value="Civil">Diploma in Civil Engineering</option>
+                        <option value="CST">Diploma in Computer Science & Technology</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Kolkata Institute of Engineering and Technician</h3>
+        <p>Campus Location: Kolkata, West Bengal</p>
+        <p>Email: info@kietkolkata.edu.in | Phone: +91 98000 00000</p>
+        <p style="margin-top: 15px; font-size: 0.8rem;">&copy; 2026 Kolkata Institute of Engineering and Technician. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
