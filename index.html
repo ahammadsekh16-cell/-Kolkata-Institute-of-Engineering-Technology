@@ -120,7 +120,6 @@
         .nav-menu > li > a:hover {
             color: #0284c7;
         }
-        /* Dropdown Menus */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -1255,7 +1254,7 @@
     </footer>
 
     <!-- ======================================================== -->
-    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: কলকাতা @345) -->
+    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: kiet2013)    -->
     <!-- ======================================================== -->
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
@@ -1270,7 +1269,10 @@
                 <form onsubmit="loginAdmin(event)">
                     <div class="form-group">
                         <label>Admin Master Password</label>
-                        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
+                        <div style="display:flex; gap:8px;">
+                            <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
+                            <button type="button" onclick="toggleAdminPassView()" style="padding:0 14px; background:#e2e8f0; border:1px solid #cbd5e1; border-radius:4px; cursor:pointer; font-weight:600;">Show</button>
+                        </div>
                     </div>
                     <button type="submit" class="btn-submit-primary" style="width:100%;">Verify & Open Admin Result Portal</button>
                 </form>
@@ -1497,7 +1499,6 @@
             const enteredCaptcha = document.getElementById('stuCaptchaInput').value.trim().toUpperCase();
             const errorBox = document.getElementById('studentError');
 
-            // Verify Live Captcha First
             if (enteredCaptcha !== currentCaptchaCode) {
                 errorBox.innerText = "Incorrect Captcha Code! Please enter the exact capital letters shown.";
                 errorBox.style.display = 'block';
@@ -1604,6 +1605,11 @@
             }
         });
 
+        function toggleAdminPassView() {
+            const inp = document.getElementById('adminPassInput');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
         function openAdminModal() {
             document.getElementById('adminPortalModal').style.display = 'flex';
         }
@@ -1612,13 +1618,14 @@
             document.getElementById('adminLoginSection').style.display = 'block';
             document.getElementById('adminDashboardSection').style.display = 'none';
             document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminPassInput').type = 'password';
         }
 
         function loginAdmin(e) {
             e.preventDefault();
-            const adminPass = document.getElementById('adminPassInput').value.trim();
-            const allowedPasswords = ["কলকাতা @345", "কলকাতা@345", "Kolkata@345", "Kolkata @345"];
-            if (allowedPasswords.includes(adminPass)) {
+            const adminPass = document.getElementById('adminPassInput').value.trim().toLowerCase();
+            // Simple & Easy Admin Password: kiet2013
+            if (adminPass === "kiet2013") {
                 document.getElementById('adminError').style.display = 'none';
                 document.getElementById('adminLoginSection').style.display = 'none';
                 document.getElementById('adminDashboardSection').style.display = 'block';
