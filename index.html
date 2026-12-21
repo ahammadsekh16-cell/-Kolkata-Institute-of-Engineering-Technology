@@ -29,6 +29,54 @@
             overflow-x: hidden;
         }
 
+        /* Animations for Logos, Seals, Icons and Captcha */
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes logoGlow {
+            0%, 100% { box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35); }
+            50% { box-shadow: 0 6px 20px rgba(22, 163, 74, 0.55), 0 0 12px rgba(2, 132, 199, 0.45); }
+        }
+        @keyframes logoShimmer {
+            0% { left: -120%; }
+            55%, 100% { left: 150%; }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.35); }
+            50% { box-shadow: 0 0 0 9px rgba(2, 132, 199, 0); }
+        }
+        @keyframes partnerFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes iconBob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.06); }
+        }
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+        @keyframes captchaFlash {
+            0% { opacity: 0.2; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
         /* 1. Top Black Utility Bar */
         .top-utility-bar {
             background: #141414;
@@ -63,7 +111,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
         }
         .logo-area {
             display: flex;
@@ -83,7 +131,30 @@
             font-weight: 900;
             font-size: 1.2rem;
             letter-spacing: 0.5px;
-            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: logoFloat 3.4s ease-in-out infinite, logoGlow 3.4s ease-in-out infinite;
+            transition: transform 0.35s ease;
+        }
+        .logo-badge::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.55) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-22deg);
+            animation: logoShimmer 3.8s ease-in-out infinite;
+        }
+        .logo-area:hover .logo-badge {
+            animation-play-state: paused;
+            transform: scale(1.1) rotate(-4deg);
         }
         .logo-text h1 {
             font-size: 1.15rem;
@@ -127,7 +198,7 @@
             left: 0;
             background: #ffffff;
             min-width: 230px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
             border-top: 3px solid #0284c7;
             border-radius: 0 0 6px 6px;
             z-index: 1100;
@@ -225,23 +296,19 @@
         .slide.active-slide {
             display: flex;
         }
-        @keyframes fadeSlide {
-            from { opacity: 0.6; }
-            to { opacity: 1; }
-        }
         .slide h4 {
             font-size: 1.45rem;
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 8px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
         }
         .slide h2 {
             font-size: 3.1rem;
             font-weight: 800;
             margin-bottom: 18px;
-            text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
         }
         .slider-arrow {
             position: absolute;
@@ -295,24 +362,34 @@
             padding: 32px 26px;
             border-radius: 6px;
             color: #ffffff;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .course-color-card:hover {
             transform: translateY(-7px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
         }
         .card-blue { background: #0077b6; }
         .card-green { background: #16a34a; }
         .course-icon-box {
             width: 54px;
             height: 54px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.6rem;
             margin-bottom: 18px;
+            animation: iconBob 3.2s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        .course-color-card:nth-child(2) .course-icon-box { animation-delay: 0.4s; }
+        .course-color-card:nth-child(3) .course-icon-box { animation-delay: 0.8s; }
+        .course-color-card:nth-child(4) .course-icon-box { animation-delay: 1.2s; }
+        .course-color-card:hover .course-icon-box {
+            animation-play-state: paused;
+            transform: scale(1.14) rotate(6deg);
         }
         .course-color-card h3 {
             font-size: 1.3rem;
@@ -321,7 +398,7 @@
         .course-color-card p {
             font-size: 0.92rem;
             line-height: 1.65;
-            color: rgba(255,255,255,0.92);
+            color: rgba(255, 255, 255, 0.92);
         }
 
         /* 6. OUR AFFILIATION Cards */
@@ -338,22 +415,45 @@
             padding: 30px 20px;
             text-align: center;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             border-bottom: 4px solid #0284c7;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .aff-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px rgba(2, 132, 199, 0.16);
         }
         .aff-seal {
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 15px;
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 18px;
             border-radius: 50%;
-            background: #e0f2fe;
+            background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
             color: #0369a1;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border: 2px solid #0284c7;
+            position: relative;
+            animation: sealPulse 2.8s ease-in-out infinite, logoFloat 3.8s ease-in-out infinite;
+            transition: transform 0.35s ease;
+        }
+        .aff-seal::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 2px dashed rgba(2, 132, 199, 0.55);
+            animation: spinSlow 11s linear infinite;
+            pointer-events: none;
+        }
+        .aff-card:nth-child(2) .aff-seal { animation-delay: 0.5s; }
+        .aff-card:nth-child(3) .aff-seal { animation-delay: 1s; }
+        .aff-card:hover .aff-seal {
+            animation-play-state: paused;
+            transform: scale(1.1);
         }
         .aff-card h4 {
             color: #0f172a;
@@ -369,10 +469,40 @@
         .company-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 24px 15px;
             text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            animation: partnerFloat 4s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .company-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(2, 132, 199, 0.12) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-20deg);
+            animation: logoShimmer 4.5s ease-in-out infinite;
+        }
+        .company-card:nth-child(2) { animation-delay: 0.3s; }
+        .company-card:nth-child(3) { animation-delay: 0.6s; }
+        .company-card:nth-child(4) { animation-delay: 0.9s; }
+        .company-card:nth-child(5) { animation-delay: 1.2s; }
+        .company-card:hover {
+            animation-play-state: paused;
+            transform: translateY(-8px) scale(1.04);
+            border-color: #0284c7;
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.18);
         }
         .company-logo-text {
             font-size: 1.35rem;
@@ -380,6 +510,10 @@
             color: #0f172a;
             letter-spacing: 0.5px;
             margin-bottom: 6px;
+            transition: transform 0.3s ease;
+        }
+        .company-card:hover .company-logo-text {
+            transform: scale(1.08);
         }
         .company-card span {
             font-size: 0.85rem;
@@ -387,7 +521,7 @@
             font-weight: 600;
         }
 
-        /* 8. ABOUT US Section with Classroom Photo */
+        /* 8. ABOUT US Section */
         .about-video-style {
             display: grid;
             grid-template-columns: 1fr 1.1fr;
@@ -398,7 +532,7 @@
         .about-photo-frame img {
             width: 100%;
             border-radius: 8px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
         }
         .about-details small {
             color: #0284c7;
@@ -448,7 +582,12 @@
         .counter-box .c-icon {
             font-size: 2.2rem;
             margin-bottom: 10px;
+            display: inline-block;
+            animation: iconPulse 2.6s ease-in-out infinite;
         }
+        .counter-box:nth-child(2) .c-icon { animation-delay: 0.4s; }
+        .counter-box:nth-child(3) .c-icon { animation-delay: 0.8s; }
+        .counter-box:nth-child(4) .c-icon { animation-delay: 1.2s; }
         .counter-box .c-number {
             font-size: 2.6rem;
             font-weight: 800;
@@ -460,7 +599,7 @@
             margin-top: 4px;
         }
 
-        /* 10. Admission Cell Banner & Inquiry Form */
+        /* 10. Admission Cell Banner */
         .admission-cell-grid {
             display: grid;
             grid-template-columns: 1.1fr 1fr;
@@ -502,13 +641,17 @@
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
         .gallery-item img {
             width: 100%;
             height: 205px;
             object-fit: cover;
             display: block;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
         }
         .gallery-info {
             padding: 15px;
@@ -522,7 +665,7 @@
             color: #475569;
         }
 
-        /* 11. Dark Footer with Visitors Counter & Live Clock */
+        /* 11. Dark Footer */
         footer.video-footer {
             background: #141414;
             color: #d1d5db;
@@ -579,9 +722,7 @@
             color: #6b7280;
         }
 
-        /* ========================================================= */
-        /* DEDICATED STUDENT LOGIN & MULTI-SEMESTER MARKSHEET VIEW   */
-        /* ========================================================= */
+        /* DEDICATED STUDENT LOGIN, FORGOT PASSWORD & MARKSHEET */
         #dedicatedStudentPage {
             display: none;
             min-height: 78vh;
@@ -616,7 +757,7 @@
             padding: 35px;
             border-radius: 8px;
             border-top: 5px solid #0077b6;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         }
         .form-group {
             margin-bottom: 14px;
@@ -635,13 +776,66 @@
             border-radius: 4px;
             font-size: 0.95rem;
         }
+        .pass-input-row {
+            display: flex;
+            gap: 8px;
+        }
+        .pass-toggle-btn {
+            padding: 0 14px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .alert-error {
+            display: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+        .alert-success {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .forgot-link-row {
+            margin-top: 14px;
+            text-align: center;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .link-btn {
+            background: none;
+            border: none;
+            color: #0077b6;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .link-btn:hover {
+            color: #0369a1;
+        }
 
-        /* Live All-Caps CAPTCHA Box Styling */
+        /* Auto-Changing Live All-Caps CAPTCHA Box Styling */
         .captcha-row {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .live-captcha-display {
             flex: 1;
@@ -662,7 +856,10 @@
             color: #0f172a;
             text-align: center;
             user-select: none;
-            text-decoration: line-through rgba(128, 0, 0, 0.25);
+            text-decoration: line-through rgba(128, 0, 0, 0.28);
+        }
+        .captcha-flash {
+            animation: captchaFlash 0.4s ease;
         }
         .refresh-captcha-btn {
             background: #0f172a;
@@ -673,10 +870,34 @@
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.25s;
         }
         .refresh-captcha-btn:hover {
             background: #0284c7;
+            transform: rotate(90deg);
+        }
+        .captcha-timer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: #475569;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .captcha-progress-track {
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .captcha-progress-fill {
+            height: 100%;
+            width: 100%;
+            background: #16a34a;
+            transition: width 1s linear, background 0.3s ease;
         }
 
         .btn-submit-primary {
@@ -691,6 +912,10 @@
         }
         .btn-submit-primary:hover {
             background: #0369a1;
+        }
+        .btn-submit-primary:disabled {
+            opacity: 0.65;
+            cursor: wait;
         }
 
         .semester-tabs {
@@ -722,7 +947,7 @@
             border: 2px solid #000;
             padding: 25px;
             background: #fffdf7;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
         }
         .wb-header {
             text-align: center;
@@ -766,14 +991,12 @@
             gap: 8px;
         }
 
-        /* ========================================================= */
-        /* PRIVATE CONTROLLER OF EXAMINATIONS ADMIN MODAL            */
-        /* ========================================================= */
+        /* PRIVATE ADMIN MODAL */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.90);
+            background: rgba(15, 23, 42, 0.9);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -800,6 +1023,23 @@
             color: #64748b;
             font-weight: bold;
         }
+        .sync-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .sync-badge-ok { color: #166534; }
+        .sync-badge-warn { color: #b45309; }
+        .sync-badge-err { color: #b91c1c; }
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -837,7 +1077,7 @@
                 left: 0;
                 width: 100%;
                 background: #ffffff;
-                box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
                 padding: 10px 6%;
                 align-items: flex-start;
             }
@@ -849,6 +1089,7 @@
             .about-video-style, .admission-cell-grid, .v-footer-grid, .wb-student-meta {
                 grid-template-columns: 1fr;
             }
+            .login-box-dedicated { padding: 24px 18px; }
         }
         @media print {
             body * { visibility: hidden; }
@@ -859,7 +1100,6 @@
 </head>
 <body>
 
-    <!-- 1. Top Black Bar -->
     <div class="top-utility-bar">
         <div>Established: 2013 • Kolkata, West Bengal</div>
         <div class="top-contact-info">
@@ -868,13 +1108,12 @@
         </div>
     </div>
 
-    <!-- 2. White Header & Dropdown Navbar -->
     <header class="main-navbar">
         <div class="logo-area" onclick="showMainCollegePage('home')">
             <div class="logo-badge">KIET</div>
             <div class="logo-text">
                 <h1>Kolkata Institute of Engineering</h1>
-                <span>& Technician • Est. 2013</span>
+                <span>&amp; Technician • Est. 2013</span>
             </div>
         </div>
 
@@ -895,8 +1134,8 @@
             <li>
                 <a>Student's Area ▾</a>
                 <div class="dropdown-content">
-                    <a onclick="openDedicatedStudentPage()" style="font-weight:700; color:#0077b6;">Online Result & Marksheet</a>
-                    <a onclick="showMainCollegePage('labs')">Laboratories & Workshops</a>
+                    <a onclick="openDedicatedStudentPage()" style="font-weight:700; color:#0077b6;">Online Result &amp; Marksheet</a>
+                    <a onclick="showMainCollegePage('labs')">Laboratories &amp; Workshops</a>
                     <a onclick="showMainCollegePage('placement')">Placement Cell</a>
                     <a onclick="showMainCollegePage('courses')">Diploma Syllabus</a>
                 </div>
@@ -913,24 +1152,21 @@
         </ul>
     </header>
 
-    <!-- ========================================================== -->
-    <!-- MAIN COLLEGE WEBSITE CONTENT                               -->
-    <!-- ========================================================== -->
     <div id="mainCollegeContent">
-        
-        <!-- 3. Red Highlights Ticker Bar -->
+
         <div class="highlights-bar">
             <div class="highlights-tag">Highlights</div>
             <div class="highlights-marquee">
                 <marquee behavior="scroll" direction="left">
-                    Admission Open 2026-27 for 3-Year Diploma Engineering <span class="click-badge" onclick="showMainCollegePage('admission')">CLICK HERE</span>
+                    Admission Open 2026-27 for 3-Year Diploma Engineering
+                    <span class="click-badge" onclick="showMainCollegePage('admission')">CLICK HERE</span>
                     &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;
-                    Semester Examination Results (1st to 6th Semester) Published <span class="click-badge" onclick="openDedicatedStudentPage()">CLICK HERE</span>
+                    Semester Examination Results (1st to 6th Semester) Published
+                    <span class="click-badge" onclick="openDedicatedStudentPage()">CLICK HERE</span>
                 </marquee>
             </div>
         </div>
 
-        <!-- 4. Hero Image Slider -->
         <section class="hero-slider" id="home">
             <button class="slider-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
             <button class="slider-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
@@ -954,7 +1190,6 @@
             </div>
         </section>
 
-        <!-- 5. OUR COURSES Colored Cards -->
         <section class="section-block" id="courses">
             <div class="center-title">
                 <small>DIPLOMA PROGRAMS (EST. 2013)</small>
@@ -964,12 +1199,12 @@
                 <div class="course-color-card card-blue">
                     <div class="course-icon-box">🏗️</div>
                     <h3>Civil Engineering</h3>
-                    <p>The Department of Civil Engineering is one of the oldest engineering departments and well-equipped with state-of-the-art surveying & structural laboratories.</p>
+                    <p>The Department of Civil Engineering is one of the oldest engineering departments and well-equipped with state-of-the-art surveying &amp; structural laboratories.</p>
                 </div>
                 <div class="course-color-card card-green">
                     <div class="course-icon-box">💻</div>
                     <h3>Computer Science and Technology</h3>
-                    <p>Computer Science & Technology is a three-year diploma course that prepares students to work as software developers and network engineers in top enterprises.</p>
+                    <p>Computer Science &amp; Technology is a three-year diploma course that prepares students to work as software developers and network engineers in top enterprises.</p>
                 </div>
                 <div class="course-color-card card-blue">
                     <div class="course-icon-box">⚡</div>
@@ -984,7 +1219,6 @@
             </div>
         </section>
 
-        <!-- 6. OUR AFFILIATION -->
         <section class="section-block affiliation-section" id="affiliation">
             <div class="center-title">
                 <small>OUR AFFILIATION</small>
@@ -1001,12 +1235,11 @@
                 </div>
                 <div class="aff-card">
                     <div class="aff-seal">WBSCTE</div>
-                    <h4>West Bengal State Council of Technical & Vocational Education & Skill Development</h4>
+                    <h4>West Bengal State Council of Technical &amp; Vocational Education &amp; Skill Development</h4>
                 </div>
             </div>
         </section>
 
-        <!-- 7. Our Placement History -->
         <section class="section-block" id="placement">
             <div class="center-title">
                 <small>INDUSTRY RECRUITERS</small>
@@ -1023,7 +1256,7 @@
                 </div>
                 <div class="company-card">
                     <div class="company-logo-text" style="color:#e11d48;">Mahindra</div>
-                    <span>Mahindra & Mahindra</span>
+                    <span>Mahindra &amp; Mahindra</span>
                 </div>
                 <div class="company-card">
                     <div class="company-logo-text" style="color:#b91c1c;">MOTHERSON</div>
@@ -1036,7 +1269,6 @@
             </div>
         </section>
 
-        <!-- 8. ABOUT US Section -->
         <section class="section-block about-video-style" id="about">
             <div class="about-photo-frame">
                 <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning">
@@ -1049,7 +1281,6 @@
             </div>
         </section>
 
-        <!-- 9. Blue-Green Gradient Our Infrastructure Counter Strip -->
         <section class="infra-counter-strip" id="infra">
             <h2>Our Infrastructure</h2>
             <div class="counter-grid">
@@ -1076,38 +1307,36 @@
             </div>
         </section>
 
-        <!-- Students Working in Laboratories Gallery -->
         <section class="section-block" id="labs" style="background:#f8fafc;">
             <div class="center-title">
                 <small>HANDS-ON PRACTICAL TRAINING</small>
-                <h2>Students Working in Labs & Workshops</h2>
+                <h2>Students Working in Labs &amp; Workshops</h2>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item">
                     <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electrical Lab">
                     <div class="gallery-info">
-                        <h4>Electrical Control & Machines Lab</h4>
+                        <h4>Electrical Control &amp; Machines Lab</h4>
                         <p>Students testing industrial motor starters, transformers, and circuit boards.</p>
                     </div>
                 </div>
                 <div class="gallery-item">
                     <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Mechanical Workshop">
                     <div class="gallery-info">
-                        <h4>Mechanical & CNC Workshop</h4>
+                        <h4>Mechanical &amp; CNC Workshop</h4>
                         <p>Hands-on lathe operation, CNC machining, and precision component manufacturing.</p>
                     </div>
                 </div>
                 <div class="gallery-item">
                     <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Computer Lab">
                     <div class="gallery-info">
-                        <h4>Computer Science & CAD Lab</h4>
+                        <h4>Computer Science &amp; CAD Lab</h4>
                         <p>Students building software projects, AutoCAD blueprints, and technical reports.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 10. Admission Cell Section -->
         <section class="section-block" id="admission">
             <div class="admission-cell-grid">
                 <div class="admission-call-box">
@@ -1124,9 +1353,6 @@
 
     </div>
 
-    <!-- ========================================================== -->
-    <!-- SEPARATE DEDICATED STUDENT LOGIN & MULTI-SEMESTER RESULT   -->
-    <!-- ========================================================== -->
     <div id="dedicatedStudentPage">
         <div class="student-page-wrapper">
             <div class="back-home-bar">
@@ -1134,42 +1360,111 @@
                 <span style="font-size: 0.88rem; font-weight: 700; color: #0f172a;">KIET STUDENT EXAMINATION PORTAL</span>
             </div>
 
-            <!-- Student Login Card with Live All-Caps CAPTCHA -->
             <div id="studentLoginSection" class="login-box-dedicated">
                 <h3 style="color:#0f172a; margin-bottom:4px;">Student Portal Login</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
-                
-                <div id="studentError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:14px; font-size:0.9rem;">
-                    Invalid User ID or Password! Please contact Examination Cell.
-                </div>
+
+                <div id="studentError" class="alert-error"></div>
+                <div id="studentNotice" class="alert-success"></div>
+
                 <form onsubmit="loginStudent(event)">
                     <div class="form-group">
-                        <label>Student User ID</label>
-                        <input type="text" id="stuUserId" placeholder="Enter your Student User ID" autocomplete="off" required>
+                        <label for="stuRollNo">Roll Number</label>
+                        <input type="text" id="stuRollNo" placeholder="e.g. D2324-0101" style="text-transform: uppercase;" autocomplete="off" required>
                     </div>
                     <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="stuPassword" placeholder="Enter your Password" autocomplete="off" required>
+                        <label for="stuMobile">Mobile Number</label>
+                        <input type="tel" id="stuMobile" placeholder="Enter 10-digit registered mobile number" maxlength="15" autocomplete="off" required>
                     </div>
                     <div class="form-group">
-                        <label>Live Security Captcha (Enter in Capital Letters)</label>
+                        <label for="stuPassword">Password</label>
+                        <div class="pass-input-row">
+                            <input type="password" id="stuPassword" placeholder="Enter your Password" autocomplete="off" required>
+                            <button type="button" class="pass-toggle-btn" onclick="toggleInputVisibility('stuPassword', this)">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="stuCaptchaInput">Live Security Captcha (Auto-changes every 30s)</label>
                         <div class="captcha-row">
                             <div class="live-captcha-display" id="liveCaptchaBox"></div>
-                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="Refresh Captcha">↻</button>
+                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha(false)" title="Refresh Captcha">↻</button>
                         </div>
-                        <input type="text" id="stuCaptchaInput" placeholder="TYPE CAPTCHA CODE HERE" style="text-transform: uppercase;" autocomplete="off" required>
+                        <div class="captcha-timer-meta">
+                            <span id="captchaStatusText">Auto-refreshes with time</span>
+                            <span id="captchaCountdown">30s</span>
+                        </div>
+                        <div class="captcha-progress-track">
+                            <div class="captcha-progress-fill" id="captchaProgressBar"></div>
+                        </div>
+                        <input type="text" id="stuCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" autocomplete="off" required>
                     </div>
-                    <button type="submit" class="btn-submit-primary" style="width:100%;">Login & View Semester Marksheet</button>
+                    <button type="submit" id="stuLoginBtn" class="btn-submit-primary" style="width:100%;">Login &amp; View Semester Marksheet</button>
                 </form>
+
+                <div class="forgot-link-row">
+                    <button type="button" class="link-btn" onclick="openForgotPasswordView()">Forgot Password?</button>
+                </div>
             </div>
 
-            <!-- Student Dashboard & 1st to 6th Semester Marksheet -->
+            <div id="forgotPasswordSection" class="login-box-dedicated" style="display:none;">
+                <h3 style="color:#0f172a; margin-bottom:4px;">Reset Student Password</h3>
+                <p style="color:#64748b; font-size:0.88rem; margin-bottom:16px;">Verify your Roll Number and Registered Mobile Number to set a new password.</p>
+
+                <div id="fpError" class="alert-error"></div>
+                <div id="fpSuccess" class="alert-success"></div>
+
+                <form onsubmit="resetStudentPassword(event)">
+                    <div class="form-group">
+                        <label for="fpRollNo">Roll Number</label>
+                        <input type="text" id="fpRollNo" placeholder="e.g. D2324-0101" style="text-transform: uppercase;" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fpMobile">Registered Mobile Number</label>
+                        <input type="tel" id="fpMobile" placeholder="Enter 10-digit registered mobile number" maxlength="15" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fpNewPass">New Password</label>
+                        <div class="pass-input-row">
+                            <input type="password" id="fpNewPass" placeholder="Minimum 4 characters" minlength="4" autocomplete="off" required>
+                            <button type="button" class="pass-toggle-btn" onclick="toggleInputVisibility('fpNewPass', this)">Show</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fpConfirmPass">Confirm New Password</label>
+                        <input type="password" id="fpConfirmPass" placeholder="Re-enter new password" minlength="4" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fpCaptchaInput">Live Security Captcha (Auto-changes every 30s)</label>
+                        <div class="captcha-row">
+                            <div class="live-captcha-display" id="fpCaptchaBox"></div>
+                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha(false)" title="Refresh Captcha">↻</button>
+                        </div>
+                        <div class="captcha-timer-meta">
+                            <span id="fpCaptchaStatusText">Auto-refreshes with time</span>
+                            <span id="fpCaptchaCountdown">30s</span>
+                        </div>
+                        <div class="captcha-progress-track">
+                            <div class="captcha-progress-fill" id="fpCaptchaProgressBar"></div>
+                        </div>
+                        <input type="text" id="fpCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" autocomplete="off" required>
+                    </div>
+                    <button type="submit" id="fpResetBtn" class="btn-submit-primary" style="width:100%;">Verify &amp; Update Password</button>
+                </form>
+
+                <p style="font-size:0.8rem; color:#64748b; margin-top:12px; text-align:center;">
+                    Forgot your registered mobile number? Contact Exam Cell: +91-9830721351
+                </p>
+                <div class="forgot-link-row">
+                    <button type="button" class="link-btn" onclick="backToStudentLogin()">← Back to Student Login</button>
+                </div>
+            </div>
+
             <div id="studentDashboardSection" style="display:none;">
                 <div class="semester-tabs" id="semesterTabsContainer"></div>
 
                 <div id="printableMarksheet" class="wb-marksheet">
                     <div class="wb-header">
-                        <h4>WEST BENGAL STATE COUNCIL OF TECHNICAL & VOCATIONAL EDUCATION PATTERN</h4>
+                        <h4>WEST BENGAL STATE COUNCIL OF TECHNICAL &amp; VOCATIONAL EDUCATION PATTERN</h4>
                         <h3>KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h3>
                         <p style="font-size:0.85rem; font-weight:600;" id="marksheetSubHeader">Established: 2013 • Kolkata, West Bengal • Official Semester Statement of Marks</p>
                     </div>
@@ -1199,7 +1494,6 @@
         </div>
     </div>
 
-    <!-- 11. Dark Footer with Live Clock & Visitor Counter -->
     <footer class="video-footer">
         <div class="v-footer-grid">
             <div class="v-footer-col">
@@ -1207,7 +1501,7 @@
                     <div class="logo-badge" style="width:42px; height:42px; font-size:1rem;">KIET</div>
                     <div>
                         <strong style="color:#fff; display:block; font-size:0.95rem;">KOLKATA INSTITUTE</strong>
-                        <small style="color:#38bdf8;">Engineering & Technician</small>
+                        <small style="color:#38bdf8;">Engineering &amp; Technician</small>
                     </div>
                 </div>
                 <div class="visitor-widget">
@@ -1229,10 +1523,10 @@
                 <h4>Useful Links</h4>
                 <ul>
                     <li><a href="#affiliation">• AICTE INDIA</a></li>
-                    <li><a href="#affiliation">• WBSCT & VE & SD</a></li>
+                    <li><a href="#affiliation">• WBSCT &amp; VE &amp; SD</a></li>
                     <li><a href="#admission">• NATIONAL SCHOLARSHIP</a></li>
                     <li><a href="#admission">• Aikyashree Scholarship</a></li>
-                    <li><a href="#admission">• SC, ST & OBC Scholarship</a></li>
+                    <li><a href="#admission">• SC, ST &amp; OBC Scholarship</a></li>
                 </ul>
             </div>
 
@@ -1248,14 +1542,10 @@
 
         <div class="v-footer-bottom">
             <span>&copy; 2013 - 2026 Kolkata Institute of Engineering and Technician. All Rights Reserved.</span>
-            <!-- Private Admin Panel Trigger -->
             <button class="secret-admin-trigger" onclick="openAdminModal()" title="Controller of Examinations">🔒 Staff</button>
         </div>
     </footer>
 
-    <!-- ======================================================== -->
-    <!-- PRIVATE ADMIN RESULT ENTRY MODAL (Password: kiet2013)    -->
-    <!-- ======================================================== -->
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
             <span class="close-btn" onclick="closeAdminModal()">&times;</span>
@@ -1263,66 +1553,69 @@
             <div id="adminLoginSection">
                 <h3 style="color:#0f172a; margin-bottom:4px;">Controller of Examinations - Private Login</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Restricted Institutional Portal • Authorized Staff Only</p>
-                <div id="adminError" style="display:none; background:#fee2e2; color:#b91c1c; padding:10px; border-radius:4px; margin-bottom:12px; font-size:0.9rem;">
-                    Access Denied! Invalid Security Password.
-                </div>
+                <div id="adminError" class="alert-error">Access Denied! Invalid Security Password.</div>
                 <form onsubmit="loginAdmin(event)">
                     <div class="form-group">
-                        <label>Admin Master Password</label>
-                        <div style="display:flex; gap:8px;">
+                        <label for="adminPassInput">Admin Master Password</label>
+                        <div class="pass-input-row">
                             <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
-                            <button type="button" onclick="toggleAdminPassView()" style="padding:0 14px; background:#e2e8f0; border:1px solid #cbd5e1; border-radius:4px; cursor:pointer; font-weight:600;">Show</button>
+                            <button type="button" class="pass-toggle-btn" onclick="toggleInputVisibility('adminPassInput', this)">Show</button>
                         </div>
                     </div>
-                    <button type="submit" class="btn-submit-primary" style="width:100%;">Verify & Open Admin Result Portal</button>
+                    <button type="submit" class="btn-submit-primary" style="width:100%;">Verify &amp; Open Admin Result Portal</button>
                 </form>
             </div>
 
             <div id="adminDashboardSection" style="display:none;">
                 <h3 style="color:#0f172a; margin-bottom:4px;">Examination Cell: Publish Semester Result</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Enter student details, Roll/Reg No. & Semester marks to publish online</p>
+                <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Enter Roll No., Registered Mobile No., Password &amp; Semester marks to sync to Firebase</p>
+
+                <div class="sync-bar">
+                    <span id="fbStatusBadge" class="sync-badge-warn">Connecting to Firebase...</span>
+                    <button type="button" class="pass-toggle-btn" style="padding:5px 10px;" onclick="refreshAdminFromFirebase()">↻ Sync Now</button>
+                </div>
 
                 <form onsubmit="saveNewStudentResult(event)">
                     <div class="form-grid" style="margin-bottom:14px;">
                         <div class="form-group">
-                            <label>Student Login User ID</label>
-                            <input type="text" id="newStuId" placeholder="e.g. KIET102" required>
+                            <label for="newRollNo">Board Roll Number (Student Login)</label>
+                            <input type="text" id="newRollNo" placeholder="e.g. D2324-0451" style="text-transform: uppercase;" required>
                         </div>
                         <div class="form-group">
-                            <label>Student Login Password</label>
+                            <label for="newStuMobile">Registered Mobile Number</label>
+                            <input type="tel" id="newStuMobile" placeholder="e.g. 9876543210" maxlength="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newStuPass">Student Login Password</label>
                             <input type="text" id="newStuPass" placeholder="Create Password" required>
                         </div>
                         <div class="form-group">
-                            <label>Student Full Name</label>
+                            <label for="newStuName">Student Full Name</label>
                             <input type="text" id="newStuName" placeholder="Enter Student Name" required>
                         </div>
                         <div class="form-group">
-                            <label>Father's Name</label>
+                            <label for="newFatherName">Father's Name</label>
                             <input type="text" id="newFatherName" placeholder="Enter Father's Name" required>
                         </div>
                         <div class="form-group">
-                            <label>Board Roll Number</label>
-                            <input type="text" id="newRollNo" placeholder="e.g. D2324-0451" required>
+                            <label for="newRegNo">Registration Number</label>
+                            <input type="text" id="newRegNo" placeholder="e.g. REG-2023-88912" style="text-transform: uppercase;" required>
                         </div>
                         <div class="form-group">
-                            <label>Registration Number</label>
-                            <input type="text" id="newRegNo" placeholder="e.g. REG-2023-88912" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Department</label>
+                            <label for="newDept">Department</label>
                             <select id="newDept" required>
                                 <option>Diploma in Electrical Engineering</option>
                                 <option>Diploma in Mechanical Engineering</option>
                                 <option>Diploma in Civil Engineering</option>
-                                <option>Diploma in Computer Science & Technology</option>
+                                <option>Diploma in Computer Science &amp; Technology</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Pass Out Year / Session</label>
+                            <label for="newPassYear">Pass Out Year / Session</label>
                             <input type="text" id="newPassYear" placeholder="e.g. 2026" required>
                         </div>
                         <div class="form-group" style="grid-column: 1 / -1;">
-                            <label>Select Semester for Result Entry</label>
+                            <label for="newSemesterSelect">Select Semester for Result Entry</label>
                             <select id="newSemesterSelect" required>
                                 <option value="1st Semester">1st Semester</option>
                                 <option value="2nd Semester">2nd Semester</option>
@@ -1346,7 +1639,7 @@
                         <input type="number" id="sub2Obt" placeholder="Marks" min="0" max="100" required>
                     </div>
                     <div class="admin-subject-row">
-                        <input type="text" id="sub3Name" placeholder="Subject 3 Name" value="Applied Science & Tech" required>
+                        <input type="text" id="sub3Name" placeholder="Subject 3 Name" value="Applied Science &amp; Tech" required>
                         <input type="number" id="sub3Full" value="100" readonly>
                         <input type="number" id="sub3Obt" placeholder="Marks" min="0" max="100" required>
                     </div>
@@ -1356,12 +1649,11 @@
                         <input type="number" id="sub4Obt" placeholder="Marks" min="0" max="100" required>
                     </div>
 
-                    <button type="submit" class="btn-submit-primary" style="width:100%; margin-top:10px;">Save & Publish Semester Marksheet</button>
+                    <button type="submit" id="adminSaveBtn" class="btn-submit-primary" style="width:100%; margin-top:10px;">Save &amp; Publish to Firebase</button>
                 </form>
 
-                <div id="adminSuccessMsg" style="display:none; margin-top:12px; background:#dcfce7; color:#166534; padding:10px; border-radius:4px; font-weight:600; text-align:center;">
-                    Semester Result Published Successfully!
-                </div>
+                <div id="adminSuccessMsg" class="alert-success" style="margin-top:12px;"></div>
+                <div id="adminSaveErrMsg" class="alert-error" style="margin-top:12px;"></div>
 
                 <div style="margin-top: 20px; border-top: 1px solid #cbd5e1; padding-top: 14px;">
                     <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records (Admin View Only):</h4>
@@ -1372,19 +1664,75 @@
     </div>
 
     <script>
+        // Firebase Realtime Database Configuration (Attached from Subject B)
+        const FIREBASE_DB_URL = "https://kiet-a04f4-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v2";
+        const SEEDED_FLAG_KEY = "kiet_students_seeded_v2";
+        const CAPTCHA_INTERVAL_SEC = 30;
+        const ALL_SEMESTERS = [
+            "1st Semester",
+            "2nd Semester",
+            "3rd Semester",
+            "4th Semester",
+            "5th Semester",
+            "6th Semester"
+        ];
+
+        // Helpers
+        function escapeHtml(str) {
+            return String(str == null ? "" : str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function normalizeRollKey(roll) {
+            return String(roll || "")
+                .trim()
+                .toUpperCase()
+                .replace(/[^A-Z0-9_-]/g, "_");
+        }
+
+        function normalizeMobile(mob) {
+            const digits = String(mob || "").replace(/\D/g, "");
+            return digits.length > 10 ? digits.slice(-10) : digits;
+        }
+
+        function toggleInputVisibility(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            if (inp.type === "password") {
+                inp.type = "text";
+                btn.innerText = "Hide";
+            } else {
+                inp.type = "password";
+                btn.innerText = "Show";
+            }
+        }
+
+        function setFbBadge(text, cls) {
+            const el = document.getElementById("fbStatusBadge");
+            if (!el) return;
+            el.className = cls;
+            el.innerText = text;
+        }
+
         // Hero Slider Controls
         let currentSlideIndex = 0;
-        const slides = document.querySelectorAll('.slide');
+        const slides = document.querySelectorAll(".slide");
         function changeSlide(dir) {
-            slides[currentSlideIndex].classList.remove('active-slide');
+            if (!slides.length) return;
+            slides[currentSlideIndex].classList.remove("active-slide");
             currentSlideIndex = (currentSlideIndex + dir + slides.length) % slides.length;
-            slides[currentSlideIndex].classList.add('active-slide');
+            slides[currentSlideIndex].classList.add("active-slide");
         }
         setInterval(() => changeSlide(1), 6000);
 
         // Live Footer Clock
         function updateFooterClock() {
-            const el = document.getElementById('liveFooterClock');
+            const el = document.getElementById("liveFooterClock");
             if (el) el.innerText = "🕒 " + new Date().toLocaleString();
         }
         setInterval(updateFooterClock, 1000);
@@ -1392,33 +1740,95 @@
 
         // Mobile Menu Toggle
         function toggleMobileNav() {
-            document.getElementById('mainNavMenu').classList.toggle('open-mobile');
+            document.getElementById("mainNavMenu").classList.toggle("open-mobile");
         }
         function closeMobileNav() {
-            document.getElementById('mainNavMenu').classList.remove('open-mobile');
+            document.getElementById("mainNavMenu").classList.remove("open-mobile");
         }
 
-        // Live All-Caps CAPTCHA Generator
+        // Auto-Changing Live All-Caps CAPTCHA System
         let currentCaptchaCode = "";
-        function generateLiveCaptcha() {
+        let captchaSecondsLeft = CAPTCHA_INTERVAL_SEC;
+        let captchaTimerId = null;
+
+        function updateCaptchaCountdownUI(autoChangedMsg) {
+            const pct = Math.max(0, (captchaSecondsLeft / CAPTCHA_INTERVAL_SEC) * 100);
+            const barColor = captchaSecondsLeft > 15 ? "#16a34a" : (captchaSecondsLeft > 6 ? "#f59e0b" : "#e11d48");
+
+            ["captchaCountdown", "fpCaptchaCountdown"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = captchaSecondsLeft + "s";
+            });
+
+            ["captchaProgressBar", "fpCaptchaProgressBar"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.width = pct + "%";
+                    el.style.background = barColor;
+                }
+            });
+
+            if (autoChangedMsg) {
+                ["captchaStatusText", "fpCaptchaStatusText"].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerText = autoChangedMsg;
+                });
+            }
+        }
+
+        function generateLiveCaptcha(isAutoRefresh) {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             let code = "";
             for (let i = 0; i < 5; i++) {
                 code += chars.charAt(Math.floor(Math.random() * chars.length));
             }
             currentCaptchaCode = code;
-            const box = document.getElementById('liveCaptchaBox');
-            if (box) box.innerText = code;
-            const input = document.getElementById('stuCaptchaInput');
-            if (input) input.value = "";
-        }
-        generateLiveCaptcha();
+            captchaSecondsLeft = CAPTCHA_INTERVAL_SEC;
 
-        // Student & Multi-Semester Database
-        let currentLoggedInStudent = null;
+            ["liveCaptchaBox", "fpCaptchaBox"].forEach(id => {
+                const box = document.getElementById(id);
+                if (box) {
+                    box.innerText = code;
+                    box.classList.remove("captcha-flash");
+                    void box.offsetWidth;
+                    box.classList.add("captcha-flash");
+                }
+            });
+
+            ["stuCaptchaInput", "fpCaptchaInput"].forEach(id => {
+                const inp = document.getElementById(id);
+                if (inp) inp.value = "";
+            });
+
+            const msg = isAutoRefresh ? "Captcha auto-refreshed! Enter new code." : "Auto-refreshes every 30 seconds";
+            updateCaptchaCountdownUI(msg);
+        }
+
+        function startCaptchaTimer() {
+            stopCaptchaTimer();
+            generateLiveCaptcha(false);
+            captchaTimerId = setInterval(() => {
+                captchaSecondsLeft -= 1;
+                if (captchaSecondsLeft <= 0) {
+                    generateLiveCaptcha(true);
+                } else {
+                    updateCaptchaCountdownUI("");
+                }
+            }, 1000);
+        }
+
+        function stopCaptchaTimer() {
+            if (captchaTimerId) {
+                clearInterval(captchaTimerId);
+                captchaTimerId = null;
+            }
+        }
+
+        // Default Sample Student Record (keyed by Roll Number)
         const defaultStudents = {
-            "KIET101": {
+            "D2324-0101": {
                 password: "12345",
+                mobile: "9876543210",
                 name: "Arjun Chakraborty",
                 fatherName: "Subrata Chakraborty",
                 rollNo: "D2324-0101",
@@ -1461,25 +1871,168 @@
             }
         };
 
-        let studentRecords = JSON.parse(localStorage.getItem('kiet_students_multi_sem_db')) || defaultStudents;
+        let studentRecords = {};
+        try {
+            const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+            studentRecords = cached ? JSON.parse(cached) : Object.assign({}, defaultStudents);
+        } catch (err) {
+            studentRecords = Object.assign({}, defaultStudents);
+        }
+
+        function saveLocalCache() {
+            try {
+                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(studentRecords));
+            } catch (err) {
+                console.warn("Local cache save skipped:", err);
+            }
+        }
+
+        // Firebase REST API Methods
+        async function fetchAllStudentsFromFirebase() {
+            setFbBadge("Syncing with Firebase...", "sync-badge-warn");
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/students.json", { cache: "no-store" });
+                if (!res.ok) {
+                    setFbBadge("Firebase Read Blocked (HTTP " + res.status + ") - Using Local Backup", "sync-badge-err");
+                    return false;
+                }
+                const data = await res.json();
+                if (data && typeof data === "object") {
+                    studentRecords = data;
+                    saveLocalCache();
+                    localStorage.setItem(SEEDED_FLAG_KEY, "1");
+                    setFbBadge("Firebase Connected & Synced", "sync-badge-ok");
+                    return true;
+                }
+                if (data === null && !localStorage.getItem(SEEDED_FLAG_KEY)) {
+                    const seedOk = await saveStudentToFirebase("D2324-0101", defaultStudents["D2324-0101"]);
+                    studentRecords = Object.assign({}, defaultStudents);
+                    saveLocalCache();
+                    if (seedOk) {
+                        localStorage.setItem(SEEDED_FLAG_KEY, "1");
+                        setFbBadge("Firebase Connected (Sample Student Seeded)", "sync-badge-ok");
+                    } else {
+                        setFbBadge("Firebase Empty - Write Blocked (Check Rules)", "sync-badge-warn");
+                    }
+                    return true;
+                }
+                studentRecords = {};
+                saveLocalCache();
+                setFbBadge("Firebase Connected (0 Records)", "sync-badge-ok");
+                return true;
+            } catch (err) {
+                setFbBadge("Offline / Network Issue - Using Local Cache", "sync-badge-err");
+                return false;
+            }
+        }
+
+        async function fetchSingleStudentFromFirebase(safeKey) {
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", { cache: "no-store" });
+                if (!res.ok) {
+                    return { ok: false, data: studentRecords[safeKey] || null };
+                }
+                const data = await res.json();
+                if (data) {
+                    studentRecords[safeKey] = data;
+                    saveLocalCache();
+                }
+                return { ok: true, data: data };
+            } catch (err) {
+                return { ok: false, data: studentRecords[safeKey] || null };
+            }
+        }
+
+        async function saveStudentToFirebase(safeKey, record) {
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(record)
+                });
+                return res.ok;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function patchStudentPasswordInFirebase(safeKey, newPassword) {
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: newPassword })
+                });
+                return res.ok;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function deleteStudentFromFirebase(safeKey) {
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", {
+                    method: "DELETE"
+                });
+                return res.ok;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        // Initial silent cloud sync on load
+        fetchAllStudentsFromFirebase();
+
+        // Page Navigation
+        let currentLoggedInStudent = null;
 
         function openDedicatedStudentPage() {
             closeMobileNav();
-            generateLiveCaptcha();
-            document.getElementById('mainCollegeContent').style.display = 'none';
-            document.getElementById('dedicatedStudentPage').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById("mainCollegeContent").style.display = "none";
+            document.getElementById("dedicatedStudentPage").style.display = "block";
+            if (!currentLoggedInStudent) {
+                document.getElementById("studentLoginSection").style.display = "block";
+                document.getElementById("forgotPasswordSection").style.display = "none";
+                document.getElementById("studentDashboardSection").style.display = "none";
+                startCaptchaTimer();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function showMainCollegePage(sectionId) {
             closeMobileNav();
-            document.getElementById('dedicatedStudentPage').style.display = 'none';
-            document.getElementById('mainCollegeContent').style.display = 'block';
+            stopCaptchaTimer();
+            document.getElementById("dedicatedStudentPage").style.display = "none";
+            document.getElementById("mainCollegeContent").style.display = "block";
             if (sectionId && document.getElementById(sectionId)) {
-                document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+                document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
             } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: "smooth" });
             }
+        }
+
+        function openForgotPasswordView() {
+            document.getElementById("studentError").style.display = "none";
+            document.getElementById("studentNotice").style.display = "none";
+            document.getElementById("fpError").style.display = "none";
+            document.getElementById("fpSuccess").style.display = "none";
+            document.getElementById("studentLoginSection").style.display = "none";
+            document.getElementById("forgotPasswordSection").style.display = "block";
+            startCaptchaTimer();
+        }
+
+        function backToStudentLogin(noticeText) {
+            document.getElementById("forgotPasswordSection").style.display = "none";
+            document.getElementById("studentLoginSection").style.display = "block";
+            document.getElementById("studentError").style.display = "none";
+            const noticeEl = document.getElementById("studentNotice");
+            if (noticeText) {
+                noticeEl.innerText = noticeText;
+                noticeEl.style.display = "block";
+            } else {
+                noticeEl.style.display = "none";
+            }
+            startCaptchaTimer();
         }
 
         function calculateWBGrade(marks) {
@@ -1492,87 +2045,216 @@
             return "F (Fail)";
         }
 
-        function loginStudent(e) {
+        // Student Login (Roll Number + Mobile Number + Password + Auto-Changing Captcha)
+        async function loginStudent(e) {
             e.preventDefault();
-            const id = document.getElementById('stuUserId').value.trim().toUpperCase();
-            const pass = document.getElementById('stuPassword').value.trim();
-            const enteredCaptcha = document.getElementById('stuCaptchaInput').value.trim().toUpperCase();
-            const errorBox = document.getElementById('studentError');
+            const rollInput = document.getElementById("stuRollNo").value.trim().toUpperCase();
+            const safeKey = normalizeRollKey(rollInput);
+            const mobile = normalizeMobile(document.getElementById("stuMobile").value);
+            const pass = document.getElementById("stuPassword").value.trim();
+            const enteredCaptcha = document.getElementById("stuCaptchaInput").value.trim().toUpperCase();
+            const errorBox = document.getElementById("studentError");
+            const noticeBox = document.getElementById("studentNotice");
+            const loginBtn = document.getElementById("stuLoginBtn");
+
+            noticeBox.style.display = "none";
 
             if (enteredCaptcha !== currentCaptchaCode) {
-                errorBox.innerText = "Incorrect Captcha Code! Please enter the exact capital letters shown.";
-                errorBox.style.display = 'block';
-                generateLiveCaptcha();
+                errorBox.innerText = "Incorrect or expired Captcha! Please enter the latest capital letters.";
+                errorBox.style.display = "block";
+                generateLiveCaptcha(false);
+                return;
+            }
+            if (mobile.length !== 10) {
+                errorBox.innerText = "Please enter a valid 10-digit registered mobile number.";
+                errorBox.style.display = "block";
                 return;
             }
 
-            const stu = studentRecords[id];
+            loginBtn.disabled = true;
+            loginBtn.innerText = "Verifying with Firebase...";
+            errorBox.style.display = "none";
 
-            if (stu && stu.password === pass) {
+            const result = await fetchSingleStudentFromFirebase(safeKey);
+            let stu = result.data;
+            if (!stu && result.ok && safeKey === "D2324-0101" && !localStorage.getItem(SEEDED_FLAG_KEY)) {
+                stu = defaultStudents["D2324-0101"];
+            }
+
+            loginBtn.disabled = false;
+            loginBtn.innerText = "Login & View Semester Marksheet";
+
+            if (stu && normalizeMobile(stu.mobile) === mobile && String(stu.password) === pass) {
                 currentLoggedInStudent = stu;
-                errorBox.style.display = 'none';
-                document.getElementById('studentLoginSection').style.display = 'none';
-                document.getElementById('studentDashboardSection').style.display = 'block';
+                stopCaptchaTimer();
+                document.getElementById("studentLoginSection").style.display = "none";
+                document.getElementById("studentDashboardSection").style.display = "block";
 
-                document.getElementById('stuUserId').value = '';
-                document.getElementById('stuPassword').value = '';
-                document.getElementById('stuCaptchaInput').value = '';
+                document.getElementById("stuRollNo").value = "";
+                document.getElementById("stuMobile").value = "";
+                document.getElementById("stuPassword").value = "";
+                document.getElementById("stuCaptchaInput").value = "";
 
-                const allSemesters = ["1st Semester", "2nd Semester", "3rd Semester", "4th Semester", "5th Semester", "6th Semester"];
                 const availableSemesters = Object.keys(stu.semesters || {});
                 let tabsHtml = "";
+                let firstAvailableSem = "";
+                let firstTabId = "";
 
-                allSemesters.forEach((semName, index) => {
+                ALL_SEMESTERS.forEach((semName, index) => {
                     if (availableSemesters.includes(semName)) {
-                        tabsHtml += `<button class="sem-tab-btn" id="tab_${index}" onclick="renderSemesterMarksheet('${semName}', 'tab_${index}')">${semName}</button>`;
+                        const tabId = "tab_" + index;
+                        if (!firstAvailableSem) {
+                            firstAvailableSem = semName;
+                            firstTabId = tabId;
+                        }
+                        tabsHtml += `<button class="sem-tab-btn" id="${tabId}" onclick="renderSemesterMarksheet('${semName}', '${tabId}')">${semName}</button>`;
                     }
                 });
 
-                document.getElementById('semesterTabsContainer').innerHTML = tabsHtml;
-                const firstSem = availableSemesters[0] || "1st Semester";
-                const firstTabBtn = document.querySelector('.sem-tab-btn');
-                if (firstTabBtn) renderSemesterMarksheet(firstSem, firstTabBtn.id);
+                document.getElementById("semesterTabsContainer").innerHTML = tabsHtml || "<span>No semester marks published yet.</span>";
+                if (firstAvailableSem && firstTabId) {
+                    renderSemesterMarksheet(firstAvailableSem, firstTabId);
+                }
             } else {
-                errorBox.innerText = "Invalid User ID or Password! Please contact Examination Cell.";
-                errorBox.style.display = 'block';
-                generateLiveCaptcha();
+                errorBox.innerText = "Invalid Roll Number, Mobile Number, or Password! Contact Examination Cell.";
+                errorBox.style.display = "block";
+                generateLiveCaptcha(false);
             }
+        }
+
+        // Forgot Password Flow (Roll Number + Registered Mobile Number + New Password)
+        async function resetStudentPassword(e) {
+            e.preventDefault();
+            const rollInput = document.getElementById("fpRollNo").value.trim().toUpperCase();
+            const safeKey = normalizeRollKey(rollInput);
+            const mobile = normalizeMobile(document.getElementById("fpMobile").value);
+            const newPass = document.getElementById("fpNewPass").value.trim();
+            const confirmPass = document.getElementById("fpConfirmPass").value.trim();
+            const enteredCaptcha = document.getElementById("fpCaptchaInput").value.trim().toUpperCase();
+            const errBox = document.getElementById("fpError");
+            const okBox = document.getElementById("fpSuccess");
+            const btn = document.getElementById("fpResetBtn");
+
+            errBox.style.display = "none";
+            okBox.style.display = "none";
+
+            if (enteredCaptcha !== currentCaptchaCode) {
+                errBox.innerText = "Incorrect or expired Captcha! Please enter the latest capital letters.";
+                errBox.style.display = "block";
+                generateLiveCaptcha(false);
+                return;
+            }
+            if (mobile.length !== 10) {
+                errBox.innerText = "Please enter a valid 10-digit registered mobile number.";
+                errBox.style.display = "block";
+                return;
+            }
+            if (newPass.length < 4) {
+                errBox.innerText = "New password must be at least 4 characters long.";
+                errBox.style.display = "block";
+                return;
+            }
+            if (newPass !== confirmPass) {
+                errBox.innerText = "New password and Confirm password do not match.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Updating Password...";
+
+            const res = await fetchSingleStudentFromFirebase(safeKey);
+            let stu = res.data;
+            if (!stu && res.ok && safeKey === "D2324-0101" && !localStorage.getItem(SEEDED_FLAG_KEY)) {
+                stu = defaultStudents["D2324-0101"];
+            }
+
+            if (!stu || normalizeMobile(stu.mobile) !== mobile) {
+                btn.disabled = false;
+                btn.innerText = "Verify & Update Password";
+                errBox.innerText = "Roll Number or Registered Mobile Number does not match our records.";
+                errBox.style.display = "block";
+                generateLiveCaptcha(false);
+                return;
+            }
+
+            const patched = await patchStudentPasswordInFirebase(safeKey, newPass);
+            if (!patched && res.ok) {
+                btn.disabled = false;
+                btn.innerText = "Verify & Update Password";
+                errBox.innerText = "Could not update password in Firebase. Check database rules or contact Exam Cell.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            stu.password = newPass;
+            studentRecords[safeKey] = stu;
+            saveLocalCache();
+
+            btn.disabled = false;
+            btn.innerText = "Verify & Update Password";
+
+            document.getElementById("fpRollNo").value = "";
+            document.getElementById("fpMobile").value = "";
+            document.getElementById("fpNewPass").value = "";
+            document.getElementById("fpConfirmPass").value = "";
+            document.getElementById("fpCaptchaInput").value = "";
+
+            const successMsg = patched
+                ? "Password updated in Firebase! Login with your Roll Number, Mobile Number, and new Password."
+                : "Password updated locally (offline). Check Firebase write rules to sync across devices.";
+            okBox.innerText = successMsg;
+            okBox.style.display = "block";
+
+            setTimeout(() => {
+                if (document.getElementById("forgotPasswordSection").style.display !== "none") {
+                    backToStudentLogin(successMsg);
+                }
+            }, 2200);
         }
 
         function renderSemesterMarksheet(semesterName, activeBtnId) {
             if (!currentLoggedInStudent) return;
-            document.querySelectorAll('.sem-tab-btn').forEach(btn => btn.classList.remove('active-sem'));
-            if (document.getElementById(activeBtnId)) document.getElementById(activeBtnId).classList.add('active-sem');
+            document.querySelectorAll(".sem-tab-btn").forEach(btn => btn.classList.remove("active-sem"));
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) activeBtn.classList.add("active-sem");
 
             const stu = currentLoggedInStudent;
-            document.getElementById('marksheetSubHeader').innerText = `Established: 2013 • Kolkata, West Bengal • Official Statement of Marks (${semesterName})`;
+            const college = stu.collegeName || "Kolkata Institute of Engineering and Technician";
+            document.getElementById("marksheetSubHeader").innerText =
+                "Established: 2013 • Kolkata, West Bengal • Official Statement of Marks (" + semesterName + ")";
 
-            document.getElementById('stuProfileMeta').innerHTML = `
+            document.getElementById("stuProfileMeta").innerHTML = `
                 <div style="grid-column: 1 / -1; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 4px;">
-                    <strong>College Name:</strong> ${stu.collegeName || 'Kolkata Institute of Engineering and Technician'}
+                    <strong>College Name:</strong> ${escapeHtml(college)}
                 </div>
-                <div><strong>Student Name:</strong> ${stu.name}</div>
-                <div><strong>Roll Number:</strong> ${stu.rollNo}</div>
-                <div><strong>Father's Name:</strong> ${stu.fatherName}</div>
-                <div><strong>Registration Number:</strong> ${stu.regNo}</div>
-                <div><strong>Department:</strong> ${stu.dept}</div>
-                <div><strong>Examination / Pass Out:</strong> ${semesterName} (${stu.passOutYear})</div>
+                <div><strong>Student Name:</strong> ${escapeHtml(stu.name)}</div>
+                <div><strong>Roll Number:</strong> ${escapeHtml(stu.rollNo)}</div>
+                <div><strong>Father's Name:</strong> ${escapeHtml(stu.fatherName)}</div>
+                <div><strong>Registration Number:</strong> ${escapeHtml(stu.regNo)}</div>
+                <div><strong>Department:</strong> ${escapeHtml(stu.dept)}</div>
+                <div><strong>Examination / Pass Out:</strong> ${escapeHtml(semesterName)} (${escapeHtml(stu.passOutYear)})</div>
             `;
 
-            const subjects = stu.semesters[semesterName] || [];
-            let rows = "", totalFull = 0, totalObt = 0, isPass = true;
+            const subjects = (stu.semesters && stu.semesters[semesterName]) ? stu.semesters[semesterName] : [];
+            let rows = "";
+            let totalFull = 0;
+            let totalObt = 0;
+            let isPass = true;
 
             subjects.forEach(sub => {
-                totalFull += Number(sub.full);
-                totalObt += Number(sub.obtained);
-                if (Number(sub.obtained) < 40) isPass = false;
+                const full = Number(sub.full);
+                const obt = Number(sub.obtained);
+                totalFull += full;
+                totalObt += obt;
+                if (obt < 40) isPass = false;
 
                 rows += `
                     <tr>
-                        <td>${sub.name}</td>
-                        <td>${sub.full}</td>
-                        <td><strong>${sub.obtained}</strong></td>
-                        <td>${calculateWBGrade(Number(sub.obtained))}</td>
+                        <td>${escapeHtml(sub.name)}</td>
+                        <td>${full}</td>
+                        <td><strong>${obt}</strong></td>
+                        <td>${calculateWBGrade(obt)}</td>
                     </tr>
                 `;
             });
@@ -1580,122 +2262,178 @@
             const percentage = totalFull > 0 ? ((totalObt / totalFull) * 100).toFixed(2) : "0.00";
             const statusText = isPass ? "PASSED (QUALIFIED)" : "BACKLOG / FAIL";
 
-            document.getElementById('stuMarksTableBody').innerHTML = rows;
-            document.getElementById('stuResultSummary').innerHTML = `
+            document.getElementById("stuMarksTableBody").innerHTML = rows;
+            document.getElementById("stuResultSummary").innerHTML = `
                 <span>Grand Total: ${totalObt} / ${totalFull} (${percentage}%)</span>
-                <span style="color: ${isPass ? '#166534' : '#b91c1c'};">Result Status: ${statusText}</span>
+                <span style="color: ${isPass ? "#166534" : "#b91c1c"};">Result Status: ${statusText}</span>
             `;
         }
 
         function logoutStudent() {
             currentLoggedInStudent = null;
-            generateLiveCaptcha();
-            document.getElementById('studentLoginSection').style.display = 'block';
-            document.getElementById('studentDashboardSection').style.display = 'none';
-            document.getElementById('stuUserId').value = '';
-            document.getElementById('stuPassword').value = '';
-            document.getElementById('stuCaptchaInput').value = '';
+            document.getElementById("studentDashboardSection").style.display = "none";
+            document.getElementById("forgotPasswordSection").style.display = "none";
+            document.getElementById("studentLoginSection").style.display = "block";
+            document.getElementById("stuRollNo").value = "";
+            document.getElementById("stuMobile").value = "";
+            document.getElementById("stuPassword").value = "";
+            document.getElementById("stuCaptchaInput").value = "";
+            document.getElementById("studentNotice").style.display = "none";
+            startCaptchaTimer();
         }
 
-        // Private Admin Modal (Shortcut Ctrl+Shift+A or Click 🔒 Staff)
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        // Private Admin Modal (Shortcut Ctrl+Shift+A or Click Staff)
+        document.addEventListener("keydown", function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
                 e.preventDefault();
                 openAdminModal();
             }
         });
 
-        function toggleAdminPassView() {
-            const inp = document.getElementById('adminPassInput');
-            inp.type = inp.type === 'password' ? 'text' : 'password';
-        }
-
         function openAdminModal() {
-            document.getElementById('adminPortalModal').style.display = 'flex';
+            document.getElementById("adminPortalModal").style.display = "flex";
         }
         function closeAdminModal() {
-            document.getElementById('adminPortalModal').style.display = 'none';
-            document.getElementById('adminLoginSection').style.display = 'block';
-            document.getElementById('adminDashboardSection').style.display = 'none';
-            document.getElementById('adminPassInput').value = '';
-            document.getElementById('adminPassInput').type = 'password';
+            document.getElementById("adminPortalModal").style.display = "none";
+            document.getElementById("adminLoginSection").style.display = "block";
+            document.getElementById("adminDashboardSection").style.display = "none";
+            document.getElementById("adminPassInput").value = "";
+            document.getElementById("adminPassInput").type = "password";
+            document.getElementById("adminError").style.display = "none";
         }
 
-        function loginAdmin(e) {
+        async function refreshAdminFromFirebase() {
+            await fetchAllStudentsFromFirebase();
+            renderPublishedList();
+        }
+
+        async function loginAdmin(e) {
             e.preventDefault();
-            const adminPass = document.getElementById('adminPassInput').value.trim().toLowerCase();
-            // Simple & Easy Admin Password: kiet2013
+            const adminPass = document.getElementById("adminPassInput").value.trim().toLowerCase();
             if (adminPass === "kiet2013") {
-                document.getElementById('adminError').style.display = 'none';
-                document.getElementById('adminLoginSection').style.display = 'none';
-                document.getElementById('adminDashboardSection').style.display = 'block';
+                document.getElementById("adminError").style.display = "none";
+                document.getElementById("adminLoginSection").style.display = "none";
+                document.getElementById("adminDashboardSection").style.display = "block";
                 renderPublishedList();
+                await refreshAdminFromFirebase();
             } else {
-                document.getElementById('adminError').style.display = 'block';
+                document.getElementById("adminError").style.display = "block";
             }
         }
 
-        function saveNewStudentResult(e) {
+        async function saveNewStudentResult(e) {
             e.preventDefault();
-            const newId = document.getElementById('newStuId').value.trim().toUpperCase();
-            const selectedSem = document.getElementById('newSemesterSelect').value;
+            const rawRoll = document.getElementById("newRollNo").value.trim().toUpperCase();
+            const safeKey = normalizeRollKey(rawRoll);
+            const mobile = normalizeMobile(document.getElementById("newStuMobile").value);
+            const selectedSem = document.getElementById("newSemesterSelect").value;
+            const saveBtn = document.getElementById("adminSaveBtn");
+            const okMsg = document.getElementById("adminSuccessMsg");
+            const errMsg = document.getElementById("adminSaveErrMsg");
 
-            const existingStudent = studentRecords[newId] || { semesters: {} };
-            const updatedSemesters = existingStudent.semesters || {};
+            okMsg.style.display = "none";
+            errMsg.style.display = "none";
+
+            if (mobile.length !== 10) {
+                errMsg.innerText = "Please enter a valid 10-digit Mobile Number.";
+                errMsg.style.display = "block";
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.innerText = "Saving to Firebase...";
+
+            const existingRemote = await fetchSingleStudentFromFirebase(safeKey);
+            const existingStudent = existingRemote.data || studentRecords[safeKey] || { semesters: {} };
+            const updatedSemesters = Object.assign({}, existingStudent.semesters || {});
 
             updatedSemesters[selectedSem] = [
-                { name: document.getElementById('sub1Name').value, full: 100, obtained: document.getElementById('sub1Obt').value },
-                { name: document.getElementById('sub2Name').value, full: 100, obtained: document.getElementById('sub2Obt').value },
-                { name: document.getElementById('sub3Name').value, full: 100, obtained: document.getElementById('sub3Obt').value },
-                { name: document.getElementById('sub4Name').value, full: 100, obtained: document.getElementById('sub4Obt').value }
+                { name: document.getElementById("sub1Name").value.trim(), full: 100, obtained: Number(document.getElementById("sub1Obt").value) },
+                { name: document.getElementById("sub2Name").value.trim(), full: 100, obtained: Number(document.getElementById("sub2Obt").value) },
+                { name: document.getElementById("sub3Name").value.trim(), full: 100, obtained: Number(document.getElementById("sub3Obt").value) },
+                { name: document.getElementById("sub4Name").value.trim(), full: 100, obtained: Number(document.getElementById("sub4Obt").value) }
             ];
 
-            studentRecords[newId] = {
-                password: document.getElementById('newStuPass').value.trim(),
-                name: document.getElementById('newStuName').value.trim(),
-                fatherName: document.getElementById('newFatherName').value.trim(),
-                rollNo: document.getElementById('newRollNo').value.trim().toUpperCase(),
-                regNo: document.getElementById('newRegNo').value.trim().toUpperCase(),
+            const record = {
+                password: document.getElementById("newStuPass").value.trim(),
+                mobile: mobile,
+                name: document.getElementById("newStuName").value.trim(),
+                fatherName: document.getElementById("newFatherName").value.trim(),
+                rollNo: rawRoll,
+                regNo: document.getElementById("newRegNo").value.trim().toUpperCase(),
                 collegeName: "Kolkata Institute of Engineering and Technician",
-                dept: document.getElementById('newDept').value,
-                passOutYear: document.getElementById('newPassYear').value.trim(),
+                dept: document.getElementById("newDept").value,
+                passOutYear: document.getElementById("newPassYear").value.trim(),
                 semesters: updatedSemesters
             };
 
-            localStorage.setItem('kiet_students_multi_sem_db', JSON.stringify(studentRecords));
+            const savedRemote = await saveStudentToFirebase(safeKey, record);
+            studentRecords[safeKey] = record;
+            localStorage.setItem(SEEDED_FLAG_KEY, "1");
+            saveLocalCache();
             renderPublishedList();
-            const msg = document.getElementById('adminSuccessMsg');
-            msg.style.display = 'block';
-            setTimeout(() => { msg.style.display = 'none'; }, 4000);
-        }
 
-        function deleteStudentRecord(id) {
-            if (confirm(`Delete all semester records for ${id}?`)) {
-                delete studentRecords[id];
-                localStorage.setItem('kiet_students_multi_sem_db', JSON.stringify(studentRecords));
-                renderPublishedList();
+            saveBtn.disabled = false;
+            saveBtn.innerText = "Save & Publish to Firebase";
+
+            if (savedRemote) {
+                setFbBadge("Firebase Connected & Synced", "sync-badge-ok");
+                okMsg.innerText = "Semester Result Published to Firebase Successfully!";
+                okMsg.style.display = "block";
+                setTimeout(() => { okMsg.style.display = "none"; }, 4000);
+            } else {
+                setFbBadge("Firebase Write Failed - Check Database Rules", "sync-badge-err");
+                errMsg.innerText = "Saved locally only! Please enable write permission in Firebase Realtime Database Rules.";
+                errMsg.style.display = "block";
             }
         }
 
+        function editStudentRecord(safeKey) {
+            const s = studentRecords[safeKey];
+            if (!s) return;
+            document.getElementById("newRollNo").value = s.rollNo || safeKey;
+            document.getElementById("newStuMobile").value = s.mobile || "";
+            document.getElementById("newStuPass").value = s.password || "";
+            document.getElementById("newStuName").value = s.name || "";
+            document.getElementById("newFatherName").value = s.fatherName || "";
+            document.getElementById("newRegNo").value = s.regNo || "";
+            document.getElementById("newDept").value = s.dept || "Diploma in Electrical Engineering";
+            document.getElementById("newPassYear").value = s.passOutYear || "";
+            document.getElementById("adminDashboardSection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        async function deleteStudentRecord(safeKey) {
+            if (!confirm("Delete all semester records for " + safeKey + "?")) return;
+            await deleteStudentFromFirebase(safeKey);
+            delete studentRecords[safeKey];
+            localStorage.setItem(SEEDED_FLAG_KEY, "1");
+            saveLocalCache();
+            renderPublishedList();
+        }
+
         function renderPublishedList() {
-            const listContainer = document.getElementById('adminPublishedList');
+            const listContainer = document.getElementById("adminPublishedList");
             let html = "";
-            Object.keys(studentRecords).forEach(id => {
-                const s = studentRecords[id];
+            Object.keys(studentRecords).forEach(key => {
+                const s = studentRecords[key];
+                if (!s) return;
+                const safeKeyAttr = key.replace(/[^A-Za-z0-9_-]/g, "");
                 const semList = Object.keys(s.semesters || {}).join(", ");
                 html += `
                     <div class="published-item">
                         <div>
-                            <strong>${s.name}</strong> (Roll: ${s.rollNo} | Reg: ${s.regNo})<br>
-                            <small>Login ID: <code>${id}</code> | Pass: <code>${s.password}</code> | Semesters: ${semList}</small>
+                            <strong>${escapeHtml(s.name)}</strong> (Roll: ${escapeHtml(s.rollNo || key)} | Reg: ${escapeHtml(s.regNo)})<br>
+                            <small>Mobile: <code>${escapeHtml(s.mobile || "N/A")}</code> | Pass: <code>${escapeHtml(s.password)}</code> | Semesters: ${escapeHtml(semList)}</small>
                         </div>
-                        <button onclick="deleteStudentRecord('${id}')" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Delete</button>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" onclick="editStudentRecord('${safeKeyAttr}')" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Edit / Add Sem</button>
+                            <button type="button" onclick="deleteStudentRecord('${safeKeyAttr}')" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Delete</button>
+                        </div>
                     </div>
                 `;
             });
             listContainer.innerHTML = html || "<p style='font-size:0.85rem; color:#64748b;'>No records found.</p>";
         }
     </script>
-
 </body>
 </html>
