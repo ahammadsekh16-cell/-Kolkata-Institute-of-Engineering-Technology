@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +6,7 @@
     <title>Kolkata Institute of Engineering and Technician | Est. 2013</title>
     <style>
         :root {
-            --nav-dark: #111827;
+            --nav-dark: #0f172a;
             --blue-primary: #0077b6;
             --blue-bright: #0284c7;
             --green-primary: #16a34a;
@@ -38,10 +38,6 @@
         @keyframes logoGlow {
             0%, 100% { filter: drop-shadow(0 3px 6px rgba(15, 43, 91, 0.28)); }
             50% { filter: drop-shadow(0 5px 14px rgba(184, 134, 11, 0.45)); }
-        }
-        @keyframes logoShimmer {
-            0% { left: -120%; }
-            55%, 100% { left: 150%; }
         }
         @keyframes spinSlow {
             from { transform: rotate(0deg); }
@@ -88,13 +84,14 @@
 
         /* 1. Top Utility Bar */
         .top-utility-bar {
-            background: #141414;
-            color: #ffffff;
+            background: linear-gradient(90deg, #0b132b, #141414);
+            color: #f8fafc;
             padding: 8px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             flex-wrap: wrap;
         }
         .top-contact-info {
@@ -104,15 +101,12 @@
             align-items: center;
             flex-wrap: wrap;
         }
-        .top-contact-info span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .top-contact-info span { display: flex; align-items: center; gap: 6px; }
 
         /* 2. Main Navigation Bar */
         header.main-navbar {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
             padding: 8px 6%;
             display: flex;
             justify-content: space-between;
@@ -120,14 +114,9 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
         }
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
+        .logo-area { display: flex; align-items: center; gap: 12px; cursor: pointer; }
         .uni-crest-svg {
             width: 64px;
             height: 64px;
@@ -135,30 +124,11 @@
             animation: logoFloat 3.6s ease-in-out infinite, logoGlow 3.6s ease-in-out infinite;
             transition: transform 0.35s ease;
         }
-        .logo-area:hover .uni-crest-svg {
-            animation-play-state: paused;
-            transform: scale(1.08);
-        }
-        .logo-text h1 {
-            font-size: 1.12rem;
-            color: #0f172a;
-            font-weight: 800;
-            line-height: 1.15;
-            text-transform: uppercase;
-        }
-        .logo-text span {
-            font-size: 0.78rem;
-            color: var(--maroon-academic);
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
+        .logo-area:hover .uni-crest-svg { animation-play-state: paused; transform: scale(1.08); }
+        .logo-text h1 { font-size: 1.14rem; color: #0f172a; font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.2px; }
+        .logo-text span { font-size: 0.78rem; color: var(--maroon-academic); font-weight: 700; letter-spacing: 0.4px; }
 
-        .nav-menu {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .nav-menu { list-style: none; display: flex; align-items: center; gap: 6px; }
         .nav-menu > li { position: relative; }
         .nav-menu > li > a {
             display: block;
@@ -178,9 +148,9 @@
             left: 0;
             background: #ffffff;
             min-width: 230px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
             border-top: 3px solid #0284c7;
-            border-radius: 0 0 6px 6px;
+            border-radius: 0 0 8px 8px;
             z-index: 1100;
             padding: 6px 0;
         }
@@ -197,10 +167,11 @@
         }
         .dropdown-content a:hover { background: #0284c7; color: #ffffff; }
         .student-portal-pill {
-            background: #0284c7;
+            background: linear-gradient(135deg, #0077b6, #0284c7);
             color: #fff !important;
-            border-radius: 5px;
-            padding: 8px 15px !important;
+            border-radius: 6px;
+            padding: 8px 16px !important;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
         }
         .student-portal-pill:hover { background: #0369a1 !important; }
         .mobile-toggle-btn {
@@ -232,27 +203,11 @@
             clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%);
             white-space: nowrap;
         }
-        .highlights-marquee {
-            flex: 1;
-            padding: 8px 15px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #1e293b;
-        }
-        .highlights-marquee span.click-badge {
-            color: #0284c7;
-            font-weight: 700;
-            margin-left: 5px;
-            cursor: pointer;
-        }
+        .highlights-marquee { flex: 1; padding: 8px 15px; font-size: 0.92rem; font-weight: 600; color: #1e293b; }
+        .highlights-marquee span.click-badge { color: #0284c7; font-weight: 700; margin-left: 5px; cursor: pointer; }
 
         /* 4. Hero Slider */
-        .hero-slider {
-            position: relative;
-            height: 470px;
-            overflow: hidden;
-            color: #ffffff;
-        }
+        .hero-slider { position: relative; height: 480px; overflow: hidden; color: #ffffff; }
         .slide {
             position: absolute;
             inset: 0;
@@ -268,24 +223,19 @@
         }
         .slide.active-slide { display: flex; }
         .slide h4 {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 8px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
         }
-        .slide h2 {
-            font-size: 3.1rem;
-            font-weight: 800;
-            margin-bottom: 18px;
-            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
-        }
+        .slide h2 { font-size: 3.15rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65); }
         .slider-arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: #0ea5e9;
+            background: rgba(14, 165, 233, 0.9);
             color: #fff;
             border: none;
             width: 44px;
@@ -300,42 +250,28 @@
         .arrow-right { right: 0; border-radius: 30px 0 0 30px; }
 
         /* Section Common */
-        .section-block { padding: 65px 6%; }
+        .section-block { padding: 68px 6%; }
         .center-title { text-align: center; margin-bottom: 42px; }
-        .center-title small {
-            color: #0284c7;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .center-title h2 { font-size: 2.15rem; color: #0f172a; font-weight: 800; }
+        .center-title small { color: #0284c7; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+        .center-title h2 { font-size: 2.2rem; color: #0f172a; font-weight: 800; }
 
         /* 5. Courses */
-        .courses-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
+        .courses-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
         .course-color-card {
             padding: 32px 26px;
-            border-radius: 6px;
+            border-radius: 10px;
             color: #ffffff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .course-color-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
-        }
-        .card-blue { background: #0077b6; }
-        .card-green { background: #16a34a; }
+        .course-color-card:hover { transform: translateY(-7px); box-shadow: 0 18px 34px rgba(0, 0, 0, 0.14); }
+        .card-blue { background: linear-gradient(145deg, #0077b6, #023e8a); }
+        .card-green { background: linear-gradient(145deg, #16a34a, #15803d); }
         .course-icon-box {
             width: 54px;
             height: 54px;
             background: rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -344,33 +280,23 @@
             animation: iconBob 3.2s ease-in-out infinite;
             transition: transform 0.3s ease;
         }
-        .course-color-card:hover .course-icon-box {
-            animation-play-state: paused;
-            transform: scale(1.14) rotate(6deg);
-        }
-        .course-color-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .course-color-card:hover .course-icon-box { animation-play-state: paused; transform: scale(1.14) rotate(6deg); }
+        .course-color-card h3 { font-size: 1.28rem; margin-bottom: 10px; }
         .course-color-card p { font-size: 0.92rem; line-height: 1.65; color: rgba(255, 255, 255, 0.92); }
 
         /* 6. Affiliations */
         .affiliation-section { background: #f1f5f9; }
-        .aff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
+        .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
         .aff-card {
             background: #ffffff;
-            padding: 30px 20px;
+            padding: 32px 22px;
             text-align: center;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
             border-bottom: 4px solid #0284c7;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .aff-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 26px rgba(2, 132, 199, 0.16);
-        }
+        .aff-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(2, 132, 199, 0.16); }
         .aff-seal {
             width: 78px;
             height: 78px;
@@ -399,38 +325,22 @@
         .aff-card h4 { color: #0f172a; font-size: 1.05rem; }
 
         /* 7. Placement */
-        .placement-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-        }
+        .placement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
         .company-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 24px 15px;
             text-align: center;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-            position: relative;
-            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
             animation: partnerFloat 4s ease-in-out infinite;
         }
         .company-logo-text { font-size: 1.35rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
         .company-card span { font-size: 0.85rem; color: #64748b; font-weight: 600; }
 
         /* 8. About */
-        .about-video-style {
-            display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 45px;
-            align-items: center;
-            background: #f8fafc;
-        }
-        .about-photo-frame img {
-            width: 100%;
-            border-radius: 8px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-        }
+        .about-video-style { display: grid; grid-template-columns: 1fr 1.1fr; gap: 45px; align-items: center; background: #f8fafc; }
+        .about-photo-frame img { width: 100%; border-radius: 10px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
         .about-details small { color: #0284c7; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
         .about-details h2 { font-size: 2.2rem; color: #0f172a; margin: 6px 0 16px; }
         .about-details p { color: #475569; margin-bottom: 22px; font-size: 1rem; }
@@ -439,7 +349,7 @@
             color: #fff;
             padding: 12px 26px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
@@ -454,11 +364,7 @@
             text-align: center;
         }
         .infra-counter-strip h2 { font-size: 2rem; margin-bottom: 40px; font-weight: 700; }
-        .counter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 30px;
-        }
+        .counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; }
         .counter-box .c-icon { font-size: 2.2rem; margin-bottom: 10px; display: inline-block; animation: iconPulse 2.6s ease-in-out infinite; }
         .counter-box .c-number { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
         .counter-box .c-label { font-size: 1rem; opacity: 0.92; margin-top: 4px; }
@@ -474,7 +380,7 @@
             background: #0077b6;
             color: #fff;
             padding: 14px 28px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 1.1rem;
             font-weight: 700;
             text-decoration: none;
@@ -483,7 +389,7 @@
 
         /* Gallery */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-        .gallery-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+        .gallery-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
         .gallery-item img { width: 100%; height: 205px; object-fit: cover; display: block; transition: transform 0.4s ease; }
         .gallery-item:hover img { transform: scale(1.06); }
         .gallery-info { padding: 15px; }
@@ -491,7 +397,7 @@
         .gallery-info p { font-size: 0.88rem; color: #475569; }
 
         /* 11. Footer */
-        footer.video-footer { background: #141414; color: #d1d5db; padding: 55px 6% 20px; }
+        footer.video-footer { background: #111827; color: #d1d5db; padding: 55px 6% 20px; }
         .v-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 30px; margin-bottom: 35px; }
         .v-footer-col h4 { color: #ffffff; font-size: 1.05rem; margin-bottom: 16px; }
         .v-footer-col ul { list-style: none; }
@@ -500,7 +406,7 @@
         .v-footer-col ul li a:hover { color: #38bdf8; }
         .visitor-widget { margin-top: 14px; font-size: 0.88rem; line-height: 1.7; }
         .v-footer-bottom {
-            border-top: 1px solid #262626;
+            border-top: 1px solid #1f2937;
             padding-top: 18px;
             display: flex;
             justify-content: space-between;
@@ -508,8 +414,8 @@
             font-size: 0.85rem;
             color: #9ca3af;
         }
-        .secret-admin-trigger { color: #262626; background: none; border: none; cursor: pointer; font-size: 0.78rem; }
-        .secret-admin-trigger:hover { color: #6b7280; }
+        .secret-admin-trigger { color: #374151; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
+        .secret-admin-trigger:hover { color: #9ca3af; }
 
         /* DEDICATED STUDENT PORTAL */
         #dedicatedStudentPage {
@@ -520,23 +426,23 @@
         }
         .student-page-wrapper { max-width: 940px; margin: 0 auto; }
         .back-home-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .btn-back { background: #0f172a; color: #fff; padding: 9px 18px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .btn-back { background: #0f172a; color: #fff; padding: 9px 18px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
         .login-box-dedicated {
             max-width: 480px;
             margin: 20px auto;
             background: #fff;
-            padding: 35px;
-            border-radius: 8px;
+            padding: 36px;
+            border-radius: 10px;
             border-top: 5px solid #0077b6;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
         }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; color: #0f172a; }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 10px;
+            padding: 10px 12px;
             border: 1px solid #cbd5e1;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 0.95rem;
         }
         .pass-input-row { display: flex; gap: 8px; }
@@ -544,27 +450,27 @@
             padding: 0 14px;
             background: #e2e8f0;
             border: 1px solid #cbd5e1;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
             white-space: nowrap;
         }
-        .alert-error { display: none; background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 500; }
-        .alert-success { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 4px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600; text-align: center; }
+        .alert-error { display: none; background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 500; }
+        .alert-success { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600; text-align: center; }
         .forgot-link-row { margin-top: 14px; text-align: center; padding-top: 12px; border-top: 1px solid #e2e8f0; }
         .link-btn { background: none; border: none; color: #0077b6; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: underline; }
 
-        /* Captcha */
-        .captcha-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        /* Captcha (NO TIMER, Changes on wrong entry or refresh) */
+        .captcha-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
         .live-captcha-display {
             flex: 1;
             background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 10px, #f1f5f9 10px, #f1f5f9 20px);
             border: 1px dashed #64748b;
-            border-radius: 4px;
-            padding: 8px 14px;
+            border-radius: 6px;
+            padding: 9px 14px;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 1.45rem;
+            font-size: 1.48rem;
             font-weight: 900;
             letter-spacing: 6px;
             color: #0f172a;
@@ -577,22 +483,20 @@
             background: #0f172a;
             color: #fff;
             border: none;
-            border-radius: 4px;
-            padding: 10px 14px;
-            font-size: 1.1rem;
+            border-radius: 6px;
+            padding: 11px 15px;
+            font-size: 1.15rem;
             font-weight: bold;
             cursor: pointer;
         }
-        .captcha-timer-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: #475569; margin-bottom: 4px; font-weight: 600; }
-        .captcha-progress-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
-        .captcha-progress-fill { height: 100%; width: 100%; background: #16a34a; transition: width 1s linear, background 0.3s ease; }
+        .refresh-captcha-btn:hover { background: #0284c7; }
 
         .btn-submit-primary {
-            background: #0077b6;
+            background: linear-gradient(135deg, #0077b6, #0284c7);
             color: #fff;
             padding: 12px 24px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             font-weight: 700;
             cursor: pointer;
             font-size: 0.95rem;
@@ -606,8 +510,9 @@
             margin-bottom: 18px;
             background: #fff;
             padding: 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid #cbd5e1;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
         }
         .sem-tab-btn {
             padding: 9px 18px;
@@ -616,7 +521,7 @@
             color: #0f172a;
             font-weight: 700;
             font-size: 0.88rem;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             transition: all 0.25s ease;
         }
@@ -627,13 +532,13 @@
             box-shadow: 0 3px 10px rgba(128, 0, 0, 0.25);
         }
 
-        /* Semester Spinner Loader */
+        /* Semester Spinner Loader (1 second spin) */
         .marksheet-wrapper { position: relative; min-height: 440px; }
         .semester-loading-overlay {
             display: none;
             position: absolute;
             inset: 0;
-            background: rgba(255, 253, 245, 0.96);
+            background: rgba(255, 253, 245, 0.97);
             border: 3px double var(--maroon-academic);
             border-radius: 6px;
             z-index: 50;
@@ -644,7 +549,7 @@
             padding: 24px;
         }
         .semester-loading-overlay.active-loader { display: flex; }
-        .double-spinner { position: relative; width: 72px; height: 72px; margin-bottom: 18px; }
+        .double-spinner { position: relative; width: 74px; height: 74px; margin-bottom: 18px; }
         .double-spinner::before, .double-spinner::after {
             content: "";
             position: absolute;
@@ -655,13 +560,13 @@
             inset: 0;
             border-top-color: var(--maroon-academic);
             border-right-color: var(--gold-academic);
-            animation: spinLoader 0.9s linear infinite;
+            animation: spinLoader 0.85s linear infinite;
         }
         .double-spinner::after {
             inset: 11px;
             border-bottom-color: #0284c7;
             border-left-color: #16a34a;
-            animation: spinLoaderReverse 0.7s linear infinite;
+            animation: spinLoaderReverse 0.65s linear infinite;
         }
         .loader-title { font-size: 1.05rem; font-weight: 800; color: var(--maroon-academic); margin-bottom: 4px; }
         .loader-sub { font-size: 0.85rem; color: #475569; font-weight: 600; }
@@ -690,13 +595,7 @@
             pointer-events: none;
             z-index: 0;
         }
-        .wb-watermark span {
-            font-size: 3.1rem;
-            font-weight: 900;
-            color: var(--maroon-academic);
-            letter-spacing: 5px;
-            white-space: nowrap;
-        }
+        .wb-watermark span { font-size: 3.1rem; font-weight: 900; color: var(--maroon-academic); letter-spacing: 5px; white-space: nowrap; }
         .wb-marksheet > *:not(.wb-watermark) { position: relative; z-index: 1; }
         .wb-header-row {
             display: flex;
@@ -779,8 +678,8 @@
         .modal-card {
             background: #fff;
             width: 100%;
-            max-width: 880px;
-            border-radius: 8px;
+            max-width: 900px;
+            border-radius: 10px;
             padding: 28px;
             position: relative;
             max-height: 92vh;
@@ -842,13 +741,24 @@
             justify-content: space-between;
             align-items: center;
             background: #f8fafc;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border: 1px solid #e2e8f0;
-            border-radius: 4px;
-            margin-bottom: 8px;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            margin-bottom: 10px;
             font-size: 0.88rem;
             flex-wrap: wrap;
             gap: 8px;
+        }
+        .cred-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.82rem;
         }
 
         /* Mobile Responsive */
@@ -895,7 +805,7 @@
 
     <header class="main-navbar">
         <div class="logo-area" onclick="showMainCollegePage('home')">
-            <!-- New Premium University Crest Logo -->
+            <!-- University Crest Logo -->
             <svg class="uni-crest-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="KIET University Emblem">
                 <defs>
                     <linearGradient id="uNavy" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -908,16 +818,11 @@
                         <stop offset="100%" stop-color="#9e6d05"/>
                     </linearGradient>
                 </defs>
-                <!-- Outer Gold Rim -->
                 <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="url(#uGold)" stroke-width="4.5"/>
-                <!-- Maroon Ring -->
                 <circle cx="70" cy="70" r="60" fill="none" stroke="#800000" stroke-width="2.2"/>
-                <!-- Deep Blue Emblem Disc -->
                 <circle cx="70" cy="70" r="55" fill="url(#uNavy)"/>
-                <!-- Laurel Wreath Left & Right -->
                 <path d="M31,92 C23,78 24,58 34,46" fill="none" stroke="url(#uGold)" stroke-width="2.6" stroke-linecap="round"/>
                 <path d="M109,92 C117,78 116,58 106,46" fill="none" stroke="url(#uGold)" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Circular Text -->
                 <path id="uniTopArc" d="M 20,70 A 50,50 0 1,1 120,70" fill="none"/>
                 <text fill="#ffffff" font-size="8.6" font-weight="800" letter-spacing="1.4">
                     <textPath href="#uniTopArc" startOffset="50%" text-anchor="middle">KOLKATA INSTITUTE OF ENGG.</textPath>
@@ -926,17 +831,12 @@
                 <text fill="#fce38a" font-size="8" font-weight="800" letter-spacing="1.8">
                     <textPath href="#uniBotArc" startOffset="50%" text-anchor="middle">• ESTD. 2013 • WEST BENGAL •</textPath>
                 </text>
-                <!-- Center Shield -->
                 <path d="M46,42 L94,42 L94,69 C94,86 70,98 70,98 C70,98 46,86 46,69 Z" fill="#fffdf5" stroke="url(#uGold)" stroke-width="3"/>
-                <!-- Gear Symbol -->
                 <circle cx="70" cy="60" r="9" fill="none" stroke="#0b1f44" stroke-width="2.5" stroke-dasharray="3,2"/>
-                <!-- Torch Flame -->
                 <path d="M70,46 C74,51 75,55 70,58 C65,55 66,51 70,46 Z" fill="#e11d48"/>
                 <rect x="68.3" y="57" width="3.4" height="10" fill="#800000"/>
-                <!-- Open Book -->
                 <path d="M55,70 Q62.5,66 70,71 Q77.5,66 85,70 L85,81 Q77.5,77 70,82 Q62.5,77 55,81 Z" fill="#0b1f44"/>
                 <line x1="70" y1="71" x2="70" y2="82" stroke="#fce38a" stroke-width="1.3"/>
-                <!-- Motto Ribbon -->
                 <rect x="52" y="84" width="36" height="9" rx="2" fill="#800000"/>
                 <text x="70" y="91" text-anchor="middle" fill="#fce38a" font-size="6.4" font-weight="900" letter-spacing="0.8">KIET</text>
             </svg>
@@ -1159,7 +1059,7 @@
                 <form onsubmit="loginStudent(event)">
                     <div class="form-group">
                         <label for="stuRollNo">Roll Number</label>
-                        <input type="text" id="stuRollNo" placeholder="e.g. D2324-0101" style="text-transform: uppercase;" autocomplete="off" required>
+                        <input type="text" id="stuRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" autocomplete="off" required>
                     </div>
                     <div class="form-group">
                         <label for="stuMobile">Mobile Number</label>
@@ -1173,16 +1073,11 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="stuCaptchaInput">Live Security Captcha (Auto-changes every 30s)</label>
+                        <label for="stuCaptchaInput">Security Captcha</label>
                         <div class="captcha-row">
                             <div class="live-captcha-display" id="liveCaptchaBox"></div>
-                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha(false)">↻</button>
+                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="New Captcha">↻</button>
                         </div>
-                        <div class="captcha-timer-meta">
-                            <span id="captchaStatusText">Auto-refreshes with time</span>
-                            <span id="captchaCountdown">30s</span>
-                        </div>
-                        <div class="captcha-progress-track"><div class="captcha-progress-fill" id="captchaProgressBar"></div></div>
                         <input type="text" id="stuCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" autocomplete="off" required>
                     </div>
                     <button type="submit" id="stuLoginBtn" class="btn-submit-primary" style="width:100%;">Login &amp; View Semester Marksheet</button>
@@ -1209,13 +1104,11 @@
                     </div>
                     <div class="form-group"><label for="fpConfirmPass">Confirm New Password</label><input type="password" id="fpConfirmPass" minlength="4" required></div>
                     <div class="form-group">
-                        <label for="fpCaptchaInput">Live Security Captcha</label>
+                        <label for="fpCaptchaInput">Security Captcha</label>
                         <div class="captcha-row">
                             <div class="live-captcha-display" id="fpCaptchaBox"></div>
-                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha(false)">↻</button>
+                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="New Captcha">↻</button>
                         </div>
-                        <div class="captcha-timer-meta"><span id="fpCaptchaStatusText">Auto-refreshes with time</span><span id="fpCaptchaCountdown">30s</span></div>
-                        <div class="captcha-progress-track"><div class="captcha-progress-fill" id="fpCaptchaProgressBar"></div></div>
                         <input type="text" id="fpCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" required>
                     </div>
                     <button type="submit" id="fpResetBtn" class="btn-submit-primary" style="width:100%;">Verify &amp; Update Password</button>
@@ -1233,7 +1126,6 @@
                     </div>
 
                     <div id="printableMarksheet" class="wb-marksheet">
-                        <!-- Center Watermark with University Logo -->
                         <div class="wb-watermark">
                             <svg width="160" height="160" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="70" cy="70" r="64" fill="none" stroke="#800000" stroke-width="6"/>
@@ -1243,7 +1135,7 @@
                         </div>
 
                         <div class="wb-meta-top">
-                            <span id="wbSerialNo">SL. NO.: WBSCTE/2026/00101</span>
+                            <span id="wbSerialNo">SL. NO.: WBSCTE/2025/00102</span>
                             <span>INST. CODE: KIET-WB-2013</span>
                         </div>
                         <div class="wb-header-row">
@@ -1379,7 +1271,7 @@
             </div>
 
             <div id="adminDashboardSection" style="display:none;">
-                <h3 style="color:#0f172a; margin-bottom:4px;">Examination Cell: Publish Semester Result</h3>
+                <h3 style="color:#0f172a; margin-bottom:4px;">Examination Cell: Publish &amp; Manage Student Results</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Department ও Semester সিলেক্ট করলে West Bengal বোর্ডের সাবজেক্ট ও ফুল মার্কস অটোমেটিক চলে আসবে।</p>
 
                 <div class="sync-bar">
@@ -1389,12 +1281,12 @@
 
                 <form onsubmit="saveNewStudentResult(event)">
                     <div class="form-grid" style="margin-bottom:14px;">
-                        <div class="form-group"><label for="newRollNo">Board Roll Number</label><input type="text" id="newRollNo" placeholder="e.g. D2324-0451" style="text-transform: uppercase;" required></div>
-                        <div class="form-group"><label for="newStuMobile">Registered Mobile Number</label><input type="tel" id="newStuMobile" placeholder="e.g. 9876543210" maxlength="15" required></div>
+                        <div class="form-group"><label for="newRollNo">Board Roll Number (User ID)</label><input type="text" id="newRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" required></div>
+                        <div class="form-group"><label for="newStuMobile">Registered Mobile Number</label><input type="tel" id="newStuMobile" placeholder="e.g. 9876543211" maxlength="15" required></div>
                         <div class="form-group"><label for="newStuPass">Student Login Password</label><input type="text" id="newStuPass" placeholder="Create Password" required></div>
                         <div class="form-group"><label for="newStuName">Student Full Name</label><input type="text" id="newStuName" placeholder="Enter Student Name" required></div>
                         <div class="form-group"><label for="newFatherName">Father's Name</label><input type="text" id="newFatherName" placeholder="Enter Father's Name" required></div>
-                        <div class="form-group"><label for="newRegNo">Registration Number</label><input type="text" id="newRegNo" placeholder="e.g. REG-2023-88912" style="text-transform: uppercase;" required></div>
+                        <div class="form-group"><label for="newRegNo">Registration Number</label><input type="text" id="newRegNo" placeholder="e.g. REG-2022-88912" style="text-transform: uppercase;" required></div>
                         <div class="form-group">
                             <label for="newDept">Department (WB Diploma Syllabus)</label>
                             <select id="newDept" onchange="loadDepartmentSubjects()" required>
@@ -1406,7 +1298,7 @@
                                 <option value="Diploma in Pharmacy (D.Pharm)">Diploma in Pharmacy (D.Pharm)</option>
                             </select>
                         </div>
-                        <div class="form-group"><label for="newPassYear">Pass Out Year / Session</label><input type="text" id="newPassYear" placeholder="e.g. 2026" required></div>
+                        <div class="form-group"><label for="newPassYear">Pass Out Year / Session</label><input type="text" id="newPassYear" placeholder="e.g. 2022-2025" required></div>
                         <div class="form-group" style="grid-column: 1 / -1;">
                             <label for="newSemesterSelect">Select Semester (1st to 6th)</label>
                             <select id="newSemesterSelect" onchange="loadDepartmentSubjects()" required>
@@ -1441,8 +1333,8 @@
                 <div id="adminSuccessMsg" class="alert-success" style="margin-top:12px;"></div>
                 <div id="adminSaveErrMsg" class="alert-error" style="margin-top:12px;"></div>
 
-                <div style="margin-top: 20px; border-top: 1px solid #cbd5e1; padding-top: 14px;">
-                    <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records:</h4>
+                <div style="margin-top: 22px; border-top: 1px solid #cbd5e1; padding-top: 14px;">
+                    <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records (User ID, Mobile, Password &amp; Edit):</h4>
                     <div id="adminPublishedList"></div>
                 </div>
             </div>
@@ -1451,9 +1343,8 @@
 
     <script>
         const FIREBASE_DB_URL = "https://kiet-a04f4-default-rtdb.asia-southeast1.firebasedatabase.app";
-        const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v2";
-        const SEEDED_FLAG_KEY = "kiet_students_seeded_v2";
-        const CAPTCHA_INTERVAL_SEC = 30;
+        const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v3";
+        const SEEDED_FLAG_KEY = "kiet_students_seeded_v3";
         const ALL_SEMESTERS = ["1st Semester", "2nd Semester", "3rd Semester", "4th Semester", "5th Semester", "6th Semester"];
         let semesterLoaderTimeout = null;
 
@@ -1727,9 +1618,7 @@
             }
 
             const totalFull = subjectsToShow.reduce((acc, s) => acc + Number(s.full || 100), 0);
-            if (badge) {
-                badge.innerText = dept + " • " + sem + " — " + subjectsToShow.length + " Subjects Loaded (Total Full Marks: " + totalFull + ")";
-            }
+            if (badge) badge.innerText = dept + " • " + sem + " — " + subjectsToShow.length + " Subjects Loaded (Total Full Marks: " + totalFull + ")";
 
             container.innerHTML = "";
             subjectsToShow.forEach((sub, idx) => {
@@ -1801,47 +1690,85 @@
         function toggleMobileNav() { document.getElementById("mainNavMenu").classList.toggle("open-mobile"); }
         function closeMobileNav() { document.getElementById("mainNavMenu").classList.remove("open-mobile"); }
 
-        // Live Captcha
+        // Static Captcha (NO TIMER — Changes only on refresh or wrong entry)
         let currentCaptchaCode = "";
-        let captchaSecondsLeft = CAPTCHA_INTERVAL_SEC;
-        let captchaTimerId = null;
-
-        function updateCaptchaCountdownUI(msg) {
-            const pct = Math.max(0, (captchaSecondsLeft / CAPTCHA_INTERVAL_SEC) * 100);
-            const col = captchaSecondsLeft > 15 ? "#16a34a" : (captchaSecondsLeft > 6 ? "#f59e0b" : "#e11d48");
-            ["captchaCountdown", "fpCaptchaCountdown"].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = captchaSecondsLeft + "s"; });
-            ["captchaProgressBar", "fpCaptchaProgressBar"].forEach(id => { const el = document.getElementById(id); if (el) { el.style.width = pct + "%"; el.style.background = col; } });
-            if (msg) ["captchaStatusText", "fpCaptchaStatusText"].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = msg; });
-        }
-        function generateLiveCaptcha(isAuto) {
+        function generateLiveCaptcha() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             let code = "";
             for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
             currentCaptchaCode = code;
-            captchaSecondsLeft = CAPTCHA_INTERVAL_SEC;
             ["liveCaptchaBox", "fpCaptchaBox"].forEach(id => {
                 const box = document.getElementById(id);
                 if (box) { box.innerText = code; box.classList.remove("captcha-flash"); void box.offsetWidth; box.classList.add("captcha-flash"); }
             });
             ["stuCaptchaInput", "fpCaptchaInput"].forEach(id => { const inp = document.getElementById(id); if (inp) inp.value = ""; });
-            updateCaptchaCountdownUI(isAuto ? "Captcha auto-refreshed!" : "Auto-refreshes every 30 seconds");
         }
-        function startCaptchaTimer() {
-            stopCaptchaTimer();
-            generateLiveCaptcha(false);
-            captchaTimerId = setInterval(() => {
-                captchaSecondsLeft -= 1;
-                if (captchaSecondsLeft <= 0) generateLiveCaptcha(true);
-                else updateCaptchaCountdownUI("");
-            }, 1000);
-        }
-        function stopCaptchaTimer() { if (captchaTimerId) { clearInterval(captchaTimerId); captchaTimerId = null; } }
 
+        // Default Demo Records (Includes Ahmed Sheikh 2022–2025 Electrical Engineering)
         const defaultStudents = {
+            "D2225-0102": {
+                password: "20222025",
+                mobile: "9876543211",
+                name: "Ahmed Sheikh",
+                fatherName: "Hafijur Sheikh",
+                rollNo: "D2225-0102",
+                regNo: "WBSCTE-2022-77412",
+                collegeName: "Kolkata Institute of Engineering and Technician",
+                dept: "Diploma in Electrical Engineering",
+                passOutYear: "2022-2025",
+                semesters: {
+                    "1st Semester": [
+                        { code: "EE101", name: "Mathematics-I", full: 100, obtained: 84 },
+                        { code: "EE102", name: "Applied Physics-I", full: 100, obtained: 81 },
+                        { code: "EE103", name: "Applied Chemistry", full: 100, obtained: 79 },
+                        { code: "EE104", name: "Communication Skills in English", full: 100, obtained: 86 },
+                        { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100, obtained: 92 }
+                    ],
+                    "2nd Semester": [
+                        { code: "EE201", name: "Mathematics-II", full: 100, obtained: 85 },
+                        { code: "EE202", name: "Applied Physics-II", full: 100, obtained: 83 },
+                        { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100, obtained: 90 },
+                        { code: "EE204", name: "Engineering Mechanics", full: 100, obtained: 82 },
+                        { code: "EE205", name: "Electrical Practice Lab", full: 50, obtained: 47 }
+                    ],
+                    "3rd Semester": [
+                        { code: "EE301", name: "Electrical Machines-I", full: 100, obtained: 88 },
+                        { code: "EE302", name: "Electrical Circuits & Networks", full: 100, obtained: 84 },
+                        { code: "EE303", name: "Analog & Digital Electronics", full: 100, obtained: 82 },
+                        { code: "EE304", name: "Electrical Measurements & Instrumentation", full: 100, obtained: 86 },
+                        { code: "EE305", name: "Electrical Workshop Lab-I", full: 50, obtained: 46 }
+                    ],
+                    "4th Semester": [
+                        { code: "EE401", name: "Electrical Machines-II", full: 100, obtained: 87 },
+                        { code: "EE402", name: "Transmission & Distribution of Power", full: 100, obtained: 85 },
+                        { code: "EE403", name: "Power Electronics & Drives", full: 100, obtained: 81 },
+                        { code: "EE404", name: "Electrical Installation & Estimating", full: 100, obtained: 89 },
+                        { code: "EE405", name: "Electrical Lab-II", full: 50, obtained: 48 }
+                    ],
+                    "5th Semester": [
+                        { code: "EE501", name: "Switchgear & Protection", full: 100, obtained: 86 },
+                        { code: "EE502", name: "Industrial Automation & PLC", full: 100, obtained: 91 },
+                        { code: "EE503", name: "Microcontroller & Embedded Systems", full: 100, obtained: 83 },
+                        { code: "EE504", name: "Industrial Training & Project-I", full: 100, obtained: 94 }
+                    ],
+                    "6th Semester": [
+                        { code: "EE601", name: "Utilization of Electrical Power", full: 100, obtained: 88 },
+                        { code: "EE602", name: "Industrial Management & Entrepreneurship", full: 100, obtained: 85 },
+                        { code: "EE603", name: "Renewable Energy Systems", full: 100, obtained: 87 },
+                        { code: "EE604", name: "Major Project & Viva-Voce", full: 100, obtained: 95 }
+                    ]
+                }
+            },
             "D2324-0101": {
-                password: "12345", mobile: "9876543210", name: "Arjun Chakraborty", fatherName: "Subrata Chakraborty",
-                rollNo: "D2324-0101", regNo: "WBSCTE-2023-45891", collegeName: "Kolkata Institute of Engineering and Technician",
-                dept: "Diploma in Electrical Engineering", passOutYear: "2026",
+                password: "12345",
+                mobile: "9876543210",
+                name: "Arjun Chakraborty",
+                fatherName: "Subrata Chakraborty",
+                rollNo: "D2324-0101",
+                regNo: "WBSCTE-2023-45891",
+                collegeName: "Kolkata Institute of Engineering and Technician",
+                dept: "Diploma in Electrical Engineering",
+                passOutYear: "2023-2026",
                 semesters: {
                     "1st Semester": [
                         { code: "EE101", name: "Mathematics-I", full: 100, obtained: 82 },
@@ -1875,10 +1802,15 @@
                 if (!res.ok) { setFbBadge("Firebase Read Blocked (HTTP " + res.status + ")", "sync-badge-err"); return false; }
                 const data = await res.json();
                 if (data && typeof data === "object") {
-                    studentRecords = data; saveLocalCache(); localStorage.setItem(SEEDED_FLAG_KEY, "1");
-                    setFbBadge("Firebase Connected & Synced", "sync-badge-ok"); return true;
+                    // Always keep demo records available if not deleted
+                    studentRecords = Object.assign({}, defaultStudents, data);
+                    saveLocalCache();
+                    localStorage.setItem(SEEDED_FLAG_KEY, "1");
+                    setFbBadge("Firebase Connected & Synced", "sync-badge-ok");
+                    return true;
                 }
-                setFbBadge("Firebase Connected (0 Records)", "sync-badge-ok"); return true;
+                setFbBadge("Firebase Connected (Demo Records Ready)", "sync-badge-ok");
+                return true;
             } catch (err) { setFbBadge("Offline - Using Local Cache", "sync-badge-err"); return false; }
         }
         async function fetchSingleStudentFromFirebase(safeKey) {
@@ -1920,12 +1852,12 @@
                 document.getElementById("studentLoginSection").style.display = "block";
                 document.getElementById("forgotPasswordSection").style.display = "none";
                 document.getElementById("studentDashboardSection").style.display = "none";
-                startCaptchaTimer();
+                generateLiveCaptcha();
             }
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
         function showMainCollegePage(sectionId) {
-            closeMobileNav(); stopCaptchaTimer();
+            closeMobileNav();
             document.getElementById("dedicatedStudentPage").style.display = "none";
             document.getElementById("mainCollegeContent").style.display = "block";
             if (sectionId && document.getElementById(sectionId)) document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
@@ -1936,7 +1868,7 @@
             document.getElementById("studentNotice").style.display = "none";
             document.getElementById("studentLoginSection").style.display = "none";
             document.getElementById("forgotPasswordSection").style.display = "block";
-            startCaptchaTimer();
+            generateLiveCaptcha();
         }
         function backToStudentLogin(noticeText) {
             document.getElementById("forgotPasswordSection").style.display = "none";
@@ -1944,7 +1876,7 @@
             const noticeEl = document.getElementById("studentNotice");
             if (noticeText) { noticeEl.innerText = noticeText; noticeEl.style.display = "block"; }
             else noticeEl.style.display = "none";
-            startCaptchaTimer();
+            generateLiveCaptcha();
         }
         function calculateWBGrade(obtained, full) {
             const pct = full > 0 ? (obtained / full) * 100 : 0;
@@ -1967,16 +1899,25 @@
             const errorBox = document.getElementById("studentError");
             const loginBtn = document.getElementById("stuLoginBtn");
 
-            if (enteredCaptcha !== currentCaptchaCode) { errorBox.innerText = "Incorrect or expired Captcha!"; errorBox.style.display = "block"; generateLiveCaptcha(false); return; }
-            if (mobile.length !== 10) { errorBox.innerText = "Enter valid 10-digit mobile number."; errorBox.style.display = "block"; return; }
+            if (enteredCaptcha !== currentCaptchaCode) {
+                errorBox.innerText = "Incorrect Captcha! A new Captcha has been generated. Please try again.";
+                errorBox.style.display = "block";
+                generateLiveCaptcha();
+                return;
+            }
+            if (mobile.length !== 10) {
+                errorBox.innerText = "Enter valid 10-digit mobile number.";
+                errorBox.style.display = "block";
+                return;
+            }
 
             loginBtn.disabled = true; loginBtn.innerText = "Verifying..."; errorBox.style.display = "none";
             const result = await fetchSingleStudentFromFirebase(safeKey);
-            let stu = result.data || (safeKey === "D2324-0101" ? defaultStudents["D2324-0101"] : null);
+            let stu = result.data || studentRecords[safeKey] || defaultStudents[safeKey] || null;
             loginBtn.disabled = false; loginBtn.innerText = "Login & View Semester Marksheet";
 
             if (stu && normalizeMobile(stu.mobile) === mobile && String(stu.password) === pass) {
-                currentLoggedInStudent = stu; stopCaptchaTimer();
+                currentLoggedInStudent = stu;
                 document.getElementById("studentLoginSection").style.display = "none";
                 document.getElementById("studentDashboardSection").style.display = "block";
                 const availableSemesters = Object.keys(stu.semesters || {});
@@ -1992,7 +1933,8 @@
                 if (firstSem) renderSemesterMarksheet(firstSem, firstId);
             } else {
                 errorBox.innerText = "Invalid Roll Number, Mobile Number, or Password!";
-                errorBox.style.display = "block"; generateLiveCaptcha(false);
+                errorBox.style.display = "block";
+                generateLiveCaptcha();
             }
         }
 
@@ -2005,11 +1947,16 @@
             const errBox = document.getElementById("fpError");
             const okBox = document.getElementById("fpSuccess");
 
-            if (document.getElementById("fpCaptchaInput").value.trim().toUpperCase() !== currentCaptchaCode) { errBox.innerText = "Incorrect Captcha!"; errBox.style.display = "block"; generateLiveCaptcha(false); return; }
+            if (document.getElementById("fpCaptchaInput").value.trim().toUpperCase() !== currentCaptchaCode) {
+                errBox.innerText = "Incorrect Captcha! New Captcha generated.";
+                errBox.style.display = "block";
+                generateLiveCaptcha();
+                return;
+            }
             if (newPass !== confirmPass) { errBox.innerText = "Passwords do not match."; errBox.style.display = "block"; return; }
 
             const res = await fetchSingleStudentFromFirebase(safeKey);
-            let stu = res.data;
+            let stu = res.data || studentRecords[safeKey] || defaultStudents[safeKey];
             if (!stu || normalizeMobile(stu.mobile) !== mobile) { errBox.innerText = "Details do not match."; errBox.style.display = "block"; return; }
             await patchStudentPasswordInFirebase(safeKey, newPass);
             stu.password = newPass; studentRecords[safeKey] = stu; saveLocalCache();
@@ -2017,6 +1964,7 @@
             setTimeout(() => backToStudentLogin("Password updated! Please login."), 1800);
         }
 
+        // 1-Second Spinning Loader when switching between Semesters
         function switchSemesterWithLoader(semesterName, activeBtnId) {
             if (!currentLoggedInStudent) return;
             document.querySelectorAll(".sem-tab-btn").forEach(btn => btn.classList.remove("active-sem"));
@@ -2029,7 +1977,7 @@
             semesterLoaderTimeout = setTimeout(() => {
                 renderSemesterMarksheet(semesterName, activeBtnId);
                 overlay.classList.remove("active-loader");
-            }, 950);
+            }, 1000);
         }
 
         function renderSemesterMarksheet(semesterName, activeBtnId) {
@@ -2039,7 +1987,7 @@
             if (activeBtn) activeBtn.classList.add("active-sem");
             const stu = currentLoggedInStudent;
             const semNum = semesterName.charAt(0);
-            document.getElementById("wbSerialNo").innerText = "SL. NO.: WBSCTE/" + (stu.passOutYear || "2026") + "/S" + semNum + "-" + (stu.rollNo || "0101");
+            document.getElementById("wbSerialNo").innerText = "SL. NO.: WBSCTE/" + (stu.passOutYear || "2025") + "/S" + semNum + "-" + (stu.rollNo || "0102");
             document.getElementById("marksheetSubHeader").innerText = "Established: 2013 • Kolkata, West Bengal • " + semesterName + " Diploma Examination";
             document.getElementById("wbPublishDate").innerText = new Date().toLocaleDateString("en-IN");
             document.getElementById("stuProfileMeta").innerHTML = `
@@ -2077,7 +2025,7 @@
             document.getElementById("semesterLoadingOverlay").classList.remove("active-loader");
             document.getElementById("studentDashboardSection").style.display = "none";
             document.getElementById("studentLoginSection").style.display = "block";
-            startCaptchaTimer();
+            generateLiveCaptcha();
         }
 
         document.addEventListener("keydown", function(e) {
@@ -2155,6 +2103,7 @@
             document.getElementById("newPassYear").value = s.passOutYear || "";
             const currentSem = document.getElementById("newSemesterSelect").value;
             loadDepartmentSubjects(s.semesters && s.semesters[currentSem] ? s.semesters[currentSem] : null);
+            document.getElementById("adminDashboardSection").scrollIntoView({ behavior: "smooth" });
         }
         async function deleteStudentRecord(safeKey) {
             if (!confirm("Delete all records for " + safeKey + "?")) return;
@@ -2165,7 +2114,22 @@
             let html = "";
             Object.keys(studentRecords).forEach(k => {
                 const s = studentRecords[k]; if (!s) return;
-                html += `<div class="published-item"><div><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.dept || "")})<br><small>Roll: ${escapeHtml(s.rollNo || k)} | Semesters: ${escapeHtml(Object.keys(s.semesters || {}).join(", "))}</small></div><div style="display:flex; gap:6px;"><button type="button" onclick="editStudentRecord('${k.replace(/[^A-Za-z0-9_-]/g, "")}')" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Edit / Add Sem</button><button type="button" onclick="deleteStudentRecord('${k.replace(/[^A-Za-z0-9_-]/g, "")}')" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:0.78rem;">Delete</button></div></div>`;
+                html += `<div class="published-item">
+                    <div>
+                        <strong>${escapeHtml(s.name)}</strong> — ${escapeHtml(s.dept || "")} (${escapeHtml(s.passOutYear || "")})<br>
+                        <small>
+                            User ID / Roll: <span class="cred-badge">${escapeHtml(s.rollNo || k)}</span> |
+                            Mobile: <span class="cred-badge">${escapeHtml(s.mobile || "N/A")}</span> |
+                            Password: <span class="cred-badge">${escapeHtml(s.password || "N/A")}</span> |
+                            Reg: ${escapeHtml(s.regNo || "N/A")}
+                        </small><br>
+                        <small style="color:#475569;">Semesters: ${escapeHtml(Object.keys(s.semesters || {}).join(", "))}</small>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" onclick="editStudentRecord('${k.replace(/[^A-Za-z0-9_-]/g, "")}')" style="background:#0284c7; color:#fff; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600;">Edit / Add Sem</button>
+                        <button type="button" onclick="deleteStudentRecord('${k.replace(/[^A-Za-z0-9_-]/g, "")}')" style="background:#ef4444; color:#fff; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600;">Delete</button>
+                    </div>
+                </div>`;
             });
             c.innerHTML = html || "<p style='font-size:0.85rem; color:#64748b;'>No records found.</p>";
         }
