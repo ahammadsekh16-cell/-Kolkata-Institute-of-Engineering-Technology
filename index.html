@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,15 +6,15 @@
     <title>Kolkata Institute of Engineering and Technician | Est. 2013</title>
     <style>
         :root {
-            --nav-dark: #0f172a;
-            --blue-primary: #0077b6;
+            --nav-dark: #09152b;
+            --blue-primary: #005f99;
             --blue-bright: #0284c7;
-            --green-primary: #16a34a;
+            --green-primary: #15803d;
             --red-highlight: #e11d48;
-            --maroon-academic: #800000;
-            --gold-academic: #b8860b;
-            --text-dark: #1e293b;
-            --light-bg: #f8fafc;
+            --maroon-academic: #7a0019;
+            --gold-academic: #c59b27;
+            --text-dark: #0f172a;
+            --light-bg: #f4f7fb;
         }
         * {
             margin: 0;
@@ -30,83 +30,53 @@
             overflow-x: hidden;
         }
 
-        /* Animations */
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
+        /* Top Scroll Progress Bar */
+        #scrollProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #0284c7, #c59b27, #16a34a);
+            z-index: 2500;
+            transition: width 0.1s linear;
         }
-        @keyframes logoGlow {
-            0%, 100% { filter: drop-shadow(0 3px 6px rgba(15, 43, 91, 0.28)); }
-            50% { filter: drop-shadow(0 5px 14px rgba(184, 134, 11, 0.45)); }
-        }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes spinLoader {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes spinLoaderReverse {
-            0% { transform: rotate(360deg); }
-            100% { transform: rotate(0deg); }
-        }
-        @keyframes sealPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.35); }
-            50% { box-shadow: 0 0 0 9px rgba(2, 132, 199, 0); }
-        }
-        @keyframes partnerFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        @keyframes iconBob {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-4px) scale(1.06); }
-        }
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.14); }
-        }
-        @keyframes captchaFlash {
-            0% { opacity: 0.2; transform: scale(0.96); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        @keyframes fadeSlide {
-            from { opacity: 0.35; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
+
+        /* Next-Level Keyframe Animations */
+        @keyframes logoFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.02); } }
+        @keyframes logoHalo { 0%, 100% { filter: drop-shadow(0 4px 8px rgba(11, 31, 68, 0.25)); } 50% { filter: drop-shadow(0 8px 18px rgba(197, 155, 39, 0.48)); } }
+        @keyframes shimmerSweep { 0% { transform: translateX(-140%) skewX(-22deg); } 100% { transform: translateX(260%) skewX(-22deg); } }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinLoader { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spinLoaderReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.4); } 70% { box-shadow: 0 0 0 12px rgba(2, 132, 199, 0); } 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+        @keyframes captchaFlash { 0% { opacity: 0.2; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes liveDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.3); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
 
         /* 1. Top Utility Bar */
         .top-utility-bar {
-            background: linear-gradient(90deg, #0b132b, #141414);
-            color: #f8fafc;
+            background: linear-gradient(90deg, #071224, #0f172a, #071224);
+            color: #e2e8f0;
             padding: 8px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.84rem;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.83rem;
+            border-bottom: 1px solid rgba(197, 155, 39, 0.35);
             flex-wrap: wrap;
         }
-        .top-contact-info {
-            display: flex;
-            gap: 22px;
-            margin-left: auto;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+        .top-contact-info { display: flex; gap: 22px; margin-left: auto; align-items: center; flex-wrap: wrap; }
         .top-contact-info span { display: flex; align-items: center; gap: 6px; }
 
-        /* 2. Main Navigation Bar */
+        /* 2. Glassmorphic Sticky Navbar */
         header.main-navbar {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 8px 6%;
             display: flex;
             justify-content: space-between;
@@ -114,686 +84,245 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 6px 24px rgba(9, 21, 43, 0.08);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
-        .logo-area { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .uni-crest-svg {
-            width: 64px;
-            height: 64px;
-            flex-shrink: 0;
-            animation: logoFloat 3.6s ease-in-out infinite, logoGlow 3.6s ease-in-out infinite;
-            transition: transform 0.35s ease;
-        }
-        .logo-area:hover .uni-crest-svg { animation-play-state: paused; transform: scale(1.08); }
-        .logo-text h1 { font-size: 1.14rem; color: #0f172a; font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.2px; }
-        .logo-text span { font-size: 0.78rem; color: var(--maroon-academic); font-weight: 700; letter-spacing: 0.4px; }
+        .logo-area { display: flex; align-items: center; gap: 13px; cursor: pointer; }
+        .uni-crest-svg { width: 68px; height: 68px; flex-shrink: 0; animation: logoFloat 4s ease-in-out infinite, logoHalo 4s ease-in-out infinite; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .logo-area:hover .uni-crest-svg { animation-play-state: paused; transform: scale(1.1) rotate(-2deg); }
+        .logo-text h1 { font-size: 1.15rem; color: var(--nav-dark); font-weight: 900; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.3px; }
+        .logo-text span { font-size: 0.78rem; color: var(--maroon-academic); font-weight: 800; letter-spacing: 0.6px; }
 
         .nav-menu { list-style: none; display: flex; align-items: center; gap: 6px; }
         .nav-menu > li { position: relative; }
-        .nav-menu > li > a {
-            display: block;
-            padding: 10px 14px;
-            color: #1e293b;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .nav-menu > li > a:hover { color: #0284c7; }
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: #ffffff;
-            min-width: 230px;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-            border-top: 3px solid #0284c7;
-            border-radius: 0 0 8px 8px;
-            z-index: 1100;
-            padding: 6px 0;
-        }
+        .nav-menu > li > a { display: block; padding: 10px 14px; color: #1e293b; text-decoration: none; font-weight: 600; font-size: 0.92rem; cursor: pointer; position: relative; transition: color 0.25s ease; }
+        .nav-menu > li > a::after { content: ""; position: absolute; bottom: 4px; left: 14px; right: 14px; height: 2px; background: linear-gradient(90deg, var(--blue-bright), var(--gold-academic)); transform: scaleX(0); transition: transform 0.25s ease; transform-origin: left; }
+        .nav-menu > li > a:hover { color: var(--blue-bright); }
+        .nav-menu > li > a:hover::after { transform: scaleX(1); }
+        .dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: #ffffff; min-width: 235px; box-shadow: 0 16px 36px rgba(9, 21, 43, 0.16); border-top: 3px solid var(--blue-bright); border-radius: 0 0 10px 10px; z-index: 1100; padding: 6px 0; animation: fadeUp 0.25s ease; }
         .nav-menu > li:hover .dropdown-content { display: block; }
-        .dropdown-content a {
-            display: block;
-            padding: 9px 18px;
-            color: #334155;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-            border-bottom: 1px solid #f1f5f9;
-            cursor: pointer;
-        }
-        .dropdown-content a:hover { background: #0284c7; color: #ffffff; }
-        .student-portal-pill {
-            background: linear-gradient(135deg, #0077b6, #0284c7);
-            color: #fff !important;
-            border-radius: 6px;
-            padding: 8px 16px !important;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
-        }
-        .student-portal-pill:hover { background: #0369a1 !important; }
-        .mobile-toggle-btn {
-            display: none;
-            background: #0f172a;
-            color: #fff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .dropdown-content a { display: block; padding: 10px 18px; color: #334155; text-decoration: none; font-size: 0.88rem; font-weight: 600; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: all 0.2s ease; }
+        .dropdown-content a:hover { background: #f0f9ff; color: var(--blue-primary); padding-left: 24px; }
+        .student-portal-pill { background: linear-gradient(135deg, #005f99, #0284c7); color: #fff !important; border-radius: 8px; padding: 9px 18px !important; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32); }
+        .student-portal-pill::after { display: none !important; }
+        .mobile-toggle-btn { display: none; background: var(--nav-dark); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
 
-        /* 3. Red Highlights Ticker Bar */
-        .highlights-bar {
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            padding: 0 6% 0 0;
-        }
-        .highlights-tag {
-            background: var(--red-highlight);
-            color: #ffffff;
-            padding: 10px 28px 10px 6%;
-            font-weight: 700;
-            font-size: 0.95rem;
-            clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%);
-            white-space: nowrap;
-        }
+        /* 3. Red Highlights Bar */
+        .highlights-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 6% 0 0; }
+        .highlights-tag { background: linear-gradient(90deg, #be123c, #e11d48); color: #ffffff; padding: 10px 28px 10px 6%; font-weight: 800; font-size: 0.92rem; clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%); white-space: nowrap; letter-spacing: 0.5px; display: flex; align-items: center; gap: 7px; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: liveDot 1.2s infinite; }
         .highlights-marquee { flex: 1; padding: 8px 15px; font-size: 0.92rem; font-weight: 600; color: #1e293b; }
-        .highlights-marquee span.click-badge { color: #0284c7; font-weight: 700; margin-left: 5px; cursor: pointer; }
+        .highlights-marquee span.click-badge { color: var(--blue-bright); font-weight: 800; margin-left: 5px; cursor: pointer; text-decoration: underline; }
 
         /* 4. Hero Slider */
-        .hero-slider { position: relative; height: 480px; overflow: hidden; color: #ffffff; }
-        .slide {
-            position: absolute;
-            inset: 0;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 10%;
-            background-size: cover;
-            background-position: center;
-            animation: fadeSlide 0.6s ease;
-        }
+        .hero-slider { position: relative; height: 500px; overflow: hidden; color: #ffffff; }
+        .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; background-size: cover; background-position: center; animation: heroZoom 6s ease-out forwards; }
         .slide.active-slide { display: flex; }
-        .slide h4 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-        }
-        .slide h2 { font-size: 3.15rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65); }
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(14, 165, 233, 0.9);
-            color: #fff;
-            border: none;
-            width: 44px;
-            height: 60px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 10;
-            transition: 0.3s;
-        }
-        .slider-arrow:hover { background: #0284c7; }
+        .slide h4 { font-size: 1.25rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 10px; color: #fde68a; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); animation: fadeUp 0.7s ease; }
+        .slide h2 { font-size: 3.3rem; font-weight: 900; margin-bottom: 24px; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75); animation: fadeUp 0.9s ease; }
+        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9, 21, 43, 0.65); color: #fff; border: 1px solid rgba(255,255,255,0.25); width: 46px; height: 62px; font-size: 1.5rem; cursor: pointer; z-index: 10; transition: all 0.25s ease; }
+        .slider-arrow:hover { background: var(--blue-bright); }
         .arrow-left { left: 0; border-radius: 0 30px 30px 0; }
         .arrow-right { right: 0; border-radius: 30px 0 0 30px; }
 
         /* Section Common */
-        .section-block { padding: 68px 6%; }
-        .center-title { text-align: center; margin-bottom: 42px; }
-        .center-title small { color: #0284c7; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 4px; }
-        .center-title h2 { font-size: 2.2rem; color: #0f172a; font-weight: 800; }
+        .section-block { padding: 72px 6%; }
+        .center-title { text-align: center; margin-bottom: 44px; }
+        .center-title small { color: var(--blue-bright); font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        .center-title h2 { font-size: 2.25rem; color: var(--nav-dark); font-weight: 900; }
 
-        /* 5. Courses */
+        /* 5. Courses Cards */
         .courses-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-        .course-color-card {
-            padding: 32px 26px;
-            border-radius: 10px;
-            color: #ffffff;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .course-color-card:hover { transform: translateY(-7px); box-shadow: 0 18px 34px rgba(0, 0, 0, 0.14); }
-        .card-blue { background: linear-gradient(145deg, #0077b6, #023e8a); }
-        .card-green { background: linear-gradient(145deg, #16a34a, #15803d); }
-        .course-icon-box {
-            width: 54px;
-            height: 54px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 18px;
-            animation: iconBob 3.2s ease-in-out infinite;
-            transition: transform 0.3s ease;
-        }
-        .course-color-card:hover .course-icon-box { animation-play-state: paused; transform: scale(1.14) rotate(6deg); }
+        .course-color-card { padding: 34px 26px; border-radius: 14px; color: #ffffff; box-shadow: 0 14px 30px rgba(9, 21, 43, 0.12); position: relative; overflow: hidden; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease; }
+        .course-color-card::after { content: ""; position: absolute; top: 0; left: 0; width: 55%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent); transform: translateX(-140%) skewX(-22deg); }
+        .course-color-card:hover { transform: translateY(-9px); box-shadow: 0 22px 42px rgba(9, 21, 43, 0.22); }
+        .course-color-card:hover::after { animation: shimmerSweep 0.9s ease; }
+        .card-blue { background: linear-gradient(145deg, #005f99, #092c5c); }
+        .card-green { background: linear-gradient(145deg, #16a34a, #065f46); }
+        .course-icon-box { width: 56px; height: 56px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 18px; }
         .course-color-card h3 { font-size: 1.28rem; margin-bottom: 10px; }
         .course-color-card p { font-size: 0.92rem; line-height: 1.65; color: rgba(255, 255, 255, 0.92); }
 
         /* 6. Affiliations */
-        .affiliation-section { background: #f1f5f9; }
-        .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        .aff-card {
-            background: #ffffff;
-            padding: 32px 22px;
-            text-align: center;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-            border-bottom: 4px solid #0284c7;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .aff-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(2, 132, 199, 0.16); }
-        .aff-seal {
-            width: 78px;
-            height: 78px;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
-            color: #0369a1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.05rem;
-            border: 2px solid #0284c7;
-            position: relative;
-            animation: sealPulse 2.8s ease-in-out infinite, logoFloat 3.8s ease-in-out infinite;
-        }
-        .aff-seal::after {
-            content: "";
-            position: absolute;
-            inset: -7px;
-            border-radius: 50%;
-            border: 2px dashed rgba(2, 132, 199, 0.55);
-            animation: spinSlow 11s linear infinite;
-            pointer-events: none;
-        }
-        .aff-card h4 { color: #0f172a; font-size: 1.05rem; }
+        .affiliation-section { background: var(--light-bg); }
+        .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+        .aff-card { background: #ffffff; padding: 34px 22px; text-align: center; border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); border-bottom: 4px solid var(--gold-academic); transition: transform 0.35s ease; }
+        .aff-card:hover { transform: translateY(-7px); }
+        .aff-seal { width: 82px; height: 82px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, #e0f2fe, #ffffff); color: var(--nav-dark); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; border: 2.5px solid var(--blue-bright); position: relative; animation: pulseRing 2.8s infinite; }
+        .aff-seal::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px dashed rgba(197, 155, 39, 0.7); animation: spinSlow 14s linear infinite; pointer-events: none; }
+        .aff-card h4 { color: var(--nav-dark); font-size: 1.05rem; }
 
         /* 7. Placement */
         .placement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
-        .company-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 24px 15px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-            animation: partnerFloat 4s ease-in-out infinite;
-        }
-        .company-logo-text { font-size: 1.35rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
+        .company-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 15px; text-align: center; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05); transition: transform 0.3s ease, border-color 0.3s ease; }
+        .company-card:hover { transform: translateY(-6px); border-color: var(--blue-bright); }
+        .company-logo-text { font-size: 1.38rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
         .company-card span { font-size: 0.85rem; color: #64748b; font-weight: 600; }
 
         /* 8. About */
         .about-video-style { display: grid; grid-template-columns: 1fr 1.1fr; gap: 45px; align-items: center; background: #f8fafc; }
-        .about-photo-frame img { width: 100%; border-radius: 10px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
-        .about-details small { color: #0284c7; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .about-details h2 { font-size: 2.2rem; color: #0f172a; margin: 6px 0 16px; }
+        .about-photo-frame img { width: 100%; border-radius: 14px; box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14); }
+        .about-details small { color: var(--blue-bright); font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+        .about-details h2 { font-size: 2.25rem; color: var(--nav-dark); margin: 6px 0 16px; }
         .about-details p { color: #475569; margin-bottom: 22px; font-size: 1rem; }
-        .btn-green-read {
-            background: #16a34a;
-            color: #fff;
-            padding: 12px 26px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
+        .btn-green-read { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; padding: 13px 28px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28); }
 
-        /* 9. Counter */
-        .infra-counter-strip {
-            background: linear-gradient(90deg, #0077b6 0%, #0ea5e9 45%, #16a34a 100%);
-            color: #ffffff;
-            padding: 60px 6%;
-            text-align: center;
-        }
-        .infra-counter-strip h2 { font-size: 2rem; margin-bottom: 40px; font-weight: 700; }
+        /* 9. Animated Counter Strip */
+        .infra-counter-strip { background: linear-gradient(270deg, #005f99, #0284c7, #15803d, #005f99); background-size: 300% 300%; animation: gradientShift 10s ease infinite; color: #ffffff; padding: 64px 6%; text-align: center; }
+        .infra-counter-strip h2 { font-size: 2.1rem; margin-bottom: 42px; font-weight: 800; }
         .counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; }
-        .counter-box .c-icon { font-size: 2.2rem; margin-bottom: 10px; display: inline-block; animation: iconPulse 2.6s ease-in-out infinite; }
-        .counter-box .c-number { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
-        .counter-box .c-label { font-size: 1rem; opacity: 0.92; margin-top: 4px; }
+        .counter-box .c-icon { font-size: 2.4rem; margin-bottom: 10px; display: inline-block; }
+        .counter-box .c-number { font-size: 2.8rem; font-weight: 900; line-height: 1.1; }
+        .counter-box .c-label { font-size: 1rem; opacity: 0.92; margin-top: 4px; font-weight: 600; }
 
-        /* 10. Admission */
+        /* 10. Admission & Enquiry Notice Board */
         .admission-cell-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 35px; align-items: center; }
-        .admission-call-box small { color: #0284c7; font-weight: 700; text-transform: uppercase; }
-        .admission-call-box h2 { font-size: 2.2rem; color: #0f172a; margin: 6px 0 20px; }
-        .call-now-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #0077b6;
-            color: #fff;
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 6px 18px rgba(0, 119, 182, 0.3);
-        }
+        .admission-call-box small { color: var(--blue-bright); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .admission-call-box h2 { font-size: 2.25rem; color: var(--nav-dark); margin: 6px 0 20px; }
+        .call-now-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #005f99, #0284c7); color: #fff; padding: 15px 30px; border-radius: 10px; font-size: 1.12rem; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35); }
+        .notice-board-card { background: #fff; border: 1px solid #cbd5e1; border-top: 4px solid var(--maroon-academic); border-radius: 12px; padding: 20px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
+        .notice-board-card h3 { color: var(--nav-dark); margin-bottom: 12px; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+        .notice-row { padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 10px; }
+        .notice-row:last-child { border-bottom: 0; }
+        .notice-tag { background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; height: fit-content; white-space: nowrap; }
 
-        /* Gallery */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-        .gallery-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
-        .gallery-item img { width: 100%; height: 205px; object-fit: cover; display: block; transition: transform 0.4s ease; }
-        .gallery-item:hover img { transform: scale(1.06); }
-        .gallery-info { padding: 15px; }
-        .gallery-info h4 { color: #0f172a; margin-bottom: 4px; }
-        .gallery-info p { font-size: 0.88rem; color: #475569; }
+        /* 6-Photo Indian Workshop Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+        .gallery-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .gallery-item:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14); }
+        .gallery-item img { width: 100%; height: 210px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .gallery-info { padding: 16px; }
+        .gallery-info h4 { color: var(--nav-dark); margin-bottom: 4px; font-size: 1.02rem; }
+        .gallery-info p { font-size: 0.86rem; color: #475569; }
 
         /* 11. Footer */
-        footer.video-footer { background: #111827; color: #d1d5db; padding: 55px 6% 20px; }
+        footer.video-footer { background: #09152b; color: #cbd5e1; padding: 58px 6% 20px; border-top: 3px solid var(--gold-academic); }
         .v-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 30px; margin-bottom: 35px; }
         .v-footer-col h4 { color: #ffffff; font-size: 1.05rem; margin-bottom: 16px; }
         .v-footer-col ul { list-style: none; }
         .v-footer-col ul li { margin-bottom: 8px; font-size: 0.9rem; }
-        .v-footer-col ul li a { color: #d1d5db; text-decoration: none; cursor: pointer; }
+        .v-footer-col ul li a { color: #cbd5e1; text-decoration: none; cursor: pointer; }
         .v-footer-col ul li a:hover { color: #38bdf8; }
-        .visitor-widget { margin-top: 14px; font-size: 0.88rem; line-height: 1.7; }
-        .v-footer-bottom {
-            border-top: 1px solid #1f2937;
-            padding-top: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: #9ca3af;
-        }
-        .secret-admin-trigger { color: #374151; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
-        .secret-admin-trigger:hover { color: #9ca3af; }
+        .visitor-widget { margin-top: 14px; font-size: 0.9rem; line-height: 1.7; background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+        .visitor-badge { color: #38bdf8; font-family: monospace; font-size: 1.05rem; font-weight: 900; letter-spacing: 1px; }
+        .v-footer-bottom { border-top: 1px solid #1e293b; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #94a3b8; }
+        .secret-admin-trigger { color: #334155; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
+        .secret-admin-trigger:hover { color: #94a3b8; }
 
         /* DEDICATED STUDENT PORTAL */
-        #dedicatedStudentPage {
-            display: none;
-            min-height: 78vh;
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-            padding: 45px 6%;
-        }
-        .student-page-wrapper { max-width: 940px; margin: 0 auto; }
+        #dedicatedStudentPage { display: none; min-height: 78vh; background: linear-gradient(135deg, #eef2f6 0%, #dbe4ee 100%); padding: 45px 6%; }
+        .student-page-wrapper { max-width: 960px; margin: 0 auto; }
         .back-home-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .btn-back { background: #0f172a; color: #fff; padding: 9px 18px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        .login-box-dedicated {
-            max-width: 480px;
-            margin: 20px auto;
-            background: #fff;
-            padding: 36px;
-            border-radius: 10px;
-            border-top: 5px solid #0077b6;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
-        }
+        .btn-back { background: var(--nav-dark); color: #fff; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .login-box-dedicated { max-width: 480px; margin: 20px auto; background: #fff; padding: 36px; border-radius: 12px; border-top: 5px solid var(--blue-primary); box-shadow: 0 18px 40px rgba(9, 21, 43, 0.12); }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; color: #0f172a; }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
         .pass-input-row { display: flex; gap: 8px; }
-        .pass-toggle-btn {
-            padding: 0 14px;
-            background: #e2e8f0;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
+        .pass-toggle-btn { padding: 0 14px; background: #e2e8f0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+        .otp-send-btn { padding: 0 14px; background: #0f172a; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+        .otp-send-btn:hover { background: var(--blue-bright); }
         .alert-error { display: none; background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 500; }
         .alert-success { display: none; background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600; text-align: center; }
         .forgot-link-row { margin-top: 14px; text-align: center; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-        .link-btn { background: none; border: none; color: #0077b6; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: underline; }
+        .link-btn { background: none; border: none; color: var(--blue-primary); font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: underline; }
 
-        /* Captcha (NO TIMER, Changes on wrong entry or refresh) */
+        /* Captcha */
         .captcha-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-        .live-captcha-display {
-            flex: 1;
-            background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 10px, #f1f5f9 10px, #f1f5f9 20px);
-            border: 1px dashed #64748b;
-            border-radius: 6px;
-            padding: 9px 14px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.48rem;
-            font-weight: 900;
-            letter-spacing: 6px;
-            color: #0f172a;
-            text-align: center;
-            user-select: none;
-            text-decoration: line-through rgba(128, 0, 0, 0.28);
-        }
+        .live-captcha-display { flex: 1; background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 10px, #f1f5f9 10px, #f1f5f9 20px); border: 1.5px dashed #64748b; border-radius: 6px; padding: 9px 14px; font-family: 'Courier New', Courier, monospace; font-size: 1.48rem; font-weight: 900; letter-spacing: 6px; color: var(--nav-dark); text-align: center; user-select: none; text-decoration: line-through rgba(122, 0, 25, 0.3); }
         .captcha-flash { animation: captchaFlash 0.4s ease; }
-        .refresh-captcha-btn {
-            background: #0f172a;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 11px 15px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .refresh-captcha-btn:hover { background: #0284c7; }
+        .refresh-captcha-btn { background: var(--nav-dark); color: #fff; border: none; border-radius: 6px; padding: 11px 15px; font-size: 1.15rem; font-weight: bold; cursor: pointer; }
+        .refresh-captcha-btn:hover { background: var(--blue-bright); }
 
-        .btn-submit-primary {
-            background: linear-gradient(135deg, #0077b6, #0284c7);
-            color: #fff;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
+        .btn-submit-primary { background: linear-gradient(135deg, #005f99, #0284c7); color: #fff; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
         .btn-submit-primary:disabled { opacity: 0.65; cursor: wait; }
 
-        .semester-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-            background: #fff;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-        }
-        .sem-tab-btn {
-            padding: 9px 18px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #0f172a;
-            font-weight: 700;
-            font-size: 0.88rem;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .sem-tab-btn.active-sem {
-            background: var(--maroon-academic);
-            color: #fff;
-            border-color: var(--maroon-academic);
-            box-shadow: 0 3px 10px rgba(128, 0, 0, 0.25);
-        }
+        .semester-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; background: #fff; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(9, 21, 43, 0.05); }
+        .sem-tab-btn { padding: 9px 18px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--nav-dark); font-weight: 700; font-size: 0.88rem; border-radius: 6px; cursor: pointer; transition: all 0.25s ease; }
+        .sem-tab-btn.active-sem { background: var(--maroon-academic); color: #fff; border-color: var(--maroon-academic); box-shadow: 0 4px 12px rgba(122, 0, 25, 0.28); }
 
         /* Semester Spinner Loader (1 second spin) */
-        .marksheet-wrapper { position: relative; min-height: 440px; }
-        .semester-loading-overlay {
-            display: none;
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 253, 245, 0.97);
-            border: 3px double var(--maroon-academic);
-            border-radius: 6px;
-            z-index: 50;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 24px;
-        }
+        .marksheet-wrapper { position: relative; min-height: 460px; }
+        .semester-loading-overlay { display: none; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.97); border: 2px solid var(--maroon-academic); border-radius: 6px; z-index: 50; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; }
         .semester-loading-overlay.active-loader { display: flex; }
-        .double-spinner { position: relative; width: 74px; height: 74px; margin-bottom: 18px; }
-        .double-spinner::before, .double-spinner::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            border: 4px solid transparent;
-        }
-        .double-spinner::before {
-            inset: 0;
-            border-top-color: var(--maroon-academic);
-            border-right-color: var(--gold-academic);
-            animation: spinLoader 0.85s linear infinite;
-        }
-        .double-spinner::after {
-            inset: 11px;
-            border-bottom-color: #0284c7;
-            border-left-color: #16a34a;
-            animation: spinLoaderReverse 0.65s linear infinite;
-        }
-        .loader-title { font-size: 1.05rem; font-weight: 800; color: var(--maroon-academic); margin-bottom: 4px; }
-        .loader-sub { font-size: 0.85rem; color: #475569; font-weight: 600; }
+        .double-spinner { position: relative; width: 76px; height: 76px; margin-bottom: 18px; }
+        .double-spinner::before, .double-spinner::after { content: ""; position: absolute; border-radius: 50%; border: 4px solid transparent; }
+        .double-spinner::before { inset: 0; border-top-color: var(--maroon-academic); border-right-color: var(--gold-academic); animation: spinLoader 0.85s linear infinite; }
+        .double-spinner::after { inset: 12px; border-bottom-color: #0284c7; border-left-color: #16a34a; animation: spinLoaderReverse 0.65s linear infinite; }
+        .loader-title { font-size: 1.08rem; font-weight: 800; color: var(--maroon-academic); margin-bottom: 4px; }
+        .loader-sub { font-size: 0.86rem; color: #475569; font-weight: 600; }
 
-        /* Authentic West Bengal Board (WBSCTE) Diploma Marksheet */
-        .wb-marksheet {
-            position: relative;
-            border: 4px solid var(--maroon-academic);
-            outline: 2px solid var(--gold-academic);
-            outline-offset: -8px;
-            padding: 28px 30px;
-            background: #fffdf5;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-            overflow: hidden;
-            animation: fadeSlide 0.45s ease;
-        }
-        .wb-watermark {
-            position: absolute;
-            top: 52%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotate(-24deg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            opacity: 0.065;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .wb-watermark span { font-size: 3.1rem; font-weight: 900; color: var(--maroon-academic); letter-spacing: 5px; white-space: nowrap; }
-        .wb-marksheet > *:not(.wb-watermark) { position: relative; z-index: 1; }
-        .wb-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            border-bottom: 2px solid var(--maroon-academic);
-            padding-bottom: 14px;
-            margin-bottom: 16px;
-        }
+        /* Pure-White Marksheet with Corner Security Masks & Clear Center Watermark */
+        .wb-marksheet { position: relative; background: #ffffff; padding: 36px 38px; border: 1.5px solid #cbd5e1; box-shadow: 0 20px 50px rgba(9, 21, 43, 0.14); overflow: hidden; animation: fadeUp 0.45s ease; }
+        .ms-corner { position: absolute; width: 34px; height: 34px; border-color: var(--maroon-academic); border-style: solid; pointer-events: none; z-index: 2; }
+        .ms-tl { top: 12px; left: 12px; border-width: 4px 0 0 4px; }
+        .ms-tr { top: 12px; right: 12px; border-width: 4px 4px 0 0; }
+        .ms-bl { bottom: 12px; left: 12px; border-width: 0 0 4px 4px; }
+        .ms-br { bottom: 12px; right: 12px; border-width: 0 4px 4px 0; }
+
+        .wb-watermark { position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.13; pointer-events: none; z-index: 0; }
+        .wb-watermark span { font-size: 1.9rem; font-weight: 900; color: var(--nav-dark); letter-spacing: 6px; margin-top: 6px; text-transform: uppercase; white-space: nowrap; }
+        .wb-marksheet > *:not(.wb-watermark):not(.ms-corner) { position: relative; z-index: 1; }
+
+        .wb-meta-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: #475569; font-weight: 700; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1; }
+        .wb-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 2.5px solid var(--maroon-academic); padding-bottom: 16px; margin-bottom: 18px; }
         .wb-header-center { flex: 1; text-align: center; }
-        .wb-header-center h4 { font-size: 0.86rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-        .wb-header-center h3 { font-size: 1.38rem; color: var(--maroon-academic); margin: 3px 0; font-weight: 900; }
-        .wb-doc-badge {
-            display: inline-block;
-            margin-top: 6px;
-            background: var(--maroon-academic);
-            color: #fff;
-            padding: 3px 16px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            border-radius: 3px;
-            text-transform: uppercase;
-        }
-        .wb-meta-top { display: flex; justify-content: space-between; font-size: 0.8rem; color: #334155; font-weight: 700; margin-bottom: 10px; }
-        .wb-student-meta {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px 18px;
-            font-size: 0.9rem;
-            margin-bottom: 18px;
-            background: #f8f4e8;
-            padding: 14px 16px;
-            border: 1.5px solid #9c7a3c;
-        }
-        .wb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 18px; }
-        .wb-table th, .wb-table td { border: 1px solid #1e293b; padding: 9px 10px; text-align: center; }
-        .wb-table th { background: #e9dec4; color: #0f172a; font-weight: 800; font-size: 0.84rem; text-transform: uppercase; }
+        .wb-header-center h4 { font-size: 0.82rem; color: #334155; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+        .wb-header-center h3 { font-size: 1.42rem; color: var(--nav-dark); margin: 4px 0; font-weight: 900; letter-spacing: 0.3px; }
+        .wb-doc-badge { display: inline-block; margin-top: 6px; background: var(--maroon-academic); color: #ffffff; padding: 4px 18px; font-size: 0.8rem; font-weight: 800; letter-spacing: 1.2px; border-radius: 3px; text-transform: uppercase; }
+        .wb-student-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 0.9rem; margin-bottom: 20px; background: rgba(248, 250, 252, 0.85); padding: 15px 18px; border-left: 4px solid var(--blue-primary); border-right: 4px solid var(--blue-primary); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+        .wb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 20px; background: rgba(255,255,255,0.6); }
+        .wb-table th, .wb-table td { border: 1px solid #334155; padding: 10px 12px; text-align: center; }
+        .wb-table th { background: #f1f5f9; color: var(--nav-dark); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; }
         .wb-table td:nth-child(2) { text-align: left; font-weight: 600; }
-        .wb-summary-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            background: #f1ede1;
-            border: 1.5px solid var(--maroon-academic);
-            padding: 12px 14px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            text-align: center;
-            margin-bottom: 22px;
-        }
-        .wb-signatures-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 26px;
-            padding-top: 10px;
-            font-size: 0.82rem;
-            color: #1e293b;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .wb-sig-box { text-align: center; min-width: 180px; }
-        .wb-sig-line { border-top: 1.5px solid #0f172a; padding-top: 5px; font-weight: 700; }
-        .wb-sig-script { font-family: Georgia, serif; font-style: italic; font-size: 1rem; color: #0f172a; margin-bottom: 2px; }
+        .wb-summary-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: rgba(241, 245, 249, 0.9); border: 1.5px solid var(--nav-dark); padding: 13px 16px; font-weight: 800; font-size: 0.92rem; text-align: center; margin-bottom: 24px; }
+        .wb-signatures-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 0.82rem; color: #1e293b; gap: 15px; flex-wrap: wrap; }
+        .wb-sig-box { text-align: center; min-width: 190px; }
+        .wb-sig-line { border-top: 1.5px solid #0f172a; padding-top: 5px; font-weight: 800; color: var(--nav-dark); }
+        .wb-sig-script { font-family: Georgia, serif; font-style: italic; font-size: 1.08rem; color: var(--blue-primary); margin-bottom: 2px; }
+        .verified-stamp { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #15803d; color: #15803d; padding: 5px 12px; border-radius: 6px; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.6px; text-transform: uppercase; background: rgba(240, 253, 244, 0.85); }
 
         /* PRIVATE ADMIN MODAL */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.9);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-            overflow-y: auto;
-        }
-        .modal-card {
-            background: #fff;
-            width: 100%;
-            max-width: 900px;
-            border-radius: 10px;
-            padding: 28px;
-            position: relative;
-            max-height: 92vh;
-            overflow-y: auto;
-            border-top: 5px solid #0077b6;
-        }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 21, 43, 0.92); z-index: 2000; justify-content: center; align-items: center; padding: 15px; overflow-y: auto; }
+        .modal-card { background: #fff; width: 100%; max-width: 900px; border-radius: 12px; padding: 28px; position: relative; max-height: 92vh; overflow-y: auto; border-top: 5px solid var(--blue-primary); }
         .close-btn { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; cursor: pointer; color: #64748b; font-weight: bold; }
-        .sync-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px 12px;
-            margin-bottom: 14px;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-        .sync-badge-ok { color: #166534; }
-        .sync-badge-warn { color: #b45309; }
-        .sync-badge-err { color: #b91c1c; }
+        .sync-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; font-size: 0.82rem; font-weight: 600; }
+        .sync-badge-ok { color: #166534; } .sync-badge-warn { color: #b45309; } .sync-badge-err { color: #b91c1c; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
         .dynamic-sub-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
-        .subject-col-labels {
-            display: grid;
-            grid-template-columns: 0.9fr 2.1fr 0.8fr 0.9fr 34px;
-            gap: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #475569;
-            margin-bottom: 4px;
-            padding: 0 2px;
-        }
-        .admin-subject-row {
-            display: grid;
-            grid-template-columns: 0.9fr 2.1fr 0.8fr 0.9fr 34px;
-            gap: 8px;
-            margin-bottom: 8px;
-            align-items: center;
-        }
+        .subject-col-labels { display: grid; grid-template-columns: 0.9fr 2.1fr 0.8fr 0.9fr 34px; gap: 8px; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; padding: 0 2px; }
+        .admin-subject-row { display: grid; grid-template-columns: 0.9fr 2.1fr 0.8fr 0.9fr 34px; gap: 8px; margin-bottom: 8px; align-items: center; }
         .admin-subject-row input { padding: 8px 9px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.88rem; }
         .btn-remove-sub { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; height: 34px; cursor: pointer; font-weight: 800; }
         .btn-add-sub { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 5px 12px; border-radius: 4px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-        .dept-info-pill {
-            font-size: 0.8rem;
-            background: #f0fdf4;
-            color: #166534;
-            border: 1px solid #bbf7d0;
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .published-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f8fafc;
-            padding: 10px 14px;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid #0284c7;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            font-size: 0.88rem;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .cred-badge {
-            display: inline-block;
-            background: #e2e8f0;
-            color: #0f172a;
-            padding: 1px 6px;
-            border-radius: 3px;
-            font-family: monospace;
-            font-weight: 700;
-            font-size: 0.82rem;
-        }
+        .dept-info-pill { font-size: 0.8rem; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 4px; font-weight: 600; margin-bottom: 10px; }
+        .published-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 14px; border: 1px solid #e2e8f0; border-left: 4px solid var(--blue-bright); border-radius: 8px; margin-bottom: 10px; font-size: 0.88rem; flex-wrap: wrap; gap: 8px; }
+        .cred-badge { display: inline-block; background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-weight: 700; font-size: 0.82rem; }
 
-        /* Mobile Responsive */
         @media (max-width: 900px) {
             .top-utility-bar { display: none; }
             .mobile-toggle-btn { display: block; }
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: #ffffff;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-                padding: 10px 6%;
-                align-items: flex-start;
-            }
+            .nav-menu { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #ffffff; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12); padding: 10px 6%; align-items: flex-start; }
             .nav-menu.open-mobile { display: flex; }
             .nav-menu > li { width: 100%; border-bottom: 1px solid #f1f5f9; }
             .dropdown-content { position: static; box-shadow: none; border-top: none; padding-left: 15px; }
-            .slide h2 { font-size: 1.95rem; }
+            .slide h2 { font-size: 2rem; }
             .about-video-style, .admission-cell-grid, .v-footer-grid, .wb-student-meta { grid-template-columns: 1fr; }
             .wb-header-row { flex-direction: column; text-align: center; }
+            .wb-marksheet { padding: 24px 18px; }
             .subject-col-labels { display: none; }
             .admin-subject-row { grid-template-columns: 1fr 1fr; border: 1px solid #e2e8f0; padding: 8px; border-radius: 5px; background: #f8fafc; }
         }
         @media print {
             body * { visibility: hidden; }
             #printableMarksheet, #printableMarksheet * { visibility: visible; }
-            #printableMarksheet { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+            #printableMarksheet { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: 1px solid #94a3b8; }
         }
     </style>
 </head>
 <body>
+    <div id="scrollProgressBar"></div>
 
     <div class="top-utility-bar">
         <div>Established: 2013 • Kolkata, West Bengal</div>
@@ -805,40 +334,31 @@
 
     <header class="main-navbar">
         <div class="logo-area" onclick="showMainCollegePage('home')">
-            <!-- University Crest Logo -->
-            <svg class="uni-crest-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="KIET University Emblem">
+            <svg class="uni-crest-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="KIET University Emblem">
                 <defs>
-                    <linearGradient id="uNavy" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#0b1f44"/>
-                        <stop offset="100%" stop-color="#026aa2"/>
+                    <linearGradient id="crestNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#071936"/><stop offset="100%" stop-color="#005f99"/>
                     </linearGradient>
-                    <linearGradient id="uGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fce38a"/>
-                        <stop offset="50%" stop-color="#d4a017"/>
-                        <stop offset="100%" stop-color="#9e6d05"/>
+                    <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#c59b27"/><stop offset="100%" stop-color="#8a6508"/>
                     </linearGradient>
                 </defs>
-                <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="url(#uGold)" stroke-width="4.5"/>
-                <circle cx="70" cy="70" r="60" fill="none" stroke="#800000" stroke-width="2.2"/>
-                <circle cx="70" cy="70" r="55" fill="url(#uNavy)"/>
-                <path d="M31,92 C23,78 24,58 34,46" fill="none" stroke="url(#uGold)" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M109,92 C117,78 116,58 106,46" fill="none" stroke="url(#uGold)" stroke-width="2.6" stroke-linecap="round"/>
-                <path id="uniTopArc" d="M 20,70 A 50,50 0 1,1 120,70" fill="none"/>
-                <text fill="#ffffff" font-size="8.6" font-weight="800" letter-spacing="1.4">
-                    <textPath href="#uniTopArc" startOffset="50%" text-anchor="middle">KOLKATA INSTITUTE OF ENGG.</textPath>
-                </text>
-                <path id="uniBotArc" d="M 22,74 A 48,48 0 0,0 118,74" fill="none"/>
-                <text fill="#fce38a" font-size="8" font-weight="800" letter-spacing="1.8">
-                    <textPath href="#uniBotArc" startOffset="50%" text-anchor="middle">• ESTD. 2013 • WEST BENGAL •</textPath>
-                </text>
-                <path d="M46,42 L94,42 L94,69 C94,86 70,98 70,98 C70,98 46,86 46,69 Z" fill="#fffdf5" stroke="url(#uGold)" stroke-width="3"/>
-                <circle cx="70" cy="60" r="9" fill="none" stroke="#0b1f44" stroke-width="2.5" stroke-dasharray="3,2"/>
-                <path d="M70,46 C74,51 75,55 70,58 C65,55 66,51 70,46 Z" fill="#e11d48"/>
-                <rect x="68.3" y="57" width="3.4" height="10" fill="#800000"/>
-                <path d="M55,70 Q62.5,66 70,71 Q77.5,66 85,70 L85,81 Q77.5,77 70,82 Q62.5,77 55,81 Z" fill="#0b1f44"/>
-                <line x1="70" y1="71" x2="70" y2="82" stroke="#fce38a" stroke-width="1.3"/>
-                <rect x="52" y="84" width="36" height="9" rx="2" fill="#800000"/>
-                <text x="70" y="91" text-anchor="middle" fill="#fce38a" font-size="6.4" font-weight="900" letter-spacing="0.8">KIET</text>
+                <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="url(#crestGold)" stroke-width="4.5"/>
+                <circle cx="80" cy="80" r="70" fill="none" stroke="#7a0019" stroke-width="2" stroke-dasharray="4,2"/>
+                <circle cx="80" cy="80" r="65" fill="url(#crestNavy)"/>
+                <circle cx="80" cy="80" r="50" fill="#ffffff" stroke="url(#crestGold)" stroke-width="2.5"/>
+                <path id="cTopArc" d="M 22,80 A 58,58 0 1,1 138,80" fill="none"/>
+                <text fill="#ffffff" font-size="9.5" font-weight="800" letter-spacing="1.6"><textPath href="#cTopArc" startOffset="50%" text-anchor="middle">KOLKATA INSTITUTE OF ENGG.</textPath></text>
+                <path id="cBotArc" d="M 23,83 A 57,57 0 0,0 137,83" fill="none"/>
+                <text fill="#fef08a" font-size="8.6" font-weight="800" letter-spacing="2"><textPath href="#cBotArc" startOffset="50%" text-anchor="middle">• ESTD. 2013 • WEST BENGAL •</textPath></text>
+                <path d="M52,48 L108,48 L108,78 C108,98 80,113 80,113 C80,113 52,98 52,78 Z" fill="url(#crestNavy)" stroke="url(#crestGold)" stroke-width="3"/>
+                <circle cx="80" cy="69" r="11" fill="none" stroke="#fef08a" stroke-width="2.6" stroke-dasharray="4,2.5"/>
+                <path d="M80,52 C84.5,58 85.5,62 80,66 C74.5,62 75.5,58 80,52 Z" fill="#f43f5e"/>
+                <rect x="78" y="65" width="4" height="11" fill="#fef08a"/>
+                <path d="M62,79 Q71,74 80,80 Q89,74 98,79 L98,92 Q89,87 80,93 Q71,87 62,92 Z" fill="#ffffff"/>
+                <line x1="80" y1="80" x2="80" y2="93" stroke="#7a0019" stroke-width="1.5"/>
+                <rect x="57" y="96" width="46" height="11" rx="2" fill="#7a0019" stroke="#fef08a" stroke-width="1"/>
+                <text x="80" y="104.5" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="900" letter-spacing="1.2">KIET</text>
             </svg>
             <div class="logo-text">
                 <h1>Kolkata Institute of Engineering</h1>
@@ -863,8 +383,8 @@
             <li>
                 <a>Student's Area ▾</a>
                 <div class="dropdown-content">
-                    <a onclick="openDedicatedStudentPage()" style="font-weight:700; color:#0077b6;">Online Result &amp; Marksheet</a>
-                    <a onclick="showMainCollegePage('labs')">Laboratories &amp; Workshops</a>
+                    <a onclick="openDedicatedStudentPage()" style="font-weight:700; color:#005f99;">Online Result &amp; Marksheet</a>
+                    <a onclick="showMainCollegePage('labs')">Indian Workshop Gallery</a>
                     <a onclick="showMainCollegePage('placement')">Placement Cell</a>
                     <a onclick="showMainCollegePage('courses')">Diploma Syllabus</a>
                 </div>
@@ -874,7 +394,7 @@
                 <div class="dropdown-content">
                     <a onclick="showMainCollegePage('admission')">Admission Helpline</a>
                     <a onclick="showMainCollegePage('infra')">Campus Infrastructure</a>
-                    <a onclick="showMainCollegePage('labs')">Student Gallery</a>
+                    <a onclick="showMainCollegePage('labs')">Workshop Photos</a>
                 </div>
             </li>
             <li><a class="student-portal-pill" onclick="openDedicatedStudentPage()">Student Login</a></li>
@@ -883,13 +403,13 @@
 
     <div id="mainCollegeContent">
         <div class="highlights-bar">
-            <div class="highlights-tag">Highlights</div>
+            <div class="highlights-tag"><span class="live-dot"></span> Highlights</div>
             <div class="highlights-marquee">
                 <marquee behavior="scroll" direction="left">
                     Admission Open 2026-27 for 3-Year Diploma Engineering &amp; Medical/Paramedical Diploma
                     <span class="click-badge" onclick="showMainCollegePage('admission')">CLICK HERE</span>
                     &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;
-                    Semester Examination Results (1st to 6th Semester) Published
+                    Semester Examination Results (1st to 6th Semester) Published — Login with Mobile or Email
                     <span class="click-badge" onclick="openDedicatedStudentPage()">CLICK HERE</span>
                 </marquee>
             </div>
@@ -898,7 +418,7 @@
         <section class="hero-slider" id="home">
             <button class="slider-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
             <button class="slider-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
-            <div class="slide active-slide" style="background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');">
+            <div class="slide active-slide" style="background-image: linear-gradient(rgba(7, 25, 54, 0.72), rgba(7, 25, 54, 0.78)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');">
                 <h4>WELCOME TO KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h4>
                 <h2>Best Education We Provide</h2>
                 <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
@@ -906,7 +426,7 @@
                     <a href="#admission" class="btn-green-read">Apply Now 2026</a>
                 </div>
             </div>
-            <div class="slide" style="background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80');">
+            <div class="slide" style="background-image: linear-gradient(rgba(7, 25, 54, 0.72), rgba(7, 25, 54, 0.78)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80');">
                 <h4>WELCOME TO KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h4>
                 <h2>Best Placement We Provide</h2>
                 <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
@@ -922,31 +442,11 @@
                 <h2>OUR COURSES</h2>
             </div>
             <div class="courses-cards-grid">
-                <div class="course-color-card card-blue">
-                    <div class="course-icon-box">🏗️</div>
-                    <h3>Civil Engineering</h3>
-                    <p>Well-equipped with state-of-the-art surveying, concrete, and structural laboratories.</p>
-                </div>
-                <div class="course-color-card card-green">
-                    <div class="course-icon-box">💻</div>
-                    <h3>Computer Science and Technology</h3>
-                    <p>Prepares students to work as software developers, web engineers, and network specialists.</p>
-                </div>
-                <div class="course-color-card card-blue">
-                    <div class="course-icon-box">⚡</div>
-                    <h3>Electrical Engineering</h3>
-                    <p>Practical and theoretical skills for power systems, PLC automation, and industrial environments.</p>
-                </div>
-                <div class="course-color-card card-green">
-                    <div class="course-icon-box">⚙️</div>
-                    <h3>Mechanical Engineering</h3>
-                    <p>Focuses on CNC/VMC machining, thermodynamics, fluid mechanics, and manufacturing workshops.</p>
-                </div>
-                <div class="course-color-card card-blue">
-                    <div class="course-icon-box">🧬</div>
-                    <h3>Diploma in Medical Lab Tech (DMLT)</h3>
-                    <p>West Bengal board-patterned paramedical diploma covering Pathology, Microbiology, Biochemistry, and Hematology.</p>
-                </div>
+                <div class="course-color-card card-blue"><div class="course-icon-box">🏗️</div><h3>Civil Engineering</h3><p>Well-equipped with state-of-the-art surveying, concrete, and structural laboratories.</p></div>
+                <div class="course-color-card card-green"><div class="course-icon-box">💻</div><h3>Computer Science and Technology</h3><p>Prepares students to work as software developers, web engineers, and network specialists.</p></div>
+                <div class="course-color-card card-blue"><div class="course-icon-box">⚡</div><h3>Electrical Engineering</h3><p>Practical and theoretical skills for power systems, PLC automation, and industrial environments.</p></div>
+                <div class="course-color-card card-green"><div class="course-icon-box">⚙️</div><h3>Mechanical Engineering</h3><p>Focuses on CNC/VMC machining, thermodynamics, fluid mechanics, and manufacturing workshops.</p></div>
+                <div class="course-color-card card-blue"><div class="course-icon-box">🧬</div><h3>Diploma in Medical Lab Tech (DMLT)</h3><p>West Bengal board-patterned paramedical diploma covering Pathology, Microbiology, Biochemistry, and Hematology.</p></div>
             </div>
         </section>
 
@@ -956,18 +456,9 @@
                 <h2>Meet Our Affiliations</h2>
             </div>
             <div class="aff-grid">
-                <div class="aff-card">
-                    <div class="aff-seal">BOPT</div>
-                    <h4>Board Of Practical Training (Eastern Region)</h4>
-                </div>
-                <div class="aff-card">
-                    <div class="aff-seal">AICTE</div>
-                    <h4>All India Council For Technical Education</h4>
-                </div>
-                <div class="aff-card">
-                    <div class="aff-seal">WBSCTE</div>
-                    <h4>West Bengal State Council of Technical &amp; Vocational Education &amp; Skill Development</h4>
-                </div>
+                <div class="aff-card"><div class="aff-seal">BOPT</div><h4>Board Of Practical Training (Eastern Region)</h4></div>
+                <div class="aff-card"><div class="aff-seal">AICTE</div><h4>All India Council For Technical Education</h4></div>
+                <div class="aff-card"><div class="aff-seal">WBSCTE</div><h4>West Bengal State Council of Technical &amp; Vocational Education &amp; Skill Development</h4></div>
             </div>
         </section>
 
@@ -986,14 +477,12 @@
         </section>
 
         <section class="section-block about-video-style" id="about">
-            <div class="about-photo-frame">
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning">
-            </div>
+            <div class="about-photo-frame"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning"></div>
             <div class="about-details">
                 <small>ABOUT US • ESTABLISHED 2013</small>
                 <h2>We Care For Your Learning</h2>
                 <p>Founded in <strong>2013</strong>, <strong>Kolkata Institute of Engineering and Technician (KIET)</strong> is committed to nurturing skilled diploma engineers and medical lab technicians in West Bengal.</p>
-                <a href="#labs" class="btn-green-read">READ MORE</a>
+                <a href="#labs" class="btn-green-read">EXPLORE WORKSHOPS</a>
             </div>
         </section>
 
@@ -1007,24 +496,19 @@
             </div>
         </section>
 
+        <!-- 6-Photo Indian Workshop & Lab Gallery -->
         <section class="section-block" id="labs" style="background:#f8fafc;">
             <div class="center-title">
                 <small>HANDS-ON PRACTICAL TRAINING</small>
-                <h2>Students Working in Labs &amp; Workshops</h2>
+                <h2>Indian Polytechnic Workshops &amp; Modern Labs</h2>
             </div>
             <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electrical Lab">
-                    <div class="gallery-info"><h4>Electrical Control &amp; Machines Lab</h4><p>Students testing industrial motor starters, transformers, and circuit boards.</p></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Mechanical Workshop">
-                    <div class="gallery-info"><h4>Mechanical &amp; CNC Workshop</h4><p>Hands-on lathe operation, CNC machining, and precision component manufacturing.</p></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Computer Lab">
-                    <div class="gallery-info"><h4>Computer Science &amp; CAD Lab</h4><p>Students building software projects, AutoCAD blueprints, and technical reports.</p></div>
-                </div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electrical Lab"><div class="gallery-info"><h4>Electrical Control &amp; Machines Lab</h4><p>Practical training on industrial motor starters, transformers, and wiring panels.</p></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Mechanical Workshop"><div class="gallery-info"><h4>Mechanical &amp; CNC Turning Workshop</h4><p>Hands-on lathe operation, CNC machining, and precision component manufacturing.</p></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Computer Lab"><div class="gallery-info"><h4>Computer Science &amp; CAD Lab</h4><p>Building web projects, software applications, and AutoCAD engineering drawings.</p></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Welding & Fabrication Workshop"><div class="gallery-info"><h4>Welding &amp; Fabrication Bay</h4><p>Arc welding, sheet metal fabrication, and industrial safety gear practice.</p></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=800&q=80" alt="Electronics Testing Lab"><div class="gallery-info"><h4>Electronics &amp; Circuit Testing Lab</h4><p>Microcontroller programming, PCB soldering, and digital oscilloscope analysis.</p></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Medical Pathology Lab"><div class="gallery-info"><h4>DMLT Pathology &amp; Diagnostics Lab</h4><p>Clinical biochemistry, microscopy, and blood testing training for medical students.</p></div></div>
             </div>
         </section>
 
@@ -1036,8 +520,12 @@
                     <p style="color:#475569; margin-bottom:22px;">Admissions are open for 3-Year Full-Time Diploma Engineering &amp; Medical/Paramedical courses (Session 2026-27).</p>
                     <a href="tel:+919830721351" class="call-now-btn">📞 Call Now : 9830721351</a>
                 </div>
-                <div class="about-photo-frame">
-                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="KIET Digital Library">
+                <div class="notice-board-card">
+                    <h3><span>📌 Official Notice Board</span><span class="notice-tag">LIVE</span></h3>
+                    <div class="notice-row"><span>1st to 6th Semester Results Published Online</span><span class="notice-tag">RESULT</span></div>
+                    <div class="notice-row"><span>Admission Open: 2026–27 Diploma &amp; DMLT Batch</span><span class="notice-tag">NEW</span></div>
+                    <div class="notice-row"><span>Campus Placement Drive: TATA &amp; Yazaki India</span><span class="notice-tag">JOB</span></div>
+                    <div class="notice-row"><span>Aikyashree &amp; Swami Vivekananda Scholarship Renewal</span><span class="notice-tag">NOTICE</span></div>
                 </div>
             </div>
         </section>
@@ -1048,23 +536,17 @@
         <div class="student-page-wrapper">
             <div class="back-home-bar">
                 <button class="btn-back" onclick="showMainCollegePage('home')">← Back to College Home</button>
-                <span style="font-size: 0.88rem; font-weight: 700; color: #0f172a;">KIET STUDENT EXAMINATION PORTAL</span>
+                <span style="font-size: 0.88rem; font-weight: 800; color: var(--nav-dark);">KIET STUDENT EXAMINATION PORTAL</span>
             </div>
 
             <div id="studentLoginSection" class="login-box-dedicated">
-                <h3 style="color:#0f172a; margin-bottom:4px;">Student Portal Login</h3>
+                <h3 style="color:var(--nav-dark); margin-bottom:4px;">Student Portal Login</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
                 <div id="studentError" class="alert-error"></div>
                 <div id="studentNotice" class="alert-success"></div>
                 <form onsubmit="loginStudent(event)">
-                    <div class="form-group">
-                        <label for="stuRollNo">Roll Number</label>
-                        <input type="text" id="stuRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" autocomplete="off" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="stuMobile">Mobile Number</label>
-                        <input type="tel" id="stuMobile" placeholder="Enter 10-digit registered mobile number" maxlength="15" autocomplete="off" required>
-                    </div>
+                    <div class="form-group"><label for="stuRollNo">Roll Number</label><input type="text" id="stuRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" autocomplete="off" required></div>
+                    <div class="form-group"><label for="stuContact">Mobile Number or Email ID</label><input type="text" id="stuContact" placeholder="e.g. 9876543211 or ahmed@kiet.edu.in" autocomplete="off" required></div>
                     <div class="form-group">
                         <label for="stuPassword">Password</label>
                         <div class="pass-input-row">
@@ -1082,36 +564,47 @@
                     </div>
                     <button type="submit" id="stuLoginBtn" class="btn-submit-primary" style="width:100%;">Login &amp; View Semester Marksheet</button>
                 </form>
-                <div class="forgot-link-row">
-                    <button type="button" class="link-btn" onclick="openForgotPasswordView()">Forgot Password?</button>
-                </div>
+                <div class="forgot-link-row"><button type="button" class="link-btn" onclick="openForgotPasswordView()">Forgot Password? (Reset via OTP)</button></div>
             </div>
 
+            <!-- Forgot Password with Send OTP Flow -->
             <div id="forgotPasswordSection" class="login-box-dedicated" style="display:none;">
-                <h3 style="color:#0f172a; margin-bottom:4px;">Reset Student Password</h3>
-                <p style="color:#64748b; font-size:0.88rem; margin-bottom:16px;">Verify your Roll Number and Registered Mobile Number to set a new password.</p>
+                <h3 style="color:var(--nav-dark); margin-bottom:4px;">Reset Password via OTP</h3>
+                <p style="color:#64748b; font-size:0.88rem; margin-bottom:16px;">Enter Roll Number and Mobile Number or Email to receive a 6-digit OTP.</p>
                 <div id="fpError" class="alert-error"></div>
                 <div id="fpSuccess" class="alert-success"></div>
                 <form onsubmit="resetStudentPassword(event)">
-                    <div class="form-group"><label for="fpRollNo">Roll Number</label><input type="text" id="fpRollNo" style="text-transform: uppercase;" required></div>
-                    <div class="form-group"><label for="fpMobile">Registered Mobile Number</label><input type="tel" id="fpMobile" maxlength="15" required></div>
+                    <div class="form-group"><label for="fpRollNo">Roll Number</label><input type="text" id="fpRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" required></div>
                     <div class="form-group">
-                        <label for="fpNewPass">New Password</label>
+                        <label for="fpContact">Registered Mobile Number or Email</label>
                         <div class="pass-input-row">
-                            <input type="password" id="fpNewPass" minlength="4" required>
-                            <button type="button" class="pass-toggle-btn" onclick="toggleInputVisibility('fpNewPass', this)">Show</button>
+                            <input type="text" id="fpContact" placeholder="9876543211 or email" required>
+                            <button type="button" class="otp-send-btn" id="sendOtpBtn" onclick="sendDemoOtp()">Send OTP</button>
                         </div>
                     </div>
-                    <div class="form-group"><label for="fpConfirmPass">Confirm New Password</label><input type="password" id="fpConfirmPass" minlength="4" required></div>
-                    <div class="form-group">
-                        <label for="fpCaptchaInput">Security Captcha</label>
-                        <div class="captcha-row">
-                            <div class="live-captcha-display" id="fpCaptchaBox"></div>
-                            <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="New Captcha">↻</button>
+                    <div id="otpSectionBlock" style="display:none;">
+                        <div class="form-group">
+                            <label for="fpOtpInput">Enter 6-Digit OTP</label>
+                            <input type="text" id="fpOtpInput" placeholder="Enter OTP received" maxlength="6" required>
                         </div>
-                        <input type="text" id="fpCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" required>
+                        <div class="form-group">
+                            <label for="fpNewPass">New Password</label>
+                            <div class="pass-input-row">
+                                <input type="password" id="fpNewPass" minlength="4" placeholder="Minimum 4 characters" required>
+                                <button type="button" class="pass-toggle-btn" onclick="toggleInputVisibility('fpNewPass', this)">Show</button>
+                            </div>
+                        </div>
+                        <div class="form-group"><label for="fpConfirmPass">Confirm New Password</label><input type="password" id="fpConfirmPass" minlength="4" placeholder="Re-enter new password" required></div>
+                        <div class="form-group">
+                            <label for="fpCaptchaInput">Security Captcha</label>
+                            <div class="captcha-row">
+                                <div class="live-captcha-display" id="fpCaptchaBox"></div>
+                                <button type="button" class="refresh-captcha-btn" onclick="generateLiveCaptcha()" title="New Captcha">↻</button>
+                            </div>
+                            <input type="text" id="fpCaptchaInput" placeholder="TYPE CAPTCHA CODE IN CAPITAL LETTERS" style="text-transform: uppercase;" required>
+                        </div>
+                        <button type="submit" id="fpResetBtn" class="btn-submit-primary" style="width:100%;">Verify OTP &amp; Reset Password</button>
                     </div>
-                    <button type="submit" id="fpResetBtn" class="btn-submit-primary" style="width:100%;">Verify &amp; Update Password</button>
                 </form>
                 <div class="forgot-link-row"><button type="button" class="link-btn" onclick="backToStudentLogin()">← Back to Student Login</button></div>
             </div>
@@ -1126,10 +619,18 @@
                     </div>
 
                     <div id="printableMarksheet" class="wb-marksheet">
+                        <div class="ms-corner ms-tl"></div>
+                        <div class="ms-corner ms-tr"></div>
+                        <div class="ms-corner ms-bl"></div>
+                        <div class="ms-corner ms-br"></div>
+
                         <div class="wb-watermark">
-                            <svg width="160" height="160" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="70" cy="70" r="64" fill="none" stroke="#800000" stroke-width="6"/>
-                                <path d="M46,42 L94,42 L94,69 C94,86 70,98 70,98 C70,98 46,86 46,69 Z" fill="#800000"/>
+                            <svg width="210" height="210" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="80" cy="80" r="74" fill="none" stroke="#071936" stroke-width="5"/>
+                                <circle cx="80" cy="80" r="64" fill="none" stroke="#7a0019" stroke-width="2.5" stroke-dasharray="6,4"/>
+                                <path d="M52,48 L108,48 L108,78 C108,98 80,113 80,113 C80,113 52,98 52,78 Z" fill="#071936"/>
+                                <path d="M62,79 Q71,74 80,80 Q89,74 98,79 L98,92 Q89,87 80,93 Q71,87 62,92 Z" fill="#ffffff"/>
+                                <text x="80" y="105" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="900" letter-spacing="1.5">KIET</text>
                             </svg>
                             <span>KIET • WBSCTE</span>
                         </div>
@@ -1139,20 +640,20 @@
                             <span>INST. CODE: KIET-WB-2013</span>
                         </div>
                         <div class="wb-header-row">
-                            <svg width="72" height="72" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-                                <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="#d4a017" stroke-width="4.5"/>
-                                <circle cx="70" cy="70" r="60" fill="none" stroke="#800000" stroke-width="2.2"/>
-                                <circle cx="70" cy="70" r="55" fill="#0b1f44"/>
-                                <path d="M46,42 L94,42 L94,69 C94,86 70,98 70,98 C70,98 46,86 46,69 Z" fill="#fffdf5" stroke="#d4a017" stroke-width="3"/>
-                                <path d="M70,46 C74,51 75,55 70,58 C65,55 66,51 70,46 Z" fill="#e11d48"/>
-                                <path d="M55,70 Q62.5,66 70,71 Q77.5,66 85,70 L85,81 Q77.5,77 70,82 Q62.5,77 55,81 Z" fill="#0b1f44"/>
-                                <rect x="52" y="84" width="36" height="9" rx="2" fill="#800000"/>
-                                <text x="70" y="91" text-anchor="middle" fill="#fce38a" font-size="6.4" font-weight="900">KIET</text>
+                            <svg width="78" height="78" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                                <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="#c59b27" stroke-width="4.5"/>
+                                <circle cx="80" cy="80" r="65" fill="#071936"/>
+                                <circle cx="80" cy="80" r="50" fill="#ffffff" stroke="#c59b27" stroke-width="2.5"/>
+                                <path d="M52,48 L108,48 L108,78 C108,98 80,113 80,113 C80,113 52,98 52,78 Z" fill="#071936" stroke="#c59b27" stroke-width="3"/>
+                                <path d="M80,52 C84.5,58 85.5,62 80,66 C74.5,62 75.5,58 80,52 Z" fill="#f43f5e"/>
+                                <path d="M62,79 Q71,74 80,80 Q89,74 98,79 L98,92 Q89,87 80,93 Q71,87 62,92 Z" fill="#ffffff"/>
+                                <rect x="57" y="96" width="46" height="11" rx="2" fill="#7a0019"/>
+                                <text x="80" y="104.5" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="900">KIET</text>
                             </svg>
                             <div class="wb-header-center">
                                 <h4>WEST BENGAL STATE COUNCIL OF TECHNICAL &amp; VOCATIONAL EDUCATION AND SKILL DEVELOPMENT</h4>
                                 <h3>KOLKATA INSTITUTE OF ENGINEERING AND TECHNICIAN</h3>
-                                <p style="font-size:0.82rem; font-weight:600; color:#334155;" id="marksheetSubHeader">Established: 2013 • Kolkata, West Bengal</p>
+                                <p style="font-size:0.82rem; font-weight:600; color:#475569;" id="marksheetSubHeader">Established: 2013 • Kolkata, West Bengal</p>
                                 <span class="wb-doc-badge">PROVISIONAL STATEMENT OF MARKS</span>
                             </div>
                         </div>
@@ -1161,14 +662,7 @@
 
                         <table class="wb-table">
                             <thead>
-                                <tr>
-                                    <th>Code</th>
-                                    <th>Subject Name</th>
-                                    <th>Full Marks</th>
-                                    <th>Marks Obtained</th>
-                                    <th>Grade</th>
-                                    <th>Point</th>
-                                </tr>
+                                <tr><th>Code</th><th>Subject Name</th><th>Full Marks</th><th>Marks Obtained</th><th>Grade</th><th>Point</th></tr>
                             </thead>
                             <tbody id="stuMarksTableBody"></tbody>
                         </table>
@@ -1176,9 +670,9 @@
                         <div class="wb-summary-strip" id="stuResultSummary"></div>
 
                         <div class="wb-signatures-row">
-                            <div style="font-size:0.78rem; color:#475569; max-width:300px;">
-                                <strong>Result Published Date:</strong> <span id="wbPublishDate"></span><br>
-                                <em>Note: Computer-generated provisional diploma statement of marks for online verification.</em>
+                            <div style="display:flex; flex-direction:column; gap:6px; max-width:320px;">
+                                <span class="verified-stamp">✔ Digitally Verified Online Record</span>
+                                <div style="font-size:0.78rem; color:#475569;"><strong>Published Date:</strong> <span id="wbPublishDate"></span><br><em>Computer-generated provisional statement of marks.</em></div>
                             </div>
                             <div class="wb-sig-box">
                                 <div class="wb-sig-script">Dr. S. Mukherjee</div>
@@ -1200,29 +694,26 @@
         <div class="v-footer-grid">
             <div class="v-footer-col">
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                    <svg width="48" height="48" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="#d4a017" stroke-width="4.5"/>
-                        <circle cx="70" cy="70" r="55" fill="#0b1f44"/>
-                        <path d="M46,42 L94,42 L94,69 C94,86 70,98 70,98 C70,98 46,86 46,69 Z" fill="#fffdf5" stroke="#d4a017" stroke-width="3"/>
-                        <path d="M70,46 C74,51 75,55 70,58 C65,55 66,51 70,46 Z" fill="#e11d48"/>
-                        <rect x="52" y="84" width="36" height="9" rx="2" fill="#800000"/>
-                        <text x="70" y="91" text-anchor="middle" fill="#fce38a" font-size="6.4" font-weight="900">KIET</text>
+                    <svg width="48" height="48" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="#c59b27" stroke-width="4.5"/>
+                        <circle cx="80" cy="80" r="65" fill="#071936"/>
+                        <path d="M52,48 L108,48 L108,78 C108,98 80,113 80,113 C80,113 52,98 52,78 Z" fill="#ffffff" stroke="#c59b27" stroke-width="3"/>
+                        <path d="M80,52 C84.5,58 85.5,62 80,66 C74.5,62 75.5,58 80,52 Z" fill="#f43f5e"/>
+                        <rect x="57" y="96" width="46" height="11" rx="2" fill="#7a0019"/>
+                        <text x="80" y="104.5" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="900">KIET</text>
                     </svg>
-                    <div>
-                        <strong style="color:#fff; display:block; font-size:0.95rem;">KOLKATA INSTITUTE</strong>
-                        <small style="color:#38bdf8;">Engineering &amp; Technician</small>
-                    </div>
+                    <div><strong style="color:#fff; display:block; font-size:0.95rem;">KOLKATA INSTITUTE</strong><small style="color:#38bdf8;">Engineering &amp; Technician</small></div>
                 </div>
                 <div class="visitor-widget">
-                    <div>👥 <strong>Visitors:</strong> 156859</div>
-                    <div id="liveFooterClock" style="color:#9ca3af; font-size:0.82rem; margin-top:4px;"></div>
+                    <div>👥 <strong>Visitors:</strong> <span class="visitor-badge" id="liveVisitorCount">156859</span></div>
+                    <div id="liveFooterClock" style="color:#94a3b8; font-size:0.82rem; margin-top:4px;"></div>
                 </div>
             </div>
             <div class="v-footer-col">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a onclick="showMainCollegePage('about')">Know More About College</a></li>
-                    <li><a onclick="showMainCollegePage('about')">Principal's Message</a></li>
+                    <li><a onclick="showMainCollegePage('labs')">Indian Workshop Gallery</a></li>
                     <li><a onclick="openDedicatedStudentPage()" style="color:#38bdf8; font-weight:700;">Student Result Portal</a></li>
                 </ul>
             </div>
@@ -1253,9 +744,8 @@
     <div class="modal-backdrop" id="adminPortalModal">
         <div class="modal-card">
             <span class="close-btn" onclick="closeAdminModal()">&times;</span>
-
             <div id="adminLoginSection">
-                <h3 style="color:#0f172a; margin-bottom:4px;">Controller of Examinations - Private Login</h3>
+                <h3 style="color:var(--nav-dark); margin-bottom:4px;">Controller of Examinations - Private Login</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Restricted Institutional Portal • Authorized Staff Only</p>
                 <div id="adminError" class="alert-error">Access Denied! Invalid Security Password.</div>
                 <form onsubmit="loginAdmin(event)">
@@ -1271,18 +761,17 @@
             </div>
 
             <div id="adminDashboardSection" style="display:none;">
-                <h3 style="color:#0f172a; margin-bottom:4px;">Examination Cell: Publish &amp; Manage Student Results</h3>
+                <h3 style="color:var(--nav-dark); margin-bottom:4px;">Examination Cell: Publish &amp; Manage Student Results</h3>
                 <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Department ও Semester সিলেক্ট করলে West Bengal বোর্ডের সাবজেক্ট ও ফুল মার্কস অটোমেটিক চলে আসবে।</p>
-
                 <div class="sync-bar">
                     <span id="fbStatusBadge" class="sync-badge-warn">Connecting to Firebase...</span>
                     <button type="button" class="pass-toggle-btn" style="padding:5px 10px;" onclick="refreshAdminFromFirebase()">↻ Sync Now</button>
                 </div>
-
                 <form onsubmit="saveNewStudentResult(event)">
                     <div class="form-grid" style="margin-bottom:14px;">
                         <div class="form-group"><label for="newRollNo">Board Roll Number (User ID)</label><input type="text" id="newRollNo" placeholder="e.g. D2225-0102" style="text-transform: uppercase;" required></div>
                         <div class="form-group"><label for="newStuMobile">Registered Mobile Number</label><input type="tel" id="newStuMobile" placeholder="e.g. 9876543211" maxlength="15" required></div>
+                        <div class="form-group"><label for="newStuEmail">Student Email ID</label><input type="email" id="newStuEmail" placeholder="e.g. ahmed@kiet.edu.in"></div>
                         <div class="form-group"><label for="newStuPass">Student Login Password</label><input type="text" id="newStuPass" placeholder="Create Password" required></div>
                         <div class="form-group"><label for="newStuName">Student Full Name</label><input type="text" id="newStuName" placeholder="Enter Student Name" required></div>
                         <div class="form-group"><label for="newFatherName">Father's Name</label><input type="text" id="newFatherName" placeholder="Enter Father's Name" required></div>
@@ -1311,30 +800,19 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="dynamic-sub-header">
                         <h4 style="color: #0f172a; margin:0;">Subject-wise Marks Entry (Auto-loaded):</h4>
                         <button type="button" class="btn-add-sub" onclick="addCustomSubjectRow()">+ Add Extra Subject</button>
                     </div>
                     <div id="deptSyllabusBadge" class="dept-info-pill"></div>
-
-                    <div class="subject-col-labels">
-                        <span>Sub Code</span>
-                        <span>Subject Name</span>
-                        <span>Full Marks</span>
-                        <span>Marks Obt.</span>
-                        <span></span>
-                    </div>
+                    <div class="subject-col-labels"><span>Sub Code</span><span>Subject Name</span><span>Full Marks</span><span>Marks Obt.</span><span></span></div>
                     <div id="adminDynamicSubjectsContainer"></div>
-
                     <button type="submit" id="adminSaveBtn" class="btn-submit-primary" style="width:100%; margin-top:10px;">Save &amp; Publish to Firebase</button>
                 </form>
-
                 <div id="adminSuccessMsg" class="alert-success" style="margin-top:12px;"></div>
                 <div id="adminSaveErrMsg" class="alert-error" style="margin-top:12px;"></div>
-
                 <div style="margin-top: 22px; border-top: 1px solid #cbd5e1; padding-top: 14px;">
-                    <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records (User ID, Mobile, Password &amp; Edit):</h4>
+                    <h4 style="color: #0f172a; margin-bottom: 10px;">Published Student Records (User ID, Mobile, Email, Password &amp; Edit):</h4>
                     <div id="adminPublishedList"></div>
                 </div>
             </div>
@@ -1343,255 +821,90 @@
 
     <script>
         const FIREBASE_DB_URL = "https://kiet-a04f4-default-rtdb.asia-southeast1.firebasedatabase.app";
-        const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v3";
-        const SEEDED_FLAG_KEY = "kiet_students_seeded_v3";
+        const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v4";
+        const VISITOR_STORAGE_KEY = "kiet_visitor_count_v1";
+        const BASE_VISITORS = 156859;
         const ALL_SEMESTERS = ["1st Semester", "2nd Semester", "3rd Semester", "4th Semester", "5th Semester", "6th Semester"];
         let semesterLoaderTimeout = null;
+        let generatedOtpCode = null;
 
-        // West Bengal Board (WBSCTE / WBSCTVESD / Paramedical) Complete 1st–6th Sem Syllabus
+        // Scroll Progress Bar
+        window.addEventListener("scroll", function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById("scrollProgressBar");
+            if (bar) bar.style.width = scrolled + "%";
+        });
+
+        // Visitor Counter: Starts at 156859, increases by random 1–4 on each visit
+        function initVisitorCounter() {
+            const el = document.getElementById("liveVisitorCount");
+            if (!el) return;
+            try {
+                let count = parseInt(localStorage.getItem(VISITOR_STORAGE_KEY), 10);
+                if (isNaN(count) || count < BASE_VISITORS) {
+                    count = BASE_VISITORS;
+                } else {
+                    const inc = Math.floor(Math.random() * 4) + 1; // Random 1 to 4
+                    count += inc;
+                }
+                localStorage.setItem(VISITOR_STORAGE_KEY, String(count));
+                el.innerText = count;
+            } catch (e) {
+                el.innerText = BASE_VISITORS;
+            }
+        }
+        initVisitorCounter();
+
         const WB_DIPLOMA_SYLLABUS = {
             "Diploma in Electrical Engineering": {
-                "1st Semester": [
-                    { code: "EE101", name: "Mathematics-I", full: 100 },
-                    { code: "EE102", name: "Applied Physics-I", full: 100 },
-                    { code: "EE103", name: "Applied Chemistry", full: 100 },
-                    { code: "EE104", name: "Communication Skills in English", full: 100 },
-                    { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100 }
-                ],
-                "2nd Semester": [
-                    { code: "EE201", name: "Mathematics-II", full: 100 },
-                    { code: "EE202", name: "Applied Physics-II", full: 100 },
-                    { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100 },
-                    { code: "EE204", name: "Engineering Mechanics", full: 100 },
-                    { code: "EE205", name: "Electrical Practice Lab", full: 50 }
-                ],
-                "3rd Semester": [
-                    { code: "EE301", name: "Electrical Machines-I", full: 100 },
-                    { code: "EE302", name: "Electrical Circuits & Networks", full: 100 },
-                    { code: "EE303", name: "Analog & Digital Electronics", full: 100 },
-                    { code: "EE304", name: "Electrical Measurements & Instrumentation", full: 100 },
-                    { code: "EE305", name: "Electrical Workshop Lab-I", full: 50 }
-                ],
-                "4th Semester": [
-                    { code: "EE401", name: "Electrical Machines-II", full: 100 },
-                    { code: "EE402", name: "Transmission & Distribution of Power", full: 100 },
-                    { code: "EE403", name: "Power Electronics & Drives", full: 100 },
-                    { code: "EE404", name: "Electrical Installation & Estimating", full: 100 },
-                    { code: "EE405", name: "Electrical Lab-II", full: 50 }
-                ],
-                "5th Semester": [
-                    { code: "EE501", name: "Switchgear & Protection", full: 100 },
-                    { code: "EE502", name: "Industrial Automation & PLC", full: 100 },
-                    { code: "EE503", name: "Microcontroller & Embedded Systems", full: 100 },
-                    { code: "EE504", name: "Industrial Training & Project-I", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "EE601", name: "Utilization of Electrical Power", full: 100 },
-                    { code: "EE602", name: "Industrial Management & Entrepreneurship", full: 100 },
-                    { code: "EE603", name: "Renewable Energy Systems", full: 100 },
-                    { code: "EE604", name: "Major Project & Viva-Voce", full: 100 }
-                ]
+                "1st Semester": [{ code: "EE101", name: "Mathematics-I", full: 100 }, { code: "EE102", name: "Applied Physics-I", full: 100 }, { code: "EE103", name: "Applied Chemistry", full: 100 }, { code: "EE104", name: "Communication Skills in English", full: 100 }, { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100 }],
+                "2nd Semester": [{ code: "EE201", name: "Mathematics-II", full: 100 }, { code: "EE202", name: "Applied Physics-II", full: 100 }, { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100 }, { code: "EE204", name: "Engineering Mechanics", full: 100 }, { code: "EE205", name: "Electrical Practice Lab", full: 50 }],
+                "3rd Semester": [{ code: "EE301", name: "Electrical Machines-I", full: 100 }, { code: "EE302", name: "Electrical Circuits & Networks", full: 100 }, { code: "EE303", name: "Analog & Digital Electronics", full: 100 }, { code: "EE304", name: "Electrical Measurements & Instrumentation", full: 100 }, { code: "EE305", name: "Electrical Workshop Lab-I", full: 50 }],
+                "4th Semester": [{ code: "EE401", name: "Electrical Machines-II", full: 100 }, { code: "EE402", name: "Transmission & Distribution of Power", full: 100 }, { code: "EE403", name: "Power Electronics & Drives", full: 100 }, { code: "EE404", name: "Electrical Installation & Estimating", full: 100 }, { code: "EE405", name: "Electrical Lab-II", full: 50 }],
+                "5th Semester": [{ code: "EE501", name: "Switchgear & Protection", full: 100 }, { code: "EE502", name: "Industrial Automation & PLC", full: 100 }, { code: "EE503", name: "Microcontroller & Embedded Systems", full: 100 }, { code: "EE504", name: "Industrial Training & Project-I", full: 100 }],
+                "6th Semester": [{ code: "EE601", name: "Utilization of Electrical Power", full: 100 }, { code: "EE602", name: "Industrial Management & Entrepreneurship", full: 100 }, { code: "EE603", name: "Renewable Energy Systems", full: 100 }, { code: "EE604", name: "Major Project & Viva-Voce", full: 100 }]
             },
             "Diploma in Mechanical Engineering": {
-                "1st Semester": [
-                    { code: "ME101", name: "Mathematics-I", full: 100 },
-                    { code: "ME102", name: "Applied Physics-I", full: 100 },
-                    { code: "ME103", name: "Applied Chemistry", full: 100 },
-                    { code: "ME104", name: "Engineering Graphics", full: 100 },
-                    { code: "ME105", name: "General Workshop Practice", full: 50 }
-                ],
-                "2nd Semester": [
-                    { code: "ME201", name: "Mathematics-II", full: 100 },
-                    { code: "ME202", name: "Engineering Mechanics", full: 100 },
-                    { code: "ME203", name: "Applied Physics-II", full: 100 },
-                    { code: "ME204", name: "Basic Electrical & Electronics", full: 100 },
-                    { code: "ME205", name: "Mechanical Workshop Lab", full: 50 }
-                ],
-                "3rd Semester": [
-                    { code: "ME301", name: "Strength of Materials", full: 100 },
-                    { code: "ME302", name: "Thermal Engineering-I", full: 100 },
-                    { code: "ME303", name: "Manufacturing Process-I", full: 100 },
-                    { code: "ME304", name: "Engineering Materials", full: 100 },
-                    { code: "ME305", name: "Machine Drawing & CAD Lab", full: 50 }
-                ],
-                "4th Semester": [
-                    { code: "ME401", name: "Fluid Mechanics & Hydraulic Machines", full: 100 },
-                    { code: "ME402", name: "Theory of Machines", full: 100 },
-                    { code: "ME403", name: "Manufacturing Process-II", full: 100 },
-                    { code: "ME404", name: "Thermal Engineering-II", full: 100 },
-                    { code: "ME405", name: "CNC & Metrology Lab", full: 50 }
-                ],
-                "5th Semester": [
-                    { code: "ME501", name: "Design of Machine Elements", full: 100 },
-                    { code: "ME502", name: "Advanced Manufacturing (CNC/VMC)", full: 100 },
-                    { code: "ME503", name: "Refrigeration & Air Conditioning", full: 100 },
-                    { code: "ME504", name: "Automobile Engineering & Project-I", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "ME601", name: "Industrial Engineering & Management", full: 100 },
-                    { code: "ME602", name: "Power Plant Engineering", full: 100 },
-                    { code: "ME603", name: "Maintenance Engineering", full: 100 },
-                    { code: "ME604", name: "Major Project & Viva-Voce", full: 100 }
-                ]
+                "1st Semester": [{ code: "ME101", name: "Mathematics-I", full: 100 }, { code: "ME102", name: "Applied Physics-I", full: 100 }, { code: "ME103", name: "Applied Chemistry", full: 100 }, { code: "ME104", name: "Engineering Graphics", full: 100 }, { code: "ME105", name: "General Workshop Practice", full: 50 }],
+                "2nd Semester": [{ code: "ME201", name: "Mathematics-II", full: 100 }, { code: "ME202", name: "Engineering Mechanics", full: 100 }, { code: "ME203", name: "Applied Physics-II", full: 100 }, { code: "ME204", name: "Basic Electrical & Electronics", full: 100 }, { code: "ME205", name: "Mechanical Workshop Lab", full: 50 }],
+                "3rd Semester": [{ code: "ME301", name: "Strength of Materials", full: 100 }, { code: "ME302", name: "Thermal Engineering-I", full: 100 }, { code: "ME303", name: "Manufacturing Process-I", full: 100 }, { code: "ME304", name: "Engineering Materials", full: 100 }, { code: "ME305", name: "Machine Drawing & CAD Lab", full: 50 }],
+                "4th Semester": [{ code: "ME401", name: "Fluid Mechanics & Hydraulic Machines", full: 100 }, { code: "ME402", name: "Theory of Machines", full: 100 }, { code: "ME403", name: "Manufacturing Process-II", full: 100 }, { code: "ME404", name: "Thermal Engineering-II", full: 100 }, { code: "ME405", name: "CNC & Metrology Lab", full: 50 }],
+                "5th Semester": [{ code: "ME501", name: "Design of Machine Elements", full: 100 }, { code: "ME502", name: "Advanced Manufacturing (CNC/VMC)", full: 100 }, { code: "ME503", name: "Refrigeration & Air Conditioning", full: 100 }, { code: "ME504", name: "Automobile Engineering & Project-I", full: 100 }],
+                "6th Semester": [{ code: "ME601", name: "Industrial Engineering & Management", full: 100 }, { code: "ME602", name: "Power Plant Engineering", full: 100 }, { code: "ME603", name: "Maintenance Engineering", full: 100 }, { code: "ME604", name: "Major Project & Viva-Voce", full: 100 }]
             },
             "Diploma in Civil Engineering": {
-                "1st Semester": [
-                    { code: "CE101", name: "Mathematics-I", full: 100 },
-                    { code: "CE102", name: "Applied Physics-I", full: 100 },
-                    { code: "CE103", name: "Applied Chemistry", full: 100 },
-                    { code: "CE104", name: "Engineering Graphics", full: 100 },
-                    { code: "CE105", name: "Civil Workshop Practice", full: 50 }
-                ],
-                "2nd Semester": [
-                    { code: "CE201", name: "Mathematics-II", full: 100 },
-                    { code: "CE202", name: "Engineering Mechanics", full: 100 },
-                    { code: "CE203", name: "Construction Materials", full: 100 },
-                    { code: "CE204", name: "Basic Surveying", full: 100 },
-                    { code: "CE205", name: "Surveying Field Lab", full: 50 }
-                ],
-                "3rd Semester": [
-                    { code: "CE301", name: "Mechanics of Materials", full: 100 },
-                    { code: "CE302", name: "Building Construction & Technology", full: 100 },
-                    { code: "CE303", name: "Concrete Technology", full: 100 },
-                    { code: "CE304", name: "Advanced Surveying", full: 100 },
-                    { code: "CE305", name: "Civil CAD Lab", full: 50 }
-                ],
-                "4th Semester": [
-                    { code: "CE401", name: "Hydraulics", full: 100 },
-                    { code: "CE402", name: "Theory of Structures", full: 100 },
-                    { code: "CE403", name: "Transportation Engineering", full: 100 },
-                    { code: "CE404", name: "Geotechnical Engineering", full: 100 },
-                    { code: "CE405", name: "Material Testing Lab", full: 50 }
-                ],
-                "5th Semester": [
-                    { code: "CE501", name: "Design of RCC Structures", full: 100 },
-                    { code: "CE502", name: "Water Supply & Sanitary Engg.", full: 100 },
-                    { code: "CE503", name: "Estimating & Costing", full: 100 },
-                    { code: "CE504", name: "Minor Project & Field Training", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "CE601", name: "Design of Steel Structures", full: 100 },
-                    { code: "CE602", name: "Construction Management & Accounts", full: 100 },
-                    { code: "CE603", name: "Irrigation & Flood Control", full: 100 },
-                    { code: "CE604", name: "Major Project & Viva-Voce", full: 100 }
-                ]
+                "1st Semester": [{ code: "CE101", name: "Mathematics-I", full: 100 }, { code: "CE102", name: "Applied Physics-I", full: 100 }, { code: "CE103", name: "Applied Chemistry", full: 100 }, { code: "CE104", name: "Engineering Graphics", full: 100 }, { code: "CE105", name: "Civil Workshop Practice", full: 50 }],
+                "2nd Semester": [{ code: "CE201", name: "Mathematics-II", full: 100 }, { code: "CE202", name: "Engineering Mechanics", full: 100 }, { code: "CE203", name: "Construction Materials", full: 100 }, { code: "CE204", name: "Basic Surveying", full: 100 }, { code: "CE205", name: "Surveying Field Lab", full: 50 }],
+                "3rd Semester": [{ code: "CE301", name: "Mechanics of Materials", full: 100 }, { code: "CE302", name: "Building Construction & Technology", full: 100 }, { code: "CE303", name: "Concrete Technology", full: 100 }, { code: "CE304", name: "Advanced Surveying", full: 100 }, { code: "CE305", name: "Civil CAD Lab", full: 50 }],
+                "4th Semester": [{ code: "CE401", name: "Hydraulics", full: 100 }, { code: "CE402", name: "Theory of Structures", full: 100 }, { code: "CE403", name: "Transportation Engineering", full: 100 }, { code: "CE404", name: "Geotechnical Engineering", full: 100 }, { code: "CE405", name: "Material Testing Lab", full: 50 }],
+                "5th Semester": [{ code: "CE501", name: "Design of RCC Structures", full: 100 }, { code: "CE502", name: "Water Supply & Sanitary Engg.", full: 100 }, { code: "CE503", name: "Estimating & Costing", full: 100 }, { code: "CE504", name: "Minor Project & Field Training", full: 100 }],
+                "6th Semester": [{ code: "CE601", name: "Design of Steel Structures", full: 100 }, { code: "CE602", name: "Construction Management & Accounts", full: 100 }, { code: "CE603", name: "Irrigation & Flood Control", full: 100 }, { code: "CE604", name: "Major Project & Viva-Voce", full: 100 }]
             },
             "Diploma in Computer Science & Technology": {
-                "1st Semester": [
-                    { code: "CS101", name: "Mathematics-I", full: 100 },
-                    { code: "CS102", name: "Applied Physics-I", full: 100 },
-                    { code: "CS103", name: "Applied Chemistry", full: 100 },
-                    { code: "CS104", name: "Communication Skills in English", full: 100 },
-                    { code: "CS105", name: "IT Systems & Computer Lab", full: 50 }
-                ],
-                "2nd Semester": [
-                    { code: "CS201", name: "Mathematics-II", full: 100 },
-                    { code: "CS202", name: "Introduction to C Programming", full: 100 },
-                    { code: "CS203", name: "Digital Electronics & Logic", full: 100 },
-                    { code: "CS204", name: "Web Development Basics (HTML/CSS)", full: 100 },
-                    { code: "CS205", name: "Programming Lab", full: 50 }
-                ],
-                "3rd Semester": [
-                    { code: "CS301", name: "Data Structures & Algorithms", full: 100 },
-                    { code: "CS302", name: "Computer Organization & Architecture", full: 100 },
-                    { code: "CS303", name: "Operating Systems", full: 100 },
-                    { code: "CS304", name: "Scripting Languages (Python/JS)", full: 100 },
-                    { code: "CS305", name: "Data Structures Lab", full: 50 }
-                ],
-                "4th Semester": [
-                    { code: "CS401", name: "Database Management System (DBMS)", full: 100 },
-                    { code: "CS402", name: "Computer Networks", full: 100 },
-                    { code: "CS403", name: "Object Oriented Programming (Java)", full: 100 },
-                    { code: "CS404", name: "Software Engineering", full: 100 },
-                    { code: "CS405", name: "DBMS & Java Lab", full: 50 }
-                ],
-                "5th Semester": [
-                    { code: "CS501", name: "Web Technology & Full Stack", full: 100 },
-                    { code: "CS502", name: "Cloud Computing & Security", full: 100 },
-                    { code: "CS503", name: "Mobile App Development", full: 100 },
-                    { code: "CS504", name: "Industrial Training & Project-I", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "CS601", name: "Artificial Intelligence & ML Basics", full: 100 },
-                    { code: "CS602", name: "Cyber Security & Ethical Hacking", full: 100 },
-                    { code: "CS603", name: "Entrepreneurship & Management", full: 100 },
-                    { code: "CS604", name: "Major Project & Viva-Voce", full: 100 }
-                ]
+                "1st Semester": [{ code: "CS101", name: "Mathematics-I", full: 100 }, { code: "CS102", name: "Applied Physics-I", full: 100 }, { code: "CS103", name: "Applied Chemistry", full: 100 }, { code: "CS104", name: "Communication Skills in English", full: 100 }, { code: "CS105", name: "IT Systems & Computer Lab", full: 50 }],
+                "2nd Semester": [{ code: "CS201", name: "Mathematics-II", full: 100 }, { code: "CS202", name: "Introduction to C Programming", full: 100 }, { code: "CS203", name: "Digital Electronics & Logic", full: 100 }, { code: "CS204", name: "Web Development Basics (HTML/CSS)", full: 100 }, { code: "CS205", name: "Programming Lab", full: 50 }],
+                "3rd Semester": [{ code: "CS301", name: "Data Structures & Algorithms", full: 100 }, { code: "CS302", name: "Computer Organization & Architecture", full: 100 }, { code: "CS303", name: "Operating Systems", full: 100 }, { code: "CS304", name: "Scripting Languages (Python/JS)", full: 100 }, { code: "CS305", name: "Data Structures Lab", full: 50 }],
+                "4th Semester": [{ code: "CS401", name: "Database Management System (DBMS)", full: 100 }, { code: "CS402", name: "Computer Networks", full: 100 }, { code: "CS403", name: "Object Oriented Programming (Java)", full: 100 }, { code: "CS404", name: "Software Engineering", full: 100 }, { code: "CS405", name: "DBMS & Java Lab", full: 50 }],
+                "5th Semester": [{ code: "CS501", name: "Web Technology & Full Stack", full: 100 }, { code: "CS502", name: "Cloud Computing & Security", full: 100 }, { code: "CS503", name: "Mobile App Development", full: 100 }, { code: "CS504", name: "Industrial Training & Project-I", full: 100 }],
+                "6th Semester": [{ code: "CS601", name: "Artificial Intelligence & ML Basics", full: 100 }, { code: "CS602", name: "Cyber Security & Ethical Hacking", full: 100 }, { code: "CS603", name: "Entrepreneurship & Management", full: 100 }, { code: "CS604", name: "Major Project & Viva-Voce", full: 100 }]
             },
             "Diploma in Medical Laboratory Technology (DMLT)": {
-                "1st Semester": [
-                    { code: "MLT101", name: "Human Anatomy & Physiology-I", full: 100 },
-                    { code: "MLT102", name: "General Biochemistry", full: 100 },
-                    { code: "MLT103", name: "Basic Pathology & Hematology", full: 100 },
-                    { code: "MLT104", name: "Medical Microbiology-I", full: 100 },
-                    { code: "MLT105", name: "Clinical Lab Practical-I", full: 100 }
-                ],
-                "2nd Semester": [
-                    { code: "MLT201", name: "Human Anatomy & Physiology-II", full: 100 },
-                    { code: "MLT202", name: "Clinical Biochemistry-I", full: 100 },
-                    { code: "MLT203", name: "Hematology & Blood Banking-I", full: 100 },
-                    { code: "MLT204", name: "Bacteriology & Parasitology", full: 100 },
-                    { code: "MLT205", name: "Pathology & Microbiology Practical", full: 100 }
-                ],
-                "3rd Semester": [
-                    { code: "MLT301", name: "Clinical Biochemistry-II", full: 100 },
-                    { code: "MLT302", name: "Histopathology & Cytology", full: 100 },
-                    { code: "MLT303", name: "Immunology & Serology", full: 100 },
-                    { code: "MLT304", name: "Virology & Mycology", full: 100 },
-                    { code: "MLT305", name: "Hospital Lab Practical-II", full: 100 }
-                ],
-                "4th Semester": [
-                    { code: "MLT401", name: "Advanced Blood Banking & Transfusion", full: 100 },
-                    { code: "MLT402", name: "Molecular Diagnostics & Genetics", full: 100 },
-                    { code: "MLT403", name: "Lab Management & Medical Ethics", full: 100 },
-                    { code: "MLT404", name: "Internship & Project Viva", full: 100 }
-                ],
-                "5th Semester": [
-                    { code: "MLT501", name: "Special Clinical Pathology", full: 100 },
-                    { code: "MLT502", name: "Automation in Diagnostic Labs", full: 100 },
-                    { code: "MLT503", name: "Quality Control & Bio-Safety", full: 100 },
-                    { code: "MLT504", name: "Clinical Training-I", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "MLT601", name: "Hospital Diagnostic Practice", full: 100 },
-                    { code: "MLT602", name: "Project Report & Clinical Viva", full: 100 }
-                ]
+                "1st Semester": [{ code: "MLT101", name: "Human Anatomy & Physiology-I", full: 100 }, { code: "MLT102", name: "General Biochemistry", full: 100 }, { code: "MLT103", name: "Basic Pathology & Hematology", full: 100 }, { code: "MLT104", name: "Medical Microbiology-I", full: 100 }, { code: "MLT105", name: "Clinical Lab Practical-I", full: 100 }],
+                "2nd Semester": [{ code: "MLT201", name: "Human Anatomy & Physiology-II", full: 100 }, { code: "MLT202", name: "Clinical Biochemistry-I", full: 100 }, { code: "MLT203", name: "Hematology & Blood Banking-I", full: 100 }, { code: "MLT204", name: "Bacteriology & Parasitology", full: 100 }, { code: "MLT205", name: "Pathology & Microbiology Practical", full: 100 }],
+                "3rd Semester": [{ code: "MLT301", name: "Clinical Biochemistry-II", full: 100 }, { code: "MLT302", name: "Histopathology & Cytology", full: 100 }, { code: "MLT303", name: "Immunology & Serology", full: 100 }, { code: "MLT304", name: "Virology & Mycology", full: 100 }, { code: "MLT305", name: "Hospital Lab Practical-II", full: 100 }],
+                "4th Semester": [{ code: "MLT401", name: "Advanced Blood Banking & Transfusion", full: 100 }, { code: "MLT402", name: "Molecular Diagnostics & Genetics", full: 100 }, { code: "MLT403", name: "Lab Management & Medical Ethics", full: 100 }, { code: "MLT404", name: "Internship & Project Viva", full: 100 }],
+                "5th Semester": [{ code: "MLT501", name: "Special Clinical Pathology", full: 100 }, { code: "MLT502", name: "Automation in Diagnostic Labs", full: 100 }, { code: "MLT503", name: "Quality Control & Bio-Safety", full: 100 }, { code: "MLT504", name: "Clinical Training-I", full: 100 }],
+                "6th Semester": [{ code: "MLT601", name: "Hospital Diagnostic Practice", full: 100 }, { code: "MLT602", name: "Project Report & Clinical Viva", full: 100 }]
             },
             "Diploma in Pharmacy (D.Pharm)": {
-                "1st Semester": [
-                    { code: "DPH101", name: "Pharmaceutics-I", full: 100 },
-                    { code: "DPH102", name: "Pharmaceutical Chemistry-I", full: 100 },
-                    { code: "DPH103", name: "Pharmacognosy", full: 100 },
-                    { code: "DPH104", name: "Human Anatomy & Physiology", full: 100 },
-                    { code: "DPH105", name: "Social Pharmacy", full: 100 }
-                ],
-                "2nd Semester": [
-                    { code: "DPH201", name: "Pharmaceutics Practical-I", full: 100 },
-                    { code: "DPH202", name: "Pharmaceutical Chemistry Practical", full: 100 },
-                    { code: "DPH203", name: "Pharmacognosy Practical", full: 100 },
-                    { code: "DPH204", name: "Anatomy & Physiology Practical", full: 100 }
-                ],
-                "3rd Semester": [
-                    { code: "DPH301", name: "Pharmacology", full: 100 },
-                    { code: "DPH302", name: "Community Pharmacy & Management", full: 100 },
-                    { code: "DPH303", name: "Biochemistry & Clinical Pathology", full: 100 },
-                    { code: "DPH304", name: "Pharmacotherapeutics", full: 100 }
-                ],
-                "4th Semester": [
-                    { code: "DPH401", name: "Hospital & Clinical Pharmacy", full: 100 },
-                    { code: "DPH402", name: "Pharmacy Law & Ethics", full: 100 },
-                    { code: "DPH403", name: "Pharmacology Practical", full: 100 },
-                    { code: "DPH404", name: "Hospital Training & Viva", full: 100 }
-                ],
-                "5th Semester": [
-                    { code: "DPH501", name: "Clinical Toxicology Basics", full: 100 },
-                    { code: "DPH502", name: "Drug Store & Inventory Management", full: 100 },
-                    { code: "DPH503", name: "Practical Pharmacy Training-I", full: 100 }
-                ],
-                "6th Semester": [
-                    { code: "DPH601", name: "Comprehensive Pharmacy Practice", full: 100 },
-                    { code: "DPH602", name: "Final Project & Viva-Voce", full: 100 }
-                ]
+                "1st Semester": [{ code: "DPH101", name: "Pharmaceutics-I", full: 100 }, { code: "DPH102", name: "Pharmaceutical Chemistry-I", full: 100 }, { code: "DPH103", name: "Pharmacognosy", full: 100 }, { code: "DPH104", name: "Human Anatomy & Physiology", full: 100 }, { code: "DPH105", name: "Social Pharmacy", full: 100 }],
+                "2nd Semester": [{ code: "DPH201", name: "Pharmaceutics Practical-I", full: 100 }, { code: "DPH202", name: "Pharmaceutical Chemistry Practical", full: 100 }, { code: "DPH203", name: "Pharmacognosy Practical", full: 100 }, { code: "DPH204", name: "Anatomy & Physiology Practical", full: 100 }],
+                "3rd Semester": [{ code: "DPH301", name: "Pharmacology", full: 100 }, { code: "DPH302", name: "Community Pharmacy & Management", full: 100 }, { code: "DPH303", name: "Biochemistry & Clinical Pathology", full: 100 }, { code: "DPH304", name: "Pharmacotherapeutics", full: 100 }],
+                "4th Semester": [{ code: "DPH401", name: "Hospital & Clinical Pharmacy", full: 100 }, { code: "DPH402", name: "Pharmacy Law & Ethics", full: 100 }, { code: "DPH403", name: "Pharmacology Practical", full: 100 }, { code: "DPH404", name: "Hospital Training & Viva", full: 100 }],
+                "5th Semester": [{ code: "DPH501", name: "Clinical Toxicology Basics", full: 100 }, { code: "DPH502", name: "Drug Store & Inventory Management", full: 100 }, { code: "DPH503", name: "Practical Pharmacy Training-I", full: 100 }],
+                "6th Semester": [{ code: "DPH601", name: "Comprehensive Pharmacy Practice", full: 100 }, { code: "DPH602", name: "Final Project & Viva-Voce", full: 100 }]
             }
         };
 
@@ -1601,29 +914,11 @@
             const container = document.getElementById("adminDynamicSubjectsContainer");
             const badge = document.getElementById("deptSyllabusBadge");
             if (!container) return;
-
-            let subjectsToShow = customSubjects;
-            if (!subjectsToShow) {
-                const deptObj = WB_DIPLOMA_SYLLABUS[dept];
-                if (deptObj && deptObj[sem]) {
-                    subjectsToShow = deptObj[sem];
-                } else {
-                    subjectsToShow = [
-                        { code: "SUB101", name: "Core Theory Paper-I", full: 100 },
-                        { code: "SUB102", name: "Core Theory Paper-II", full: 100 },
-                        { code: "SUB103", name: "Applied Science", full: 100 },
-                        { code: "SUB104", name: "Practical Lab", full: 100 }
-                    ];
-                }
-            }
-
+            let subjectsToShow = customSubjects || (WB_DIPLOMA_SYLLABUS[dept] && WB_DIPLOMA_SYLLABUS[dept][sem]) || [{ code: "SUB101", name: "Core Theory Paper-I", full: 100 }];
             const totalFull = subjectsToShow.reduce((acc, s) => acc + Number(s.full || 100), 0);
             if (badge) badge.innerText = dept + " • " + sem + " — " + subjectsToShow.length + " Subjects Loaded (Total Full Marks: " + totalFull + ")";
-
             container.innerHTML = "";
-            subjectsToShow.forEach((sub, idx) => {
-                appendSubjectRow(sub.code || ("S" + (idx + 1)), sub.name || "", sub.full || 100, sub.obtained != null ? sub.obtained : "");
-            });
+            subjectsToShow.forEach((sub, idx) => appendSubjectRow(sub.code || ("S" + (idx + 1)), sub.name || "", sub.full || 100, sub.obtained != null ? sub.obtained : ""));
         }
 
         function appendSubjectRow(code, name, full, obtained) {
@@ -1640,75 +935,38 @@
             `;
             container.appendChild(row);
         }
-
-        function addCustomSubjectRow() {
-            const count = document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row").length + 1;
-            appendSubjectRow("EX" + count, "", 100, "");
-        }
-
-        function removeSubjectRow(btn) {
-            const rows = document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row");
-            if (rows.length <= 1) { alert("At least 1 subject is required."); return; }
-            btn.closest(".admin-subject-row").remove();
-        }
-
-        function escapeHtml(str) {
-            return String(str == null ? "" : str)
-                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-        }
+        function addCustomSubjectRow() { appendSubjectRow("EX" + (document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row").length + 1), "", 100, ""); }
+        function removeSubjectRow(btn) { if (document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row").length <= 1) { alert("At least 1 subject is required."); return; } btn.closest(".admin-subject-row").remove(); }
+        function escapeHtml(str) { return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
         function normalizeRollKey(roll) { return String(roll || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "_"); }
         function normalizeMobile(mob) { const d = String(mob || "").replace(/\D/g, ""); return d.length > 10 ? d.slice(-10) : d; }
-        function toggleInputVisibility(id, btn) {
-            const inp = document.getElementById(id);
-            if (!inp) return;
-            inp.type = inp.type === "password" ? "text" : "password";
-            btn.innerText = inp.type === "password" ? "Show" : "Hide";
-        }
-        function setFbBadge(text, cls) {
-            const el = document.getElementById("fbStatusBadge");
-            if (el) { el.className = cls; el.innerText = text; }
-        }
+        function toggleInputVisibility(id, btn) { const inp = document.getElementById(id); if (!inp) return; inp.type = inp.type === "password" ? "text" : "password"; btn.innerText = inp.type === "password" ? "Show" : "Hide"; }
+        function setFbBadge(text, cls) { const el = document.getElementById("fbStatusBadge"); if (el) { el.className = cls; el.innerText = text; } }
 
         let currentSlideIndex = 0;
         const slides = document.querySelectorAll(".slide");
-        function changeSlide(dir) {
-            if (!slides.length) return;
-            slides[currentSlideIndex].classList.remove("active-slide");
-            currentSlideIndex = (currentSlideIndex + dir + slides.length) % slides.length;
-            slides[currentSlideIndex].classList.add("active-slide");
-        }
+        function changeSlide(dir) { if (!slides.length) return; slides[currentSlideIndex].classList.remove("active-slide"); currentSlideIndex = (currentSlideIndex + dir + slides.length) % slides.length; slides[currentSlideIndex].classList.add("active-slide"); }
         setInterval(() => changeSlide(1), 6000);
-
-        function updateFooterClock() {
-            const el = document.getElementById("liveFooterClock");
-            if (el) el.innerText = "🕒 " + new Date().toLocaleString();
-        }
-        setInterval(updateFooterClock, 1000);
-        updateFooterClock();
-
+        function updateFooterClock() { const el = document.getElementById("liveFooterClock"); if (el) el.innerText = "🕒 " + new Date().toLocaleString(); }
+        setInterval(updateFooterClock, 1000); updateFooterClock();
         function toggleMobileNav() { document.getElementById("mainNavMenu").classList.toggle("open-mobile"); }
         function closeMobileNav() { document.getElementById("mainNavMenu").classList.remove("open-mobile"); }
 
-        // Static Captcha (NO TIMER — Changes only on refresh or wrong entry)
         let currentCaptchaCode = "";
         function generateLiveCaptcha() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             let code = "";
             for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
             currentCaptchaCode = code;
-            ["liveCaptchaBox", "fpCaptchaBox"].forEach(id => {
-                const box = document.getElementById(id);
-                if (box) { box.innerText = code; box.classList.remove("captcha-flash"); void box.offsetWidth; box.classList.add("captcha-flash"); }
-            });
+            ["liveCaptchaBox", "fpCaptchaBox"].forEach(id => { const box = document.getElementById(id); if (box) { box.innerText = code; box.classList.remove("captcha-flash"); void box.offsetWidth; box.classList.add("captcha-flash"); } });
             ["stuCaptchaInput", "fpCaptchaInput"].forEach(id => { const inp = document.getElementById(id); if (inp) inp.value = ""; });
         }
 
-        // Default Demo Records (Includes Ahmed Sheikh 2022–2025 Electrical Engineering)
         const defaultStudents = {
             "D2225-0102": {
                 password: "20222025",
                 mobile: "9876543211",
+                email: "ahmed@kiet.edu.in",
                 name: "Ahmed Sheikh",
                 fatherName: "Hafijur Sheikh",
                 rollNo: "D2225-0102",
@@ -1717,51 +975,18 @@
                 dept: "Diploma in Electrical Engineering",
                 passOutYear: "2022-2025",
                 semesters: {
-                    "1st Semester": [
-                        { code: "EE101", name: "Mathematics-I", full: 100, obtained: 84 },
-                        { code: "EE102", name: "Applied Physics-I", full: 100, obtained: 81 },
-                        { code: "EE103", name: "Applied Chemistry", full: 100, obtained: 79 },
-                        { code: "EE104", name: "Communication Skills in English", full: 100, obtained: 86 },
-                        { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100, obtained: 92 }
-                    ],
-                    "2nd Semester": [
-                        { code: "EE201", name: "Mathematics-II", full: 100, obtained: 85 },
-                        { code: "EE202", name: "Applied Physics-II", full: 100, obtained: 83 },
-                        { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100, obtained: 90 },
-                        { code: "EE204", name: "Engineering Mechanics", full: 100, obtained: 82 },
-                        { code: "EE205", name: "Electrical Practice Lab", full: 50, obtained: 47 }
-                    ],
-                    "3rd Semester": [
-                        { code: "EE301", name: "Electrical Machines-I", full: 100, obtained: 88 },
-                        { code: "EE302", name: "Electrical Circuits & Networks", full: 100, obtained: 84 },
-                        { code: "EE303", name: "Analog & Digital Electronics", full: 100, obtained: 82 },
-                        { code: "EE304", name: "Electrical Measurements & Instrumentation", full: 100, obtained: 86 },
-                        { code: "EE305", name: "Electrical Workshop Lab-I", full: 50, obtained: 46 }
-                    ],
-                    "4th Semester": [
-                        { code: "EE401", name: "Electrical Machines-II", full: 100, obtained: 87 },
-                        { code: "EE402", name: "Transmission & Distribution of Power", full: 100, obtained: 85 },
-                        { code: "EE403", name: "Power Electronics & Drives", full: 100, obtained: 81 },
-                        { code: "EE404", name: "Electrical Installation & Estimating", full: 100, obtained: 89 },
-                        { code: "EE405", name: "Electrical Lab-II", full: 50, obtained: 48 }
-                    ],
-                    "5th Semester": [
-                        { code: "EE501", name: "Switchgear & Protection", full: 100, obtained: 86 },
-                        { code: "EE502", name: "Industrial Automation & PLC", full: 100, obtained: 91 },
-                        { code: "EE503", name: "Microcontroller & Embedded Systems", full: 100, obtained: 83 },
-                        { code: "EE504", name: "Industrial Training & Project-I", full: 100, obtained: 94 }
-                    ],
-                    "6th Semester": [
-                        { code: "EE601", name: "Utilization of Electrical Power", full: 100, obtained: 88 },
-                        { code: "EE602", name: "Industrial Management & Entrepreneurship", full: 100, obtained: 85 },
-                        { code: "EE603", name: "Renewable Energy Systems", full: 100, obtained: 87 },
-                        { code: "EE604", name: "Major Project & Viva-Voce", full: 100, obtained: 95 }
-                    ]
+                    "1st Semester": [{ code: "EE101", name: "Mathematics-I", full: 100, obtained: 84 }, { code: "EE102", name: "Applied Physics-I", full: 100, obtained: 81 }, { code: "EE103", name: "Applied Chemistry", full: 100, obtained: 79 }, { code: "EE104", name: "Communication Skills in English", full: 100, obtained: 86 }, { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100, obtained: 92 }],
+                    "2nd Semester": [{ code: "EE201", name: "Mathematics-II", full: 100, obtained: 85 }, { code: "EE202", name: "Applied Physics-II", full: 100, obtained: 83 }, { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100, obtained: 90 }, { code: "EE204", name: "Engineering Mechanics", full: 100, obtained: 82 }, { code: "EE205", name: "Electrical Practice Lab", full: 50, obtained: 47 }],
+                    "3rd Semester": [{ code: "EE301", name: "Electrical Machines-I", full: 100, obtained: 88 }, { code: "EE302", name: "Electrical Circuits & Networks", full: 100, obtained: 84 }, { code: "EE303", name: "Analog & Digital Electronics", full: 100, obtained: 82 }, { code: "EE304", name: "Electrical Measurements & Instrumentation", full: 100, obtained: 86 }, { code: "EE305", name: "Electrical Workshop Lab-I", full: 50, obtained: 46 }],
+                    "4th Semester": [{ code: "EE401", name: "Electrical Machines-II", full: 100, obtained: 87 }, { code: "EE402", name: "Transmission & Distribution of Power", full: 100, obtained: 85 }, { code: "EE403", name: "Power Electronics & Drives", full: 100, obtained: 81 }, { code: "EE404", name: "Electrical Installation & Estimating", full: 100, obtained: 89 }, { code: "EE405", name: "Electrical Lab-II", full: 50, obtained: 48 }],
+                    "5th Semester": [{ code: "EE501", name: "Switchgear & Protection", full: 100, obtained: 86 }, { code: "EE502", name: "Industrial Automation & PLC", full: 100, obtained: 91 }, { code: "EE503", name: "Microcontroller & Embedded Systems", full: 100, obtained: 83 }, { code: "EE504", name: "Industrial Training & Project-I", full: 100, obtained: 94 }],
+                    "6th Semester": [{ code: "EE601", name: "Utilization of Electrical Power", full: 100, obtained: 88 }, { code: "EE602", name: "Industrial Management & Entrepreneurship", full: 100, obtained: 85 }, { code: "EE603", name: "Renewable Energy Systems", full: 100, obtained: 87 }, { code: "EE604", name: "Major Project & Viva-Voce", full: 100, obtained: 95 }]
                 }
             },
             "D2324-0101": {
                 password: "12345",
                 mobile: "9876543210",
+                email: "arjun@kiet.edu.in",
                 name: "Arjun Chakraborty",
                 fatherName: "Subrata Chakraborty",
                 rollNo: "D2324-0101",
@@ -1770,20 +995,8 @@
                 dept: "Diploma in Electrical Engineering",
                 passOutYear: "2023-2026",
                 semesters: {
-                    "1st Semester": [
-                        { code: "EE101", name: "Mathematics-I", full: 100, obtained: 82 },
-                        { code: "EE102", name: "Applied Physics-I", full: 100, obtained: 79 },
-                        { code: "EE103", name: "Applied Chemistry", full: 100, obtained: 84 },
-                        { code: "EE104", name: "Communication Skills in English", full: 100, obtained: 88 },
-                        { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100, obtained: 91 }
-                    ],
-                    "2nd Semester": [
-                        { code: "EE201", name: "Mathematics-II", full: 100, obtained: 85 },
-                        { code: "EE202", name: "Applied Physics-II", full: 100, obtained: 81 },
-                        { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100, obtained: 88 },
-                        { code: "EE204", name: "Engineering Mechanics", full: 100, obtained: 80 },
-                        { code: "EE205", name: "Electrical Practice Lab", full: 50, obtained: 46 }
-                    ]
+                    "1st Semester": [{ code: "EE101", name: "Mathematics-I", full: 100, obtained: 82 }, { code: "EE102", name: "Applied Physics-I", full: 100, obtained: 79 }, { code: "EE103", name: "Applied Chemistry", full: 100, obtained: 84 }, { code: "EE104", name: "Communication Skills in English", full: 100, obtained: 88 }, { code: "EE105", name: "Engineering Graphics & Workshop Lab", full: 100, obtained: 91 }],
+                    "2nd Semester": [{ code: "EE201", name: "Mathematics-II", full: 100, obtained: 85 }, { code: "EE202", name: "Applied Physics-II", full: 100, obtained: 81 }, { code: "EE203", name: "Fundamentals of Electrical & Electronics", full: 100, obtained: 88 }, { code: "EE204", name: "Engineering Mechanics", full: 100, obtained: 80 }, { code: "EE205", name: "Electrical Practice Lab", full: 50, obtained: 46 }]
                 }
             }
         };
@@ -1801,16 +1014,8 @@
                 const res = await fetch(FIREBASE_DB_URL + "/students.json", { cache: "no-store" });
                 if (!res.ok) { setFbBadge("Firebase Read Blocked (HTTP " + res.status + ")", "sync-badge-err"); return false; }
                 const data = await res.json();
-                if (data && typeof data === "object") {
-                    // Always keep demo records available if not deleted
-                    studentRecords = Object.assign({}, defaultStudents, data);
-                    saveLocalCache();
-                    localStorage.setItem(SEEDED_FLAG_KEY, "1");
-                    setFbBadge("Firebase Connected & Synced", "sync-badge-ok");
-                    return true;
-                }
-                setFbBadge("Firebase Connected (Demo Records Ready)", "sync-badge-ok");
-                return true;
+                if (data && typeof data === "object") { studentRecords = Object.assign({}, defaultStudents, data); saveLocalCache(); setFbBadge("Firebase Connected & Synced", "sync-badge-ok"); return true; }
+                setFbBadge("Firebase Connected (Demo Records Ready)", "sync-badge-ok"); return true;
             } catch (err) { setFbBadge("Offline - Using Local Cache", "sync-badge-err"); return false; }
         }
         async function fetchSingleStudentFromFirebase(safeKey) {
@@ -1823,25 +1028,22 @@
             } catch (err) { return { ok: false, data: studentRecords[safeKey] || null }; }
         }
         async function saveStudentToFirebase(safeKey, record) {
-            try {
-                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", {
-                    method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record)
-                });
-                return res.ok;
-            } catch (err) { return false; }
+            try { const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) }); return res.ok; } catch (err) { return false; }
         }
         async function patchStudentPasswordInFirebase(safeKey, newPassword) {
-            try {
-                const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", {
-                    method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: newPassword })
-                });
-                return res.ok;
-            } catch (err) { return false; }
+            try { const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: newPassword }) }); return res.ok; } catch (err) { return false; }
         }
         async function deleteStudentFromFirebase(safeKey) {
             try { const res = await fetch(FIREBASE_DB_URL + "/students/" + encodeURIComponent(safeKey) + ".json", { method: "DELETE" }); return res.ok; } catch (err) { return false; }
         }
         fetchAllStudentsFromFirebase();
+
+        function matchesContact(stu, input) {
+            const raw = String(input || "").trim().toLowerCase();
+            if (!raw) return false;
+            if (raw.includes("@")) return String(stu.email || "").trim().toLowerCase() === raw;
+            return normalizeMobile(stu.mobile) === normalizeMobile(raw) && normalizeMobile(raw).length === 10;
+        }
 
         let currentLoggedInStudent = null;
         function openDedicatedStudentPage() {
@@ -1866,8 +1068,12 @@
         function openForgotPasswordView() {
             document.getElementById("studentError").style.display = "none";
             document.getElementById("studentNotice").style.display = "none";
+            document.getElementById("fpError").style.display = "none";
+            document.getElementById("fpSuccess").style.display = "none";
+            document.getElementById("otpSectionBlock").style.display = "none";
             document.getElementById("studentLoginSection").style.display = "none";
             document.getElementById("forgotPasswordSection").style.display = "block";
+            generatedOtpCode = null;
             generateLiveCaptcha();
         }
         function backToStudentLogin(noticeText) {
@@ -1878,6 +1084,26 @@
             else noticeEl.style.display = "none";
             generateLiveCaptcha();
         }
+
+        // Send Demo OTP Flow
+        async function sendDemoOtp() {
+            const safeKey = normalizeRollKey(document.getElementById("fpRollNo").value);
+            const contact = document.getElementById("fpContact").value.trim();
+            const errBox = document.getElementById("fpError");
+            const okBox = document.getElementById("fpSuccess");
+            errBox.style.display = "none"; okBox.style.display = "none";
+
+            if (!safeKey || !contact) { errBox.innerText = "Enter Roll Number and Mobile Number or Email first."; errBox.style.display = "block"; return; }
+            const res = await fetchSingleStudentFromFirebase(safeKey);
+            const stu = res.data || studentRecords[safeKey] || defaultStudents[safeKey];
+            if (!stu || !matchesContact(stu, contact)) { errBox.innerText = "No matching student record found for this Roll Number & Contact."; errBox.style.display = "block"; return; }
+
+            generatedOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById("otpSectionBlock").style.display = "block";
+            okBox.innerText = "OTP Sent to " + contact + " (Demo OTP: " + generatedOtpCode + ")";
+            okBox.style.display = "block";
+        }
+
         function calculateWBGrade(obtained, full) {
             const pct = full > 0 ? (obtained / full) * 100 : 0;
             if (pct >= 90) return { label: "O (Outstanding)", point: 10, pass: true };
@@ -1891,32 +1117,22 @@
 
         async function loginStudent(e) {
             e.preventDefault();
-            const rollInput = document.getElementById("stuRollNo").value.trim().toUpperCase();
-            const safeKey = normalizeRollKey(rollInput);
-            const mobile = normalizeMobile(document.getElementById("stuMobile").value);
+            const safeKey = normalizeRollKey(document.getElementById("stuRollNo").value);
+            const contact = document.getElementById("stuContact").value.trim();
             const pass = document.getElementById("stuPassword").value.trim();
             const enteredCaptcha = document.getElementById("stuCaptchaInput").value.trim().toUpperCase();
             const errorBox = document.getElementById("studentError");
             const loginBtn = document.getElementById("stuLoginBtn");
 
-            if (enteredCaptcha !== currentCaptchaCode) {
-                errorBox.innerText = "Incorrect Captcha! A new Captcha has been generated. Please try again.";
-                errorBox.style.display = "block";
-                generateLiveCaptcha();
-                return;
-            }
-            if (mobile.length !== 10) {
-                errorBox.innerText = "Enter valid 10-digit mobile number.";
-                errorBox.style.display = "block";
-                return;
-            }
+            if (enteredCaptcha !== currentCaptchaCode) { errorBox.innerText = "Incorrect Captcha! A new Captcha has been generated."; errorBox.style.display = "block"; generateLiveCaptcha(); return; }
+            if (!contact) { errorBox.innerText = "Enter registered Mobile Number or Email ID."; errorBox.style.display = "block"; return; }
 
             loginBtn.disabled = true; loginBtn.innerText = "Verifying..."; errorBox.style.display = "none";
             const result = await fetchSingleStudentFromFirebase(safeKey);
             let stu = result.data || studentRecords[safeKey] || defaultStudents[safeKey] || null;
             loginBtn.disabled = false; loginBtn.innerText = "Login & View Semester Marksheet";
 
-            if (stu && normalizeMobile(stu.mobile) === mobile && String(stu.password) === pass) {
+            if (stu && matchesContact(stu, contact) && String(stu.password) === pass) {
                 currentLoggedInStudent = stu;
                 document.getElementById("studentLoginSection").style.display = "none";
                 document.getElementById("studentDashboardSection").style.display = "block";
@@ -1932,7 +1148,7 @@
                 document.getElementById("semesterTabsContainer").innerHTML = tabsHtml || "<span>No semester marks published yet.</span>";
                 if (firstSem) renderSemesterMarksheet(firstSem, firstId);
             } else {
-                errorBox.innerText = "Invalid Roll Number, Mobile Number, or Password!";
+                errorBox.innerText = "Invalid Roll Number, Mobile/Email, or Password!";
                 errorBox.style.display = "block";
                 generateLiveCaptcha();
             }
@@ -1941,30 +1157,26 @@
         async function resetStudentPassword(e) {
             e.preventDefault();
             const safeKey = normalizeRollKey(document.getElementById("fpRollNo").value);
-            const mobile = normalizeMobile(document.getElementById("fpMobile").value);
+            const enteredOtp = document.getElementById("fpOtpInput").value.trim();
             const newPass = document.getElementById("fpNewPass").value.trim();
             const confirmPass = document.getElementById("fpConfirmPass").value.trim();
             const errBox = document.getElementById("fpError");
             const okBox = document.getElementById("fpSuccess");
 
-            if (document.getElementById("fpCaptchaInput").value.trim().toUpperCase() !== currentCaptchaCode) {
-                errBox.innerText = "Incorrect Captcha! New Captcha generated.";
-                errBox.style.display = "block";
-                generateLiveCaptcha();
-                return;
-            }
+            if (!generatedOtpCode || enteredOtp !== generatedOtpCode) { errBox.innerText = "Invalid OTP! Please check and enter the 6-digit OTP."; errBox.style.display = "block"; return; }
+            if (document.getElementById("fpCaptchaInput").value.trim().toUpperCase() !== currentCaptchaCode) { errBox.innerText = "Incorrect Captcha! New Captcha generated."; errBox.style.display = "block"; generateLiveCaptcha(); return; }
             if (newPass !== confirmPass) { errBox.innerText = "Passwords do not match."; errBox.style.display = "block"; return; }
 
             const res = await fetchSingleStudentFromFirebase(safeKey);
             let stu = res.data || studentRecords[safeKey] || defaultStudents[safeKey];
-            if (!stu || normalizeMobile(stu.mobile) !== mobile) { errBox.innerText = "Details do not match."; errBox.style.display = "block"; return; }
+            if (!stu) { errBox.innerText = "Student record not found."; errBox.style.display = "block"; return; }
             await patchStudentPasswordInFirebase(safeKey, newPass);
             stu.password = newPass; studentRecords[safeKey] = stu; saveLocalCache();
-            okBox.innerText = "Password updated successfully!"; okBox.style.display = "block";
-            setTimeout(() => backToStudentLogin("Password updated! Please login."), 1800);
+            generatedOtpCode = null;
+            okBox.innerText = "OTP Verified & Password Updated Successfully!"; okBox.style.display = "block";
+            setTimeout(() => backToStudentLogin("Password updated via OTP! Please login."), 1800);
         }
 
-        // 1-Second Spinning Loader when switching between Semesters
         function switchSemesterWithLoader(semesterName, activeBtnId) {
             if (!currentLoggedInStudent) return;
             document.querySelectorAll(".sem-tab-btn").forEach(btn => btn.classList.remove("active-sem"));
@@ -1974,10 +1186,7 @@
             document.getElementById("loaderSemesterTitle").innerText = "Loading " + semesterName + " Result...";
             overlay.classList.add("active-loader");
             if (semesterLoaderTimeout) clearTimeout(semesterLoaderTimeout);
-            semesterLoaderTimeout = setTimeout(() => {
-                renderSemesterMarksheet(semesterName, activeBtnId);
-                overlay.classList.remove("active-loader");
-            }, 1000);
+            semesterLoaderTimeout = setTimeout(() => { renderSemesterMarksheet(semesterName, activeBtnId); overlay.classList.remove("active-loader"); }, 1000);
         }
 
         function renderSemesterMarksheet(semesterName, activeBtnId) {
@@ -1991,7 +1200,7 @@
             document.getElementById("marksheetSubHeader").innerText = "Established: 2013 • Kolkata, West Bengal • " + semesterName + " Diploma Examination";
             document.getElementById("wbPublishDate").innerText = new Date().toLocaleDateString("en-IN");
             document.getElementById("stuProfileMeta").innerHTML = `
-                <div style="grid-column: 1 / -1; border-bottom: 1px solid #d1c4a8; padding-bottom: 6px;"><strong>INSTITUTE NAME:</strong> ${escapeHtml(stu.collegeName || "Kolkata Institute of Engineering and Technician")}</div>
+                <div style="grid-column: 1 / -1; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;"><strong>INSTITUTE NAME:</strong> ${escapeHtml(stu.collegeName || "Kolkata Institute of Engineering and Technician")}</div>
                 <div><strong>STUDENT NAME:</strong> ${escapeHtml(stu.name)}</div>
                 <div><strong>ROLL NUMBER:</strong> ${escapeHtml(stu.rollNo)}</div>
                 <div><strong>FATHER'S NAME:</strong> ${escapeHtml(stu.fatherName)}</div>
@@ -2002,42 +1211,21 @@
             const subjects = (stu.semesters && stu.semesters[semesterName]) ? stu.semesters[semesterName] : [];
             let rows = "", totalFull = 0, totalObt = 0, totalPoints = 0, isPass = true;
             subjects.forEach((sub, idx) => {
-                const full = Number(sub.full), obt = Number(sub.obtained);
-                const g = calculateWBGrade(obt, full);
-                totalFull += full; totalObt += obt; totalPoints += g.point;
-                if (!g.pass) isPass = false;
+                const full = Number(sub.full), obt = Number(sub.obtained), g = calculateWBGrade(obt, full);
+                totalFull += full; totalObt += obt; totalPoints += g.point; if (!g.pass) isPass = false;
                 rows += `<tr><td><strong>${escapeHtml(sub.code || ("D" + semNum + "0" + (idx + 1)))}</strong></td><td>${escapeHtml(sub.name)}</td><td>${full}</td><td><strong>${obt}</strong></td><td>${g.label}</td><td>${g.point}</td></tr>`;
             });
             const pct = totalFull > 0 ? ((totalObt / totalFull) * 100).toFixed(2) : "0.00";
             const sgpa = subjects.length > 0 ? (totalPoints / subjects.length).toFixed(2) : "0.00";
             document.getElementById("stuMarksTableBody").innerHTML = rows;
-            document.getElementById("stuResultSummary").innerHTML = `
-                <div>GRAND TOTAL: ${totalObt} / ${totalFull}</div>
-                <div>PERCENTAGE: ${pct}%</div>
-                <div>SGPA: ${sgpa} / 10.00</div>
-                <div style="color:${isPass ? "#166534" : "#b91c1c"};">RESULT: ${isPass ? "PASSED (QUALIFIED)" : "BACKLOG / FAIL"}</div>
-            `;
+            document.getElementById("stuResultSummary").innerHTML = `<div>GRAND TOTAL: ${totalObt} / ${totalFull}</div><div>PERCENTAGE: ${pct}%</div><div>SGPA: ${sgpa} / 10.00</div><div style="color:${isPass ? "#15803d" : "#b91c1c"};">RESULT: ${isPass ? "PASSED (QUALIFIED)" : "BACKLOG / FAIL"}</div>`;
         }
 
-        function logoutStudent() {
-            currentLoggedInStudent = null;
-            if (semesterLoaderTimeout) clearTimeout(semesterLoaderTimeout);
-            document.getElementById("semesterLoadingOverlay").classList.remove("active-loader");
-            document.getElementById("studentDashboardSection").style.display = "none";
-            document.getElementById("studentLoginSection").style.display = "block";
-            generateLiveCaptcha();
-        }
+        function logoutStudent() { currentLoggedInStudent = null; if (semesterLoaderTimeout) clearTimeout(semesterLoaderTimeout); document.getElementById("semesterLoadingOverlay").classList.remove("active-loader"); document.getElementById("studentDashboardSection").style.display = "none"; document.getElementById("studentLoginSection").style.display = "block"; generateLiveCaptcha(); }
 
-        document.addEventListener("keydown", function(e) {
-            if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) { e.preventDefault(); openAdminModal(); }
-        });
+        document.addEventListener("keydown", function(e) { if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) { e.preventDefault(); openAdminModal(); } });
         function openAdminModal() { document.getElementById("adminPortalModal").style.display = "flex"; }
-        function closeAdminModal() {
-            document.getElementById("adminPortalModal").style.display = "none";
-            document.getElementById("adminLoginSection").style.display = "block";
-            document.getElementById("adminDashboardSection").style.display = "none";
-            document.getElementById("adminPassInput").value = "";
-        }
+        function closeAdminModal() { document.getElementById("adminPortalModal").style.display = "none"; document.getElementById("adminLoginSection").style.display = "block"; document.getElementById("adminDashboardSection").style.display = "none"; document.getElementById("adminPassInput").value = ""; }
         async function refreshAdminFromFirebase() { await fetchAllStudentsFromFirebase(); renderPublishedList(); }
         async function loginAdmin(e) {
             e.preventDefault();
@@ -2045,9 +1233,7 @@
                 document.getElementById("adminError").style.display = "none";
                 document.getElementById("adminLoginSection").style.display = "none";
                 document.getElementById("adminDashboardSection").style.display = "block";
-                loadDepartmentSubjects();
-                renderPublishedList();
-                await refreshAdminFromFirebase();
+                loadDepartmentSubjects(); renderPublishedList(); await refreshAdminFromFirebase();
             } else document.getElementById("adminError").style.display = "block";
         }
 
@@ -2056,35 +1242,30 @@
             const rawRoll = document.getElementById("newRollNo").value.trim().toUpperCase();
             const safeKey = normalizeRollKey(rawRoll);
             const mobile = normalizeMobile(document.getElementById("newStuMobile").value);
+            const email = document.getElementById("newStuEmail").value.trim().toLowerCase();
             const selectedSem = document.getElementById("newSemesterSelect").value;
-            const okMsg = document.getElementById("adminSuccessMsg");
-            const errMsg = document.getElementById("adminSaveErrMsg");
+            const okMsg = document.getElementById("adminSuccessMsg"), errMsg = document.getElementById("adminSaveErrMsg");
             okMsg.style.display = "none"; errMsg.style.display = "none";
 
-            const rows = document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row");
-            const collected = [];
+            const rows = document.querySelectorAll("#adminDynamicSubjectsContainer .admin-subject-row"), collected = [];
             for (const r of rows) {
-                const full = Number(r.querySelector(".sub-full-inp").value) || 100;
-                const obt = Number(r.querySelector(".sub-obt-inp").value);
+                const full = Number(r.querySelector(".sub-full-inp").value) || 100, obt = Number(r.querySelector(".sub-obt-inp").value);
                 if (obt > full) { errMsg.innerText = "Obtained marks cannot exceed Full Marks (" + full + ")."; errMsg.style.display = "block"; return; }
                 collected.push({ code: r.querySelector(".sub-code-inp").value.trim().toUpperCase(), name: r.querySelector(".sub-name-inp").value.trim(), full, obtained: obt });
             }
-
             const existingRemote = await fetchSingleStudentFromFirebase(safeKey);
             const existingStudent = existingRemote.data || studentRecords[safeKey] || { semesters: {} };
             const updatedSemesters = Object.assign({}, existingStudent.semesters || {});
             updatedSemesters[selectedSem] = collected;
 
             const record = {
-                password: document.getElementById("newStuPass").value.trim(), mobile,
-                name: document.getElementById("newStuName").value.trim(),
-                fatherName: document.getElementById("newFatherName").value.trim(),
+                password: document.getElementById("newStuPass").value.trim(), mobile, email,
+                name: document.getElementById("newStuName").value.trim(), fatherName: document.getElementById("newFatherName").value.trim(),
                 rollNo: rawRoll, regNo: document.getElementById("newRegNo").value.trim().toUpperCase(),
                 collegeName: "Kolkata Institute of Engineering and Technician",
                 dept: document.getElementById("newDept").value, passOutYear: document.getElementById("newPassYear").value.trim(),
                 semesters: updatedSemesters
             };
-
             const savedRemote = await saveStudentToFirebase(safeKey, record);
             studentRecords[safeKey] = record; saveLocalCache(); renderPublishedList();
             if (savedRemote) { okMsg.innerText = "Result (" + selectedSem + ") Published to Firebase!"; okMsg.style.display = "block"; }
@@ -2095,6 +1276,7 @@
             const s = studentRecords[safeKey]; if (!s) return;
             document.getElementById("newRollNo").value = s.rollNo || safeKey;
             document.getElementById("newStuMobile").value = s.mobile || "";
+            document.getElementById("newStuEmail").value = s.email || "";
             document.getElementById("newStuPass").value = s.password || "";
             document.getElementById("newStuName").value = s.name || "";
             document.getElementById("newFatherName").value = s.fatherName || "";
@@ -2110,18 +1292,17 @@
             await deleteStudentFromFirebase(safeKey); delete studentRecords[safeKey]; saveLocalCache(); renderPublishedList();
         }
         function renderPublishedList() {
-            const c = document.getElementById("adminPublishedList");
-            let html = "";
+            const c = document.getElementById("adminPublishedList"); let html = "";
             Object.keys(studentRecords).forEach(k => {
                 const s = studentRecords[k]; if (!s) return;
                 html += `<div class="published-item">
                     <div>
                         <strong>${escapeHtml(s.name)}</strong> — ${escapeHtml(s.dept || "")} (${escapeHtml(s.passOutYear || "")})<br>
                         <small>
-                            User ID / Roll: <span class="cred-badge">${escapeHtml(s.rollNo || k)}</span> |
+                            Roll: <span class="cred-badge">${escapeHtml(s.rollNo || k)}</span> |
                             Mobile: <span class="cred-badge">${escapeHtml(s.mobile || "N/A")}</span> |
-                            Password: <span class="cred-badge">${escapeHtml(s.password || "N/A")}</span> |
-                            Reg: ${escapeHtml(s.regNo || "N/A")}
+                            Email: <span class="cred-badge">${escapeHtml(s.email || "N/A")}</span> |
+                            Pass: <span class="cred-badge">${escapeHtml(s.password || "N/A")}</span>
                         </small><br>
                         <small style="color:#475569;">Semesters: ${escapeHtml(Object.keys(s.semesters || {}).join(", "))}</small>
                     </div>
