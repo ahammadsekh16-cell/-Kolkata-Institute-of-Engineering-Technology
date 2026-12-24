@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kolkata Institute of Engineering and Technician | Est. 2013</title>
+    <link rel="icon" type="image/png" href="logo.png" id="siteFavicon">
     <style>
         :root {
             --nav-dark: #0f172a;
@@ -32,32 +33,38 @@
             overflow-x: hidden;
         }
 
-        /* Extended-Level Animations */
+        /* ==============================================================
+           EXTENDED-LEVEL WEBSITE & RESULT ANIMATIONS
+           ============================================================== */
         @keyframes logoFloat {
             0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-5px) scale(1.03); }
+            50% { transform: translateY(-4px) scale(1.03); }
         }
         @keyframes logoAuraGlow {
             0%, 100% {
-                filter: drop-shadow(0 4px 10px rgba(15, 43, 91, 0.35))
-                        drop-shadow(0 0 8px rgba(255, 215, 0, 0.45));
+                box-shadow: 0 0 0 2px #d4a017, 0 4px 12px rgba(0, 51, 102, 0.35), 0 0 10px rgba(255, 215, 0, 0.45);
             }
             50% {
-                filter: drop-shadow(0 6px 18px rgba(128, 0, 0, 0.45))
-                        drop-shadow(0 0 18px rgba(255, 215, 0, 0.95));
+                box-shadow: 0 0 0 3px #ffd700, 0 6px 20px rgba(0, 51, 102, 0.55), 0 0 22px rgba(255, 215, 0, 0.95);
             }
         }
         @keyframes resultSealShine {
             0%, 100% {
-                filter: drop-shadow(0 0 6px rgba(0, 51, 102, 0.45))
-                        drop-shadow(0 0 4px rgba(184, 134, 11, 0.4));
+                filter: drop-shadow(0 0 5px rgba(0, 51, 102, 0.4)) drop-shadow(0 0 4px rgba(184, 134, 11, 0.4));
                 transform: scale(1);
             }
             50% {
-                filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.9))
-                        drop-shadow(0 0 10px rgba(0, 51, 102, 0.55));
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9)) drop-shadow(0 0 10px rgba(0, 51, 102, 0.5));
                 transform: scale(1.04);
             }
+        }
+        @keyframes marksheetReveal {
+            0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes marksheetBorderGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0, 51, 102, 0.16), 0 0 12px rgba(184, 134, 11, 0.2); }
+            50% { box-shadow: 0 14px 38px rgba(0, 51, 102, 0.26), 0 0 24px rgba(255, 215, 0, 0.45); }
         }
         @keyframes shimmerSweep {
             0% { background-position: -200% 0; }
@@ -96,14 +103,32 @@
             100% { opacity: 1; transform: scale(1); }
         }
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            from { opacity: 0; transform: translateY(16px) scale(0.99); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
+        @keyframes heroTextPop {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
+            .reveal-section { opacity: 1; transform: none; }
         }
 
         /* 1. Top Utility Bar */
@@ -142,15 +167,19 @@
             animation: fadeSlide 0.6s ease;
         }
         .logo-area { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-        .uni-crest-svg {
+        .uni-crest-img {
             width: 72px;
             height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffffff;
             flex-shrink: 0;
-            animation: logoFloat 3.6s ease-in-out infinite, logoAuraGlow 3.2s ease-in-out infinite;
+            image-rendering: -webkit-optimize-contrast;
+            animation: logoFloat 3.6s ease-in-out infinite, logoAuraGlow 3s ease-in-out infinite;
             transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .logo-area:hover .uni-crest-svg { animation-play-state: paused; transform: scale(1.1) rotate(3deg); }
-        .logo-text h1 { font-size: 1.18rem; color: #0f172a; font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.3px; }
+        .logo-area:hover .uni-crest-img { animation-play-state: paused; transform: scale(1.1) rotate(3deg); }
+        .logo-text h1 { font-size: 1.18rem; color: #003366; font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.3px; }
         .logo-text span { font-size: 0.8rem; color: var(--maroon-academic); font-weight: 700; letter-spacing: 0.5px; }
 
         .nav-menu { list-style: none; display: flex; align-items: center; gap: 6px; }
@@ -194,13 +223,13 @@
         }
         .dropdown-content a:hover { background: #0284c7; color: #ffffff; padding-left: 24px; }
         .student-portal-pill {
-            background: linear-gradient(135deg, #0077b6, #0284c7, #0077b6);
+            background: linear-gradient(135deg, #003366, #0284c7, #003366);
             background-size: 200% auto;
             color: #fff !important;
             border-radius: 6px;
             padding: 8px 18px !important;
-            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
-            animation: shimmerSweep 4s linear infinite;
+            box-shadow: 0 4px 14px rgba(0, 51, 102, 0.35);
+            animation: shimmerSweep 3.5s linear infinite;
         }
         .student-portal-pill:hover { background-position: right center; transform: translateY(-2px) scale(1.03); }
         .mobile-toggle-btn {
@@ -258,8 +287,15 @@
             text-transform: uppercase;
             margin-bottom: 8px;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+            animation: heroTextPop 0.7s ease forwards;
         }
-        .slide h2 { font-size: 3.15rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7); }
+        .slide h2 {
+            font-size: 3.15rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+            animation: heroTextPop 0.9s ease forwards;
+        }
         .slider-arrow {
             position: absolute;
             top: 50%;
@@ -279,7 +315,7 @@
         .arrow-right { right: 0; border-radius: 30px 0 0 30px; }
 
         /* Section Common */
-        .section-block { padding: 68px 6%; animation: fadeSlide 0.7s ease; }
+        .section-block { padding: 68px 6%; }
         .center-title { text-align: center; margin-bottom: 42px; }
         .center-title small { color: #0284c7; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; display: block; margin-bottom: 4px; }
         .center-title h2 { font-size: 2.2rem; color: #0f172a; font-weight: 800; }
@@ -441,6 +477,15 @@
         .v-footer-col ul li { margin-bottom: 8px; font-size: 0.9rem; }
         .v-footer-col ul li a { color: #d1d5db; text-decoration: none; cursor: pointer; }
         .v-footer-col ul li a:hover { color: #38bdf8; }
+        .footer-logo-img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffffff;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+        }
         .visitor-widget { margin-top: 14px; font-size: 0.88rem; line-height: 1.7; }
         .v-footer-bottom {
             border-top: 1px solid #1f2937;
@@ -458,7 +503,7 @@
         #dedicatedStudentPage {
             display: none;
             min-height: 78vh;
-            background: #eef2f6;
+            background: linear-gradient(135deg, #eef2f6 0%, #e2e8f0 100%);
             padding: 35px 4%;
             animation: fadeSlide 0.5s ease;
         }
@@ -475,6 +520,21 @@
             border-top: 5px solid #003366;
             box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
             animation: fadeSlide 0.55s ease;
+        }
+        .login-logo-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .login-logo-top img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            animation: logoAuraGlow 3s ease-in-out infinite;
         }
         .form-group { margin-bottom: 13px; }
         .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: #0f172a; }
@@ -578,7 +638,8 @@
         .refresh-captcha-btn:hover { background: #0284c7; }
 
         .btn-submit-primary {
-            background: linear-gradient(135deg, #003366, #0077b6);
+            background: linear-gradient(135deg, #003366, #0077b6, #003366);
+            background-size: 200% auto;
             color: #fff;
             padding: 12px 24px;
             border: none;
@@ -586,9 +647,9 @@
             font-weight: 700;
             cursor: pointer;
             font-size: 0.95rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
         }
-        .btn-submit-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 51, 102, 0.3); }
+        .btn-submit-primary:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 51, 102, 0.3); }
         .btn-submit-primary:disabled { opacity: 0.65; cursor: wait; }
 
         .semester-tabs {
@@ -667,21 +728,20 @@
             border: 3px solid #003366;
             outline: 1.5px solid #b8860b;
             outline-offset: -7px;
-            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.14);
             padding: 28px 32px;
             color: #111827;
             font-family: Arial, Helvetica, sans-serif;
             overflow: hidden;
-            animation: fadeSlide 0.45s ease;
+            animation: marksheetReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1), marksheetBorderGlow 4s ease-in-out infinite;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
-        /* Clear, Prominent Center Logo Watermark (Mask) */
+        /* Full-Clear HD Center Logo Watermark (Mask) */
         .wb-watermark {
             position: absolute;
             top: 54%;
             left: 50%;
-            transform: translate(-50%, -50%) rotate(-12deg);
+            transform: translate(-50%, -50%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -691,21 +751,13 @@
             z-index: 0;
             user-select: none;
         }
-        .wb-watermark span {
-            font-size: 2.15rem;
-            font-weight: 900;
-            color: #003366;
-            letter-spacing: 4px;
-            white-space: nowrap;
-            margin-top: 6px;
-            text-transform: uppercase;
-        }
-        .wb-watermark small {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: #800000;
-            letter-spacing: 5px;
-            text-transform: uppercase;
+        .wb-watermark img {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            object-fit: contain;
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.08);
         }
         .wb-marksheet > *:not(.wb-watermark) { position: relative; z-index: 1; }
 
@@ -732,16 +784,21 @@
             margin-bottom: 16px;
         }
         .wb-board-logo {
-            width: 88px;
-            height: 88px;
+            width: 86px;
+            height: 86px;
             flex-shrink: 0;
-            animation: resultSealShine 3s ease-in-out infinite;
+            animation: resultSealShine 3.2s ease-in-out infinite;
         }
-        .wb-inst-logo-right {
-            width: 78px;
-            height: 78px;
+        .wb-inst-logo-img {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffffff;
             flex-shrink: 0;
-            animation: resultSealShine 3.4s ease-in-out infinite;
+            image-rendering: -webkit-optimize-contrast;
+            border: 2.5px solid #d4a017;
+            animation: resultSealShine 2.8s ease-in-out infinite;
         }
         .wb-header-center {
             flex: 1;
@@ -792,14 +849,14 @@
             min-width: 580px;
             border-collapse: collapse;
             font-size: 0.84rem;
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.72);
         }
         .wb-info-table td {
             border: 1px solid #64748b;
             padding: 6.5px 10px;
         }
         .wb-info-table td.wb-lbl {
-            background: rgba(226, 232, 240, 0.88);
+            background: rgba(226, 232, 240, 0.86);
             color: #0f172a;
             font-weight: 800;
             width: 22%;
@@ -810,7 +867,7 @@
             font-weight: 700;
             color: #111827;
             width: 28%;
-            background: rgba(248, 250, 252, 0.72);
+            background: rgba(248, 250, 252, 0.65);
         }
 
         .wb-table {
@@ -818,7 +875,7 @@
             min-width: 620px;
             border-collapse: collapse;
             font-size: 0.84rem;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.68);
         }
         .wb-table th, .wb-table td {
             border: 1px solid #334155;
@@ -838,7 +895,7 @@
             font-weight: 600;
         }
         .wb-table tbody tr:nth-child(even) {
-            background: rgba(241, 245, 249, 0.62);
+            background: rgba(241, 245, 249, 0.58);
         }
 
         .wb-summary-table {
@@ -848,7 +905,7 @@
             font-size: 0.86rem;
         }
         .wb-summary-table th {
-            background: rgba(226, 232, 240, 0.92);
+            background: rgba(226, 232, 240, 0.9);
             color: #0f172a;
             border: 1px solid #334155;
             padding: 7px;
@@ -861,7 +918,7 @@
             padding: 9px;
             text-align: center;
             font-weight: 800;
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.78);
         }
 
         .wb-grade-legend {
@@ -1020,8 +1077,9 @@
             .dropdown-content { position: static; box-shadow: none; border-top: none; padding-left: 15px; }
             .slide h2 { font-size: 1.95rem; }
             .about-video-style, .admission-cell-grid, .v-footer-grid { grid-template-columns: 1fr; }
-            .wb-header-row { flex-direction: column; text-align: center; }
-            .wb-inst-logo-right { display: none; }
+            .wb-header-row { flex-direction: column; text-align: center; gap: 10px; }
+            .wb-board-logo, .wb-inst-logo-img { width: 74px; height: 74px; }
+            .wb-watermark img { width: 240px; height: 240px; }
             .wb-marksheet { padding: 16px; }
             .subject-col-labels { display: none; }
             .admin-subject-row { grid-template-columns: 1fr 1fr; border: 1px solid #e2e8f0; padding: 8px; border-radius: 5px; background: #f8fafc; }
@@ -1040,7 +1098,7 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            .wb-board-logo, .wb-inst-logo-right { animation: none !important; display: block !important; }
+            .wb-board-logo, .wb-inst-logo-img { animation: none !important; display: block !important; }
             .wb-table-scroll { overflow: visible !important; }
             .wb-watermark { opacity: 0.16 !important; }
         }
@@ -1058,43 +1116,8 @@
 
     <header class="main-navbar">
         <div class="logo-area" onclick="showMainCollegePage('home')">
-            <!-- Extended-Level Professional Glowing University Crest Logo -->
-            <svg class="uni-crest-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="KIET University Emblem">
-                <defs>
-                    <linearGradient id="uNavy" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#0a2558"/>
-                        <stop offset="50%" stop-color="#035388"/>
-                        <stop offset="100%" stop-color="#071936"/>
-                    </linearGradient>
-                    <linearGradient id="uGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fff3b0"/>
-                        <stop offset="35%" stop-color="#ffd700"/>
-                        <stop offset="70%" stop-color="#d4a017"/>
-                        <stop offset="100%" stop-color="#8c5a00"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="70" cy="70" r="67" fill="#fffdf5" stroke="url(#uGold)" stroke-width="5"/>
-                <circle cx="70" cy="70" r="60.5" fill="none" stroke="#800000" stroke-width="3"/>
-                <circle cx="70" cy="70" r="55" fill="url(#uNavy)" stroke="#fff3b0" stroke-width="1"/>
-                <path d="M29,94 C19,78 21,55 34,42" fill="none" stroke="url(#uGold)" stroke-width="3" stroke-linecap="round"/>
-                <path d="M111,94 C121,78 119,55 106,42" fill="none" stroke="url(#uGold)" stroke-width="3" stroke-linecap="round"/>
-                <path id="uniTopArc" d="M 19,70 A 51,51 0 1,1 121,70" fill="none"/>
-                <text fill="#ffffff" font-size="8.6" font-weight="900" letter-spacing="1.4">
-                    <textPath href="#uniTopArc" startOffset="50%" text-anchor="middle">KOLKATA INSTITUTE OF ENGG.</textPath>
-                </text>
-                <path id="uniBotArc" d="M 21,74 A 49,49 0 0,0 119,74" fill="none"/>
-                <text fill="#ffd700" font-size="8.1" font-weight="900" letter-spacing="1.8">
-                    <textPath href="#uniBotArc" startOffset="50%" text-anchor="middle">• ESTD. 2013 • WEST BENGAL •</textPath>
-                </text>
-                <path d="M44,41 L96,41 L96,70 C96,88 70,101 70,101 C70,101 44,88 44,70 Z" fill="#fffdf5" stroke="url(#uGold)" stroke-width="3.5"/>
-                <circle cx="70" cy="60" r="10.5" fill="none" stroke="#0a2558" stroke-width="2.6" stroke-dasharray="3.5,2"/>
-                <path d="M70,45 C75,51 76,55 70,59 C64,55 65,51 70,45 Z" fill="#e11d48"/>
-                <rect x="68.2" y="57.5" width="3.6" height="10" fill="#800000"/>
-                <path d="M54,71 Q62,67 70,72 Q78,67 86,71 L86,82 Q78,78 70,83 Q62,78 54,82 Z" fill="#0a2558"/>
-                <line x1="70" y1="72" x2="70" y2="83" stroke="#ffd700" stroke-width="1.5"/>
-                <rect x="50" y="84" width="40" height="10" rx="2.5" fill="#800000" stroke="#ffd700" stroke-width="0.9"/>
-                <text x="70" y="91.5" text-anchor="middle" fill="#ffd700" font-size="6.8" font-weight="900" letter-spacing="1.2">KIET</text>
-            </svg>
+            <!-- Official Uploaded College Logo -->
+            <img src="logo.png" alt="Kolkata University of Engineering Logo" class="uni-crest-img js-college-logo">
             <div class="logo-text">
                 <h1>Kolkata Institute of Engineering</h1>
                 <span>&amp; Technician • Est. 2013</span>
@@ -1171,7 +1194,7 @@
             </div>
         </section>
 
-        <section class="section-block" id="courses">
+        <section class="section-block reveal-section" id="courses">
             <div class="center-title">
                 <small>DIPLOMA PROGRAMS (EST. 2013)</small>
                 <h2>OUR COURSES</h2>
@@ -1205,7 +1228,7 @@
             </div>
         </section>
 
-        <section class="section-block affiliation-section" id="affiliation">
+        <section class="section-block affiliation-section reveal-section" id="affiliation">
             <div class="center-title">
                 <small>OUR AFFILIATION</small>
                 <h2>Meet Our Affiliations</h2>
@@ -1226,7 +1249,7 @@
             </div>
         </section>
 
-        <section class="section-block" id="placement">
+        <section class="section-block reveal-section" id="placement">
             <div class="center-title">
                 <small>INDUSTRY RECRUITERS</small>
                 <h2>Our Placement History</h2>
@@ -1240,7 +1263,7 @@
             </div>
         </section>
 
-        <section class="section-block about-video-style" id="about">
+        <section class="section-block about-video-style reveal-section" id="about">
             <div class="about-photo-frame">
                 <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="KIET Classroom Learning">
             </div>
@@ -1252,7 +1275,7 @@
             </div>
         </section>
 
-        <section class="infra-counter-strip" id="infra">
+        <section class="infra-counter-strip reveal-section" id="infra">
             <h2>Our Infrastructure</h2>
             <div class="counter-grid">
                 <div class="counter-box"><div class="c-icon">📖</div><div class="c-number">18</div><div class="c-label">Subjects</div></div>
@@ -1262,7 +1285,7 @@
             </div>
         </section>
 
-        <section class="section-block" id="labs" style="background:#f8fafc;">
+        <section class="section-block reveal-section" id="labs" style="background:#f8fafc;">
             <div class="center-title">
                 <small>HANDS-ON PRACTICAL TRAINING</small>
                 <h2>Students Working in Labs &amp; Workshops</h2>
@@ -1283,7 +1306,7 @@
             </div>
         </section>
 
-        <section class="section-block" id="admission">
+        <section class="section-block reveal-section" id="admission">
             <div class="admission-cell-grid">
                 <div class="admission-call-box">
                     <small>ADMISSION CELL</small>
@@ -1307,8 +1330,11 @@
             </div>
 
             <div id="studentLoginSection" class="login-box-dedicated">
-                <h3 style="color:#003366; margin-bottom:4px;">Student Portal Login</h3>
-                <p style="color:#64748b; font-size:0.88rem; margin-bottom:18px;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
+                <div class="login-logo-top">
+                    <img src="logo.png" alt="College Logo" class="js-college-logo">
+                    <h3 style="color:#003366; margin-bottom:2px;">Student Portal Login</h3>
+                    <p style="color:#64748b; font-size:0.86rem;">Kolkata Institute of Engineering and Technician (Est. 2013)</p>
+                </div>
                 <div id="studentError" class="alert-error"></div>
                 <div id="studentNotice" class="alert-success"></div>
                 <form onsubmit="loginStudent(event)">
@@ -1407,30 +1433,9 @@
 
                     <!-- EXACT WEST BENGAL BOARD ONLINE DIPLOMA RESULT FORMAT -->
                     <div id="printableMarksheet" class="wb-marksheet">
-                        <!-- Prominent Center WBSCT&VE&SD Logo Watermark (Mask) -->
+                        <!-- Full-Clear HD Center Logo Watermark (Mask) -->
                         <div class="wb-watermark">
-                            <svg width="290" height="290" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="80" cy="80" r="74" fill="none" stroke="#003366" stroke-width="5.5"/>
-                                <circle cx="80" cy="80" r="65" fill="none" stroke="#800000" stroke-width="2.5" stroke-dasharray="6,3"/>
-                                <circle cx="80" cy="80" r="56" fill="none" stroke="#003366" stroke-width="2"/>
-                                <!-- Engineering Gear -->
-                                <circle cx="80" cy="64" r="18" fill="none" stroke="#003366" stroke-width="5" stroke-dasharray="6,3.5"/>
-                                <circle cx="80" cy="64" r="7" fill="none" stroke="#800000" stroke-width="2.5"/>
-                                <!-- Shield & Open Book -->
-                                <path d="M46,84 Q63,76 80,86 Q97,76 114,84 L114,104 Q97,96 80,106 Q63,96 46,104 Z" fill="none" stroke="#003366" stroke-width="4"/>
-                                <line x1="80" y1="86" x2="80" y2="106" stroke="#800000" stroke-width="2.5"/>
-                                <!-- Curved Text -->
-                                <path id="wmTopArc" d="M 18,80 A 62,62 0 1,1 142,80" fill="none"/>
-                                <text fill="#003366" font-size="7.6" font-weight="900" letter-spacing="1.4">
-                                    <textPath href="#wmTopArc" startOffset="50%" text-anchor="middle">W.B. STATE COUNCIL OF TECHNICAL EDUCATION</textPath>
-                                </text>
-                                <path id="wmBotArc" d="M 22,84 A 58,58 0 0,0 138,84" fill="none"/>
-                                <text fill="#800000" font-size="7.4" font-weight="900" letter-spacing="2">
-                                    <textPath href="#wmBotArc" startOffset="50%" text-anchor="middle">• GOVERNMENT OF WEST BENGAL •</textPath>
-                                </text>
-                            </svg>
-                            <span>WBSCT&amp;VE&amp;SD</span>
-                            <small>GOVT. OF WEST BENGAL</small>
+                            <img src="logo.png" alt="Watermark Logo" class="js-college-logo">
                         </div>
 
                         <div class="wb-top-strip">
@@ -1439,7 +1444,7 @@
                         </div>
 
                         <div class="wb-header-row">
-                            <!-- Left Corner: Official Bright WBSCT&VE&SD Board Emblem -->
+                            <!-- Left Corner: Official WBSCT&VE&SD Board Emblem -->
                             <svg class="wb-board-logo" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="WBSCT&VE&SD Official Pattern Emblem">
                                 <defs>
                                     <linearGradient id="wbGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1465,15 +1470,11 @@
                                     <textPath href="#wbArcBot" startOffset="50%" text-anchor="middle">• WEST BENGAL •</textPath>
                                 </text>
                                 <circle cx="70" cy="70" r="35" fill="#ffffff" stroke="url(#wbGoldRing)" stroke-width="2.6"/>
-                                <!-- Engineering Gear -->
                                 <circle cx="70" cy="58" r="10.5" fill="none" stroke="#003366" stroke-width="3.2" stroke-dasharray="4,2.2"/>
                                 <circle cx="70" cy="58" r="3.6" fill="#b91c1c"/>
-                                <!-- Flame -->
                                 <path d="M70,40 C73,44 73.5,46.5 70,49 C66.5,46.5 67,44 70,40 Z" fill="#dc2626"/>
-                                <!-- Open Book -->
                                 <path d="M51,71 Q60.5,67 70,72 Q79.5,67 89,71 L89,82 Q79.5,78 70,83 Q60.5,78 51,82 Z" fill="#003366"/>
                                 <line x1="70" y1="72" x2="70" y2="83" stroke="#fde047" stroke-width="1.4"/>
-                                <!-- Ribbon -->
                                 <rect x="44" y="86" width="52" height="10" rx="2" fill="#800000" stroke="#eab308" stroke-width="0.9"/>
                                 <text x="70" y="93.2" text-anchor="middle" fill="#fef08a" font-size="6.1" font-weight="900" letter-spacing="0.4">WBSCT&amp;VE&amp;SD</text>
                             </svg>
@@ -1485,17 +1486,8 @@
                                 <div class="wb-exam-heading" id="marksheetSubHeader">PROVISIONAL ONLINE RESULT / GRADE CARD</div>
                             </div>
 
-                            <!-- Right Corner: Bright KIET Institute Emblem -->
-                            <svg class="wb-inst-logo-right" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="KIET Institute Seal">
-                                <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="#d4a017" stroke-width="5"/>
-                                <circle cx="70" cy="70" r="59.5" fill="none" stroke="#800000" stroke-width="2.5"/>
-                                <circle cx="70" cy="70" r="54" fill="#0b1f44"/>
-                                <path d="M44,41 L96,41 L96,70 C96,88 70,101 70,101 C70,101 44,88 44,70 Z" fill="#fffdf5" stroke="#ffd700" stroke-width="3.2"/>
-                                <path d="M70,45 C75,51 76,55 70,59 C64,55 65,51 70,45 Z" fill="#e11d48"/>
-                                <path d="M54,71 Q62,67 70,72 Q78,67 86,71 L86,82 Q78,78 70,83 Q62,78 54,82 Z" fill="#0b1f44"/>
-                                <rect x="49" y="84" width="42" height="10" rx="2" fill="#800000" stroke="#ffd700" stroke-width="0.9"/>
-                                <text x="70" y="91.5" text-anchor="middle" fill="#ffd700" font-size="6.8" font-weight="900">KIET</text>
-                            </svg>
+                            <!-- Right Corner: Official Uploaded College Logo -->
+                            <img src="logo.png" alt="Kolkata University of Engineering Seal" class="wb-inst-logo-img js-college-logo">
                         </div>
 
                         <!-- Student Details Table (Exact WB Board Style) -->
@@ -1577,14 +1569,7 @@
         <div class="v-footer-grid">
             <div class="v-footer-col">
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                    <svg width="52" height="52" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 6px rgba(255,215,0,0.5));">
-                        <circle cx="70" cy="70" r="66" fill="#fffdf5" stroke="#ffd700" stroke-width="5"/>
-                        <circle cx="70" cy="70" r="55" fill="#0b1f44"/>
-                        <path d="M44,41 L96,41 L96,70 C96,88 70,101 70,101 C70,101 44,88 44,70 Z" fill="#fffdf5" stroke="#ffd700" stroke-width="3.2"/>
-                        <path d="M70,45 C75,51 76,55 70,59 C64,55 65,51 70,45 Z" fill="#e11d48"/>
-                        <rect x="50" y="84" width="40" height="10" rx="2" fill="#800000"/>
-                        <text x="70" y="91.5" text-anchor="middle" fill="#ffd700" font-size="6.8" font-weight="900">KIET</text>
-                    </svg>
+                    <img src="logo.png" alt="College Logo" class="footer-logo-img js-college-logo">
                     <div>
                         <strong style="color:#fff; display:block; font-size:0.95rem;">KOLKATA INSTITUTE</strong>
                         <small style="color:#38bdf8;">Engineering &amp; Technician</small>
@@ -1720,6 +1705,29 @@
     </div>
 
     <script>
+        // লোগোর ফাইল নাম বা ডাইরেক্ট লিংক এখানে দিন (index.html-এর পাশে logo.png সেভ রাখুন)
+        const COLLEGE_LOGO_URL = "logo.png";
+        document.querySelectorAll(".js-college-logo").forEach(img => { img.src = COLLEGE_LOGO_URL; });
+        const fav = document.getElementById("siteFavicon");
+        if (fav) fav.href = COLLEGE_LOGO_URL;
+
+        // Smooth Scroll Reveal Animation for Website Sections
+        (function initScrollReveal() {
+            const sections = document.querySelectorAll(".reveal-section");
+            if (!("IntersectionObserver" in window)) {
+                sections.forEach(s => s.classList.add("is-visible"));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+            sections.forEach(s => observer.observe(s));
+        })();
+
         const FIREBASE_DB_URL = "https://kiet-a04f4-default-rtdb.asia-southeast1.firebasedatabase.app";
         const LOCAL_CACHE_KEY = "kiet_students_firebase_cache_v3";
         const SEEDED_FLAG_KEY = "kiet_students_seeded_v3";
@@ -2047,7 +2055,6 @@
             if (el) { el.className = cls; el.innerText = text; }
         }
 
-        // Verify either Mobile Number OR Email ID (or both if filled)
         function isMobileOrEmailMatch(stu, rawMobile, rawEmail) {
             if (!stu) return false;
             const mobStr = String(rawMobile || "").trim();
@@ -2459,6 +2466,14 @@
                     <td style="color:${isPass ? "#166534" : "#b91c1c"};">${isPass ? "PASSED (QUALIFIED)" : "BACKLOG / FAIL"}</td>
                 </tr>
             `;
+
+            // Re-trigger smooth reveal animation on semester change
+            const ms = document.getElementById("printableMarksheet");
+            if (ms) {
+                ms.style.animation = "none";
+                void ms.offsetWidth;
+                ms.style.animation = "";
+            }
         }
 
         function logoutStudent() {
